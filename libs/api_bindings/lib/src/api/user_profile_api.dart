@@ -12,6 +12,7 @@ import 'package:dio/dio.dart';
 
 import 'package:api_bindings/src/model/update_user_profile_request.dart';
 import 'package:api_bindings/src/model/user_profile_dto.dart';
+import 'package:snowflake_id/snowflake_id.dart';
 
 class UserProfileApi {
   final Dio _dio;
@@ -33,7 +34,7 @@ class UserProfileApi {
   /// Returns a [Future] containing a [Response] with a [UserProfileDto] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<UserProfileDto>> getByUserId({
-    String? userId,
+    required SnowflakeId userId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -41,7 +42,12 @@ class UserProfileApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/UserProfile/GetUserProfile';
+    final _path = r'/api/UserProfile/{userId}'.replaceAll(
+      '{'
+      r'userId'
+      '}',
+      userId.toString(),
+    );
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{...?headers},
@@ -54,14 +60,9 @@ class UserProfileApi {
       validateStatus: validateStatus,
     );
 
-    final _queryParameters = <String, dynamic>{
-      if (userId != null) r'userId': userId,
-    };
-
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
-      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,

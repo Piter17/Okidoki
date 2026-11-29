@@ -7,11 +7,15 @@ part of 'guild_role_dto.dart';
 // **************************************************************************
 
 abstract class _$GuildRoleDtoCWProxy {
-  GuildRoleDto id(String id);
+  GuildRoleDto id(SnowflakeId id);
 
-  GuildRoleDto guildId(String guildId);
+  GuildRoleDto guildId(SnowflakeId guildId);
 
   GuildRoleDto name(String name);
+
+  GuildRoleDto isEveryone(bool? isEveryone);
+
+  GuildRoleDto priority(int? priority);
 
   GuildRoleDto permissions(int? permissions);
 
@@ -25,9 +29,11 @@ abstract class _$GuildRoleDtoCWProxy {
   /// GuildRoleDto(...).copyWith(id: 12, name: "My name")
   /// ```
   GuildRoleDto call({
-    String id,
-    String guildId,
+    SnowflakeId id,
+    SnowflakeId guildId,
     String name,
+    bool? isEveryone,
+    int? priority,
     int? permissions,
     int? color,
   });
@@ -41,13 +47,19 @@ class _$GuildRoleDtoCWProxyImpl implements _$GuildRoleDtoCWProxy {
   final GuildRoleDto _value;
 
   @override
-  GuildRoleDto id(String id) => call(id: id);
+  GuildRoleDto id(SnowflakeId id) => call(id: id);
 
   @override
-  GuildRoleDto guildId(String guildId) => call(guildId: guildId);
+  GuildRoleDto guildId(SnowflakeId guildId) => call(guildId: guildId);
 
   @override
   GuildRoleDto name(String name) => call(name: name);
+
+  @override
+  GuildRoleDto isEveryone(bool? isEveryone) => call(isEveryone: isEveryone);
+
+  @override
+  GuildRoleDto priority(int? priority) => call(priority: priority);
 
   @override
   GuildRoleDto permissions(int? permissions) => call(permissions: permissions);
@@ -67,6 +79,8 @@ class _$GuildRoleDtoCWProxyImpl implements _$GuildRoleDtoCWProxy {
     Object? id = const $CopyWithPlaceholder(),
     Object? guildId = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
+    Object? isEveryone = const $CopyWithPlaceholder(),
+    Object? priority = const $CopyWithPlaceholder(),
     Object? permissions = const $CopyWithPlaceholder(),
     Object? color = const $CopyWithPlaceholder(),
   }) {
@@ -74,15 +88,23 @@ class _$GuildRoleDtoCWProxyImpl implements _$GuildRoleDtoCWProxy {
       id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
-          : id as String,
+          : id as SnowflakeId,
       guildId: guildId == const $CopyWithPlaceholder() || guildId == null
           ? _value.guildId
           // ignore: cast_nullable_to_non_nullable
-          : guildId as String,
+          : guildId as SnowflakeId,
       name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
+      isEveryone: isEveryone == const $CopyWithPlaceholder()
+          ? _value.isEveryone
+          // ignore: cast_nullable_to_non_nullable
+          : isEveryone as bool?,
+      priority: priority == const $CopyWithPlaceholder()
+          ? _value.priority
+          // ignore: cast_nullable_to_non_nullable
+          : priority as int?,
       permissions: permissions == const $CopyWithPlaceholder()
           ? _value.permissions
           // ignore: cast_nullable_to_non_nullable
@@ -110,9 +132,11 @@ GuildRoleDto _$GuildRoleDtoFromJson(Map<String, dynamic> json) =>
     $checkedCreate('GuildRoleDto', json, ($checkedConvert) {
       $checkKeys(json, requiredKeys: const ['id', 'guildId', 'name']);
       final val = GuildRoleDto(
-        id: $checkedConvert('id', (v) => v as String),
-        guildId: $checkedConvert('guildId', (v) => v as String),
+        id: $checkedConvert('id', (v) => SnowflakeId.fromJson(v)),
+        guildId: $checkedConvert('guildId', (v) => SnowflakeId.fromJson(v)),
         name: $checkedConvert('name', (v) => v as String),
+        isEveryone: $checkedConvert('isEveryone', (v) => v as bool?),
+        priority: $checkedConvert('priority', (v) => (v as num?)?.toInt()),
         permissions: $checkedConvert(
           'permissions',
           (v) => (v as num?)?.toInt(),
@@ -124,9 +148,11 @@ GuildRoleDto _$GuildRoleDtoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$GuildRoleDtoToJson(GuildRoleDto instance) =>
     <String, dynamic>{
-      'id': instance.id,
-      'guildId': instance.guildId,
+      'id': instance.id.toJson(),
+      'guildId': instance.guildId.toJson(),
       'name': instance.name,
+      'isEveryone': ?instance.isEveryone,
+      'priority': ?instance.priority,
       'permissions': ?instance.permissions,
       'color': ?instance.color,
     };

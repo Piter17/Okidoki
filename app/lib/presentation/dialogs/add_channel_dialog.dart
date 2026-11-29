@@ -1,14 +1,14 @@
 import 'package:hooks_riverpod/experimental/mutation.dart';
-import 'package:okidoki/presentation/presentation.dart';
 import 'package:okidoki/mutations/mutations/guild/guild_mutations.dart';
+import 'package:okidoki/presentation/presentation.dart';
 import 'package:okidoki/utils/utils.dart';
 
 class AddChannelDialog extends HookConsumerWidget {
   const AddChannelDialog({super.key, required this.guildId});
 
-  final int guildId;
+  final SnowflakeId guildId;
 
-  static Future<void> open(BuildContext context, int guildId) {
+  static Future<void> open(BuildContext context, SnowflakeId guildId) {
     return showResponsivePopup(
       context: context,
       showDragHandle: true,

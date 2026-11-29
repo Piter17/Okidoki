@@ -7,7 +7,7 @@ part of 'friend_dto.dart';
 // **************************************************************************
 
 abstract class _$FriendDtoCWProxy {
-  FriendDto userId(String userId);
+  FriendDto userId(SnowflakeId userId);
 
   FriendDto userName(String userName);
 
@@ -23,7 +23,7 @@ abstract class _$FriendDtoCWProxy {
   /// FriendDto(...).copyWith(id: 12, name: "My name")
   /// ```
   FriendDto call({
-    String userId,
+    SnowflakeId userId,
     String userName,
     String? nickname,
     DateTime? createdAt,
@@ -38,7 +38,7 @@ class _$FriendDtoCWProxyImpl implements _$FriendDtoCWProxy {
   final FriendDto _value;
 
   @override
-  FriendDto userId(String userId) => call(userId: userId);
+  FriendDto userId(SnowflakeId userId) => call(userId: userId);
 
   @override
   FriendDto userName(String userName) => call(userName: userName);
@@ -67,7 +67,7 @@ class _$FriendDtoCWProxyImpl implements _$FriendDtoCWProxy {
       userId: userId == const $CopyWithPlaceholder() || userId == null
           ? _value.userId
           // ignore: cast_nullable_to_non_nullable
-          : userId as String,
+          : userId as SnowflakeId,
       userName: userName == const $CopyWithPlaceholder() || userName == null
           ? _value.userName
           // ignore: cast_nullable_to_non_nullable
@@ -99,7 +99,7 @@ FriendDto _$FriendDtoFromJson(Map<String, dynamic> json) =>
     $checkedCreate('FriendDto', json, ($checkedConvert) {
       $checkKeys(json, requiredKeys: const ['userId', 'userName']);
       final val = FriendDto(
-        userId: $checkedConvert('userId', (v) => v as String),
+        userId: $checkedConvert('userId', (v) => SnowflakeId.fromJson(v)),
         userName: $checkedConvert('userName', (v) => v as String),
         nickname: $checkedConvert('nickname', (v) => v as String?),
         createdAt: $checkedConvert(
@@ -111,7 +111,7 @@ FriendDto _$FriendDtoFromJson(Map<String, dynamic> json) =>
     });
 
 Map<String, dynamic> _$FriendDtoToJson(FriendDto instance) => <String, dynamic>{
-  'userId': instance.userId,
+  'userId': instance.userId.toJson(),
   'userName': instance.userName,
   'nickname': ?instance.nickname,
   'createdAt': ?instance.createdAt?.toIso8601String(),

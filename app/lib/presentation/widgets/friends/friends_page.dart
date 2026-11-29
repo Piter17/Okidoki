@@ -89,7 +89,7 @@ class ReceivedFriendRequestEntry extends ConsumerWidget {
     final mutation = useMemoized(FriendMutations.getAcceptInvite);
     mutation.showPopupOnError(context, ref);
     return BaseFriendRequestEntry(
-      userId: request?.sender.id ?? 0,
+      userId: request?.sender.id ?? SnowflakeId.zero,
       profilePicture: request?.sender.profilePicture,
       nickname: request?.sender.nickname ?? TextGen.nick(),
       username: request?.sender.userName ?? TextGen.nick(),
@@ -118,7 +118,7 @@ class SentFriendRequestEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BaseFriendRequestEntry(
-      userId: request?.target.id ?? 0,
+      userId: request?.target.id ?? SnowflakeId.zero,
       profilePicture: request?.target.profilePicture,
       nickname: request?.target.nickname ?? TextGen.nick(),
       username: request?.target.userName ?? TextGen.nick(),
@@ -139,7 +139,7 @@ class BaseFriendRequestEntry extends HookWidget {
     this.hasAcceptButton = false,
   });
 
-  final int userId;
+  final SnowflakeId userId;
   final String? profilePicture;
   final String nickname;
   final String username;

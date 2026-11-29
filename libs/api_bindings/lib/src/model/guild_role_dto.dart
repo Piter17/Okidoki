@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:snowflake_id/snowflake_id.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -24,19 +25,29 @@ class GuildRoleDto {
 
     required this.name,
 
+    this.isEveryone,
+
+    this.priority,
+
     this.permissions,
 
     this.color,
   });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
-  final String id;
+  final SnowflakeId id;
 
   @JsonKey(name: r'guildId', required: true, includeIfNull: false)
-  final String guildId;
+  final SnowflakeId guildId;
 
   @JsonKey(name: r'name', required: true, includeIfNull: false)
   final String name;
+
+  @JsonKey(name: r'isEveryone', required: false, includeIfNull: false)
+  final bool? isEveryone;
+
+  @JsonKey(name: r'priority', required: false, includeIfNull: false)
+  final int? priority;
 
   @JsonKey(name: r'permissions', required: false, includeIfNull: false)
   final int? permissions;
@@ -51,6 +62,8 @@ class GuildRoleDto {
           other.id == id &&
           other.guildId == guildId &&
           other.name == name &&
+          other.isEveryone == isEveryone &&
+          other.priority == priority &&
           other.permissions == permissions &&
           other.color == color;
 
@@ -59,6 +72,8 @@ class GuildRoleDto {
       id.hashCode +
       guildId.hashCode +
       name.hashCode +
+      isEveryone.hashCode +
+      priority.hashCode +
       permissions.hashCode +
       (color == null ? 0 : color.hashCode);
 

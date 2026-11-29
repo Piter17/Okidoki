@@ -18,7 +18,7 @@ class Guilds extends _$Guilds {
     state = AsyncData(newList);
   }
 
-  void remove(int guildId) {
+  void remove(SnowflakeId guildId) {
     var newList = state.requireValue.where((x) => x.id != guildId).toList();
     state = AsyncData(newList);
   }

@@ -84,10 +84,14 @@ dirs:
   - path: lib/services
 
   - path: lib/utils
+    exports:
+      - package:snowflake_id/snowflake_id.dart
 
   - path: lib/core
 
   - path: lib/domain
+    exports:
+      - package:snowflake_id/snowflake_id.dart
 
   - path: lib/forms
 

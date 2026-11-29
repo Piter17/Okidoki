@@ -7,7 +7,7 @@ part of 'received_request_dto.dart';
 // **************************************************************************
 
 abstract class _$ReceivedRequestDtoCWProxy {
-  ReceivedRequestDto senderId(String senderId);
+  ReceivedRequestDto senderId(SnowflakeId senderId);
 
   ReceivedRequestDto sender(UserProfileDto sender);
 
@@ -21,7 +21,7 @@ abstract class _$ReceivedRequestDtoCWProxy {
   /// ReceivedRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
   ReceivedRequestDto call({
-    String senderId,
+    SnowflakeId senderId,
     UserProfileDto sender,
     DateTime createdAt,
   });
@@ -35,7 +35,7 @@ class _$ReceivedRequestDtoCWProxyImpl implements _$ReceivedRequestDtoCWProxy {
   final ReceivedRequestDto _value;
 
   @override
-  ReceivedRequestDto senderId(String senderId) => call(senderId: senderId);
+  ReceivedRequestDto senderId(SnowflakeId senderId) => call(senderId: senderId);
 
   @override
   ReceivedRequestDto sender(UserProfileDto sender) => call(sender: sender);
@@ -61,7 +61,7 @@ class _$ReceivedRequestDtoCWProxyImpl implements _$ReceivedRequestDtoCWProxy {
       senderId: senderId == const $CopyWithPlaceholder() || senderId == null
           ? _value.senderId
           // ignore: cast_nullable_to_non_nullable
-          : senderId as String,
+          : senderId as SnowflakeId,
       sender: sender == const $CopyWithPlaceholder() || sender == null
           ? _value.sender
           // ignore: cast_nullable_to_non_nullable
@@ -90,7 +90,7 @@ ReceivedRequestDto _$ReceivedRequestDtoFromJson(Map<String, dynamic> json) =>
     $checkedCreate('ReceivedRequestDto', json, ($checkedConvert) {
       $checkKeys(json, requiredKeys: const ['senderId', 'sender', 'createdAt']);
       final val = ReceivedRequestDto(
-        senderId: $checkedConvert('senderId', (v) => v as String),
+        senderId: $checkedConvert('senderId', (v) => SnowflakeId.fromJson(v)),
         sender: $checkedConvert(
           'sender',
           (v) => UserProfileDto.fromJson(v as Map<String, dynamic>),
@@ -105,7 +105,7 @@ ReceivedRequestDto _$ReceivedRequestDtoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$ReceivedRequestDtoToJson(ReceivedRequestDto instance) =>
     <String, dynamic>{
-      'senderId': instance.senderId,
+      'senderId': instance.senderId.toJson(),
       'sender': instance.sender.toJson(),
       'createdAt': instance.createdAt.toIso8601String(),
     };

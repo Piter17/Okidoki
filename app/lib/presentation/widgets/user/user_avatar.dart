@@ -2,6 +2,7 @@ import 'package:darq/darq.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:okidoki/domain/user/user_state.dart';
 import 'package:okidoki/presentation/presentation.dart';
+import 'package:snowflake_id/id.dart';
 
 class UserAvatar extends StatefulWidget {
   const UserAvatar({
@@ -12,7 +13,7 @@ class UserAvatar extends StatefulWidget {
     this._radius,
   });
 
-  final int id;
+  final SnowflakeId id;
   final String? image;
   final UserState? userState;
   final double? _radius;

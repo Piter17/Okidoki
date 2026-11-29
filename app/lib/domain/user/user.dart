@@ -6,12 +6,12 @@ part 'user.freezed.dart';
 
 @freezed
 class User({
-  required final int id,
+  required final SnowflakeId id,
   required final String? email,
   required final boolisEmailConfirmed,
 }) with _$User {
   factory fromDto(IdentityDto dto) => User(
-    id: dto.userId.toInt(),
+    id: dto.userId,
     email: dto.email,
     boolisEmailConfirmed: dto.isEmailConfirmed,
   );
@@ -19,14 +19,14 @@ class User({
 
 @Freezed(copyWith: false)
 class UserProfile._({
-  required final int id,
+  required final SnowflakeId id,
   required final String userName,
   required final String? _nickname,
   required final UserOnlineState? state,
   required final String? profilePicture,
 }) with _$UserProfile {
   factory fromDto(UserProfileDto dto) => UserProfile._(
-    id: dto.id.toInt(),
+    id: dto.id,
     userName: dto.userName,
     nickname: dto.nickname,
     state: dto.state,
@@ -39,7 +39,7 @@ class UserProfile._({
   static final _skeletons = List.generate(
     10,
     (index) => UserProfile._(
-      id: 0,
+      id: SnowflakeId(index),
       userName: TextGen.nick(),
       nickname: TextGen.nick(),
       state: .offline,
@@ -52,12 +52,12 @@ class UserProfile._({
 
 @freezed
 class SentRequest({
-  required final int targetId,
+  required final SnowflakeId targetId,
   required final UserProfile target,
   required final DateTime? createdAt,
 }) with _$SentRequest {
   factory fromDto(SentRequestDto dto) => SentRequest(
-    targetId: dto.targetId.toInt(),
+    targetId: dto.targetId,
     target: UserProfile.fromDto(dto.target),
     createdAt: dto.createdAt,
   );
@@ -65,12 +65,12 @@ class SentRequest({
 
 @freezed
 class ReceivedRequest({
-  required final int senderId,
+  required final SnowflakeId senderId,
   required final UserProfile sender,
   required final DateTime? createdAt,
 }) with _$ReceivedRequest {
   factory fromDto(ReceivedRequestDto dto) => ReceivedRequest(
-    senderId: dto.senderId.toInt(),
+    senderId: dto.senderId,
     sender: UserProfile.fromDto(dto.sender),
     createdAt: dto.createdAt,
   );

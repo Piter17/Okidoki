@@ -72,7 +72,7 @@ class _UserBottomBarState extends State<UserBottomBar> {
                   child: Row(
                     children: [
                       UserAvatar(
-                        id: widget.user?.id ?? 0,
+                        id: widget.user?.id ?? SnowflakeId.zero,
                         image: image,
                         userState: userState,
                       ),

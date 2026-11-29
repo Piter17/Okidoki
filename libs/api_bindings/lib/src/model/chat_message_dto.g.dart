@@ -7,11 +7,11 @@ part of 'chat_message_dto.dart';
 // **************************************************************************
 
 abstract class _$ChatMessageDtoCWProxy {
-  ChatMessageDto id(String id);
+  ChatMessageDto id(SnowflakeId id);
 
-  ChatMessageDto guildChannelId(String guildChannelId);
+  ChatMessageDto guildChannelId(SnowflakeId guildChannelId);
 
-  ChatMessageDto senderId(String senderId);
+  ChatMessageDto senderId(SnowflakeId senderId);
 
   ChatMessageDto content(String content);
 
@@ -27,9 +27,9 @@ abstract class _$ChatMessageDtoCWProxy {
   /// ChatMessageDto(...).copyWith(id: 12, name: "My name")
   /// ```
   ChatMessageDto call({
-    String id,
-    String guildChannelId,
-    String senderId,
+    SnowflakeId id,
+    SnowflakeId guildChannelId,
+    SnowflakeId senderId,
     String content,
     DateTime sendTime,
     DateTime? modifiedTime,
@@ -44,14 +44,14 @@ class _$ChatMessageDtoCWProxyImpl implements _$ChatMessageDtoCWProxy {
   final ChatMessageDto _value;
 
   @override
-  ChatMessageDto id(String id) => call(id: id);
+  ChatMessageDto id(SnowflakeId id) => call(id: id);
 
   @override
-  ChatMessageDto guildChannelId(String guildChannelId) =>
+  ChatMessageDto guildChannelId(SnowflakeId guildChannelId) =>
       call(guildChannelId: guildChannelId);
 
   @override
-  ChatMessageDto senderId(String senderId) => call(senderId: senderId);
+  ChatMessageDto senderId(SnowflakeId senderId) => call(senderId: senderId);
 
   @override
   ChatMessageDto content(String content) => call(content: content);
@@ -83,17 +83,17 @@ class _$ChatMessageDtoCWProxyImpl implements _$ChatMessageDtoCWProxy {
       id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
-          : id as String,
+          : id as SnowflakeId,
       guildChannelId:
           guildChannelId == const $CopyWithPlaceholder() ||
               guildChannelId == null
           ? _value.guildChannelId
           // ignore: cast_nullable_to_non_nullable
-          : guildChannelId as String,
+          : guildChannelId as SnowflakeId,
       senderId: senderId == const $CopyWithPlaceholder() || senderId == null
           ? _value.senderId
           // ignore: cast_nullable_to_non_nullable
-          : senderId as String,
+          : senderId as SnowflakeId,
       content: content == const $CopyWithPlaceholder() || content == null
           ? _value.content
           // ignore: cast_nullable_to_non_nullable
@@ -134,9 +134,12 @@ ChatMessageDto _$ChatMessageDtoFromJson(Map<String, dynamic> json) =>
         ],
       );
       final val = ChatMessageDto(
-        id: $checkedConvert('id', (v) => v as String),
-        guildChannelId: $checkedConvert('guildChannelId', (v) => v as String),
-        senderId: $checkedConvert('senderId', (v) => v as String),
+        id: $checkedConvert('id', (v) => SnowflakeId.fromJson(v)),
+        guildChannelId: $checkedConvert(
+          'guildChannelId',
+          (v) => SnowflakeId.fromJson(v),
+        ),
+        senderId: $checkedConvert('senderId', (v) => SnowflakeId.fromJson(v)),
         content: $checkedConvert('content', (v) => v as String),
         sendTime: $checkedConvert(
           'sendTime',
@@ -152,9 +155,9 @@ ChatMessageDto _$ChatMessageDtoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$ChatMessageDtoToJson(ChatMessageDto instance) =>
     <String, dynamic>{
-      'id': instance.id,
-      'guildChannelId': instance.guildChannelId,
-      'senderId': instance.senderId,
+      'id': instance.id.toJson(),
+      'guildChannelId': instance.guildChannelId.toJson(),
+      'senderId': instance.senderId.toJson(),
       'content': instance.content,
       'sendTime': instance.sendTime.toIso8601String(),
       'modifiedTime': ?instance.modifiedTime?.toIso8601String(),

@@ -1,9 +1,9 @@
 import 'package:flutter_context_menu/flutter_context_menu.dart';
+import 'package:okidoki/domain/domain.dart' as domain;
+import 'package:okidoki/mutations/mutations.dart';
 import 'package:okidoki/presentation/presentation.dart' hide UiMessage;
 import 'package:okidoki/providers/providers.dart';
-import 'package:okidoki/mutations/mutations.dart';
 import 'package:okidoki/utils/utils.dart';
-import 'package:okidoki/domain/domain.dart' as domain;
 
 abstract class ContextMenuButton<TMenu> extends HookConsumerWidget {
   final Widget child;
@@ -103,10 +103,12 @@ class MessageContextMenu extends ContextMenuButton {
   const MessageContextMenu({
     super.key,
     required this.message,
+    required this.channelId,
     required super.child,
   });
 
   final domain.ChatMessage message;
+  final SnowflakeId channelId;
 
   @override
   ContextMenu getMenu(BuildContext context, WidgetRef ref) {
@@ -115,18 +117,28 @@ class MessageContextMenu extends ContextMenuButton {
     return ContextMenu(
       entries: [
         MenuItem(
-          onSelected: (value) {
-            ChatEditMessageNotification(message.id).dispatch(context);
-          },
+          onSelected: (value) =>
+              ChatEditMessageNotification(message.id).dispatch(context),
           label: Text(context.s.generic_edit),
         ),
         if (message.senderId == user!.id)
           MenuItem(
-            onSelected: (value) {
-              deleteMutation.run(
-                ref,
-                ChatMutations.deleteMessageCb(messageId: message.id),
-              );
+            onSelected: (value) async {
+              try {
+                await deleteMutation.run(
+                  ref,
+                  ChatMutations.deleteMessageCb(
+                    messageId: message.id,
+                    channelId: channelId,
+                  ),
+                );
+                if (!context.mounted) return;
+                ref.read(chatProvider(channelId).notifier).remove(message.id);
+              } catch (error) {
+                if (context.mounted) {
+                  await ErrorDialog.showError(context: context, error: error);
+                }
+              }
             },
             label: Text(context.s.generic_delete),
           ),
@@ -188,8 +200,8 @@ class GuildUserContextMenu extends ContextMenuButton {
     required this.userId,
   });
 
-  final int guildId;
-  final int userId;
+  final SnowflakeId guildId;
+  final SnowflakeId userId;
 
   @override
   ContextMenu getMenu(BuildContext context, WidgetRef ref) {
@@ -235,7 +247,7 @@ class ChatContextMenu extends ContextMenuButton {
     required this.chatId,
   });
 
-  final int chatId;
+  final SnowflakeId chatId;
 
   @override
   ContextMenu getMenu(BuildContext context, WidgetRef ref) {

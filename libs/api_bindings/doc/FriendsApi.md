@@ -29,7 +29,7 @@ Method | HTTP request | Description
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getFriendsApi();
-final String senderId = senderId_example; // String | 
+final SnowflakeId senderId = senderId_example; // SnowflakeId | 
 
 try {
     api.acceptRequest(senderId);
@@ -42,7 +42,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **senderId** | **String**|  | [optional] 
+ **senderId** | **SnowflakeId**|  | [optional] 
 
 ### Return type
 
@@ -69,7 +69,7 @@ void (empty response body)
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getFriendsApi();
-final String senderId = senderId_example; // String | 
+final SnowflakeId senderId = senderId_example; // SnowflakeId | 
 
 try {
     api.declineRequest(senderId);
@@ -82,7 +82,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **senderId** | **String**|  | [optional] 
+ **senderId** | **SnowflakeId**|  | [optional] 
 
 ### Return type
 
@@ -220,7 +220,7 @@ This endpoint does not need any parameter.
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getFriendsApi();
-final String targetId = targetId_example; // String | 
+final SnowflakeId targetId = targetId_example; // SnowflakeId | 
 
 try {
     api.revokeRequest(targetId);
@@ -233,7 +233,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **targetId** | **String**|  | [optional] 
+ **targetId** | **SnowflakeId**|  | [optional] 
 
 ### Return type
 
@@ -260,7 +260,7 @@ void (empty response body)
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getFriendsApi();
-final String userId = userId_example; // String | 
+final SnowflakeId userId = userId_example; // SnowflakeId | 
 
 try {
     final response = api.sendRequestById(userId);
@@ -274,7 +274,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **userId** | **String**|  | [optional] 
+ **userId** | **SnowflakeId**|  | [optional] 
 
 ### Return type
 

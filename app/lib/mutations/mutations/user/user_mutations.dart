@@ -33,13 +33,13 @@ class UserMutations {
         errorText: "",
       );
 
-  static MutationCallback<void> declineInvite(String id) =>
+  static MutationCallback<void> declineInvite(SnowflakeId id) =>
       (tsx) => tsx.callApi(
         (x) => x.getFriendsApi().declineRequest(senderId: id),
         errorText: "",
       );
 
-  static MutationCallback<void> revokeFriendInvite(String id) =>
+  static MutationCallback<void> revokeFriendInvite(SnowflakeId id) =>
       (tsx) => tsx.callApi(
         (x) => x.getFriendsApi().revokeRequest(targetId: id),
         errorText: "",

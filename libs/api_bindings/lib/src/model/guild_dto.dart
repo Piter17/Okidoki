@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:api_bindings/src/model/guild_channel_dto.dart';
+import 'package:snowflake_id/snowflake_id.dart';
 import 'package:api_bindings/src/model/guild_role_dto.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -40,7 +41,7 @@ class GuildDto {
   });
 
   @JsonKey(name: r'ownerId', required: false, includeIfNull: false)
-  final String? ownerId;
+  final SnowflakeId? ownerId;
 
   @JsonKey(name: r'roles', required: false, includeIfNull: false)
   final List<GuildRoleDto>? roles;
@@ -55,13 +56,13 @@ class GuildDto {
   final int? memberCount;
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
-  final String id;
+  final SnowflakeId id;
 
   @JsonKey(name: r'name', required: true, includeIfNull: false)
   final String name;
 
   @JsonKey(name: r'mainChannelId', required: false, includeIfNull: false)
-  final String? mainChannelId;
+  final SnowflakeId? mainChannelId;
 
   @JsonKey(name: r'image', required: false, includeIfNull: false)
   final String? image;

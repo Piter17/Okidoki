@@ -8,9 +8,11 @@ import 'package:api_bindings/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  | 
-**guildId** | **String** |  | 
+**id** | [**SnowflakeId**](SnowflakeId.md) |  | 
+**guildId** | [**SnowflakeId**](SnowflakeId.md) |  | 
 **name** | **String** |  | 
+**isEveryone** | **bool** |  | [optional] 
+**priority** | **int** |  | [optional] 
 **permissions** | **int** |  | [optional] 
 **color** | **int** |  | [optional] 
 

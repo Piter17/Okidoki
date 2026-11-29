@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:snowflake_id/snowflake_id.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -18,18 +19,18 @@ part 'identity_dto.g.dart';
 class IdentityDto {
   /// Returns a new [IdentityDto] instance.
   IdentityDto({
-    this.email,
-
     required this.userId,
+
+    this.email,
 
     required this.isEmailConfirmed,
   });
 
+  @JsonKey(name: r'userId', required: true, includeIfNull: false)
+  final SnowflakeId userId;
+
   @JsonKey(name: r'email', required: false, includeIfNull: false)
   final String? email;
-
-  @JsonKey(name: r'userId', required: true, includeIfNull: false)
-  final String userId;
 
   @JsonKey(name: r'isEmailConfirmed', required: true, includeIfNull: false)
   final bool isEmailConfirmed;
@@ -38,14 +39,14 @@ class IdentityDto {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is IdentityDto &&
-          other.email == email &&
           other.userId == userId &&
+          other.email == email &&
           other.isEmailConfirmed == isEmailConfirmed;
 
   @override
   int get hashCode =>
-      (email == null ? 0 : email.hashCode) +
       userId.hashCode +
+      (email == null ? 0 : email.hashCode) +
       isEmailConfirmed.hashCode;
 
   factory IdentityDto.fromJson(Map<String, dynamic> json) =>

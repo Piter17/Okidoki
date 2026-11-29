@@ -52,7 +52,7 @@
     {
       "label": "Build api bindings",
       "type": "shell",
-      "command": "${workspaceFolder}/scripts/api_gen.sh",
+      "command": "./api_gen.sh",
       "options": {
         "cwd": "${workspaceFolder}/libs/api_bindings"
       },

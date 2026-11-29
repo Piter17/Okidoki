@@ -17,12 +17,12 @@ FutureOr<domain.UserProfile> currentUserProfile(Ref ref) {
 @riverpod
 class UserProfile extends _$UserProfile {
   @override
-  FutureOr<domain.UserProfile> build(int userId) {
+  FutureOr<domain.UserProfile> build(SnowflakeId userId) {
     return ref
         .cacheFor(Duration(minutes: 10))
         .callApiConvert(
           (api, ct) => api.getUserProfileApi().getByUserId(
-            userId: userId.toString(),
+            userId: userId,
             cancelToken: ct,
           ),
           domain.UserProfile.fromDto,

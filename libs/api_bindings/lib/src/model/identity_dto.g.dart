@@ -7,9 +7,9 @@ part of 'identity_dto.dart';
 // **************************************************************************
 
 abstract class _$IdentityDtoCWProxy {
-  IdentityDto email(String? email);
+  IdentityDto userId(SnowflakeId userId);
 
-  IdentityDto userId(String userId);
+  IdentityDto email(String? email);
 
   IdentityDto isEmailConfirmed(bool isEmailConfirmed);
 
@@ -20,7 +20,7 @@ abstract class _$IdentityDtoCWProxy {
   /// ```dart
   /// IdentityDto(...).copyWith(id: 12, name: "My name")
   /// ```
-  IdentityDto call({String? email, String userId, bool isEmailConfirmed});
+  IdentityDto call({SnowflakeId userId, String? email, bool isEmailConfirmed});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -31,10 +31,10 @@ class _$IdentityDtoCWProxyImpl implements _$IdentityDtoCWProxy {
   final IdentityDto _value;
 
   @override
-  IdentityDto email(String? email) => call(email: email);
+  IdentityDto userId(SnowflakeId userId) => call(userId: userId);
 
   @override
-  IdentityDto userId(String userId) => call(userId: userId);
+  IdentityDto email(String? email) => call(email: email);
 
   @override
   IdentityDto isEmailConfirmed(bool isEmailConfirmed) =>
@@ -49,19 +49,19 @@ class _$IdentityDtoCWProxyImpl implements _$IdentityDtoCWProxy {
   /// ```
   @override
   IdentityDto call({
-    Object? email = const $CopyWithPlaceholder(),
     Object? userId = const $CopyWithPlaceholder(),
+    Object? email = const $CopyWithPlaceholder(),
     Object? isEmailConfirmed = const $CopyWithPlaceholder(),
   }) {
     return IdentityDto(
+      userId: userId == const $CopyWithPlaceholder() || userId == null
+          ? _value.userId
+          // ignore: cast_nullable_to_non_nullable
+          : userId as SnowflakeId,
       email: email == const $CopyWithPlaceholder()
           ? _value.email
           // ignore: cast_nullable_to_non_nullable
           : email as String?,
-      userId: userId == const $CopyWithPlaceholder() || userId == null
-          ? _value.userId
-          // ignore: cast_nullable_to_non_nullable
-          : userId as String,
       isEmailConfirmed:
           isEmailConfirmed == const $CopyWithPlaceholder() ||
               isEmailConfirmed == null
@@ -87,8 +87,8 @@ IdentityDto _$IdentityDtoFromJson(Map<String, dynamic> json) =>
     $checkedCreate('IdentityDto', json, ($checkedConvert) {
       $checkKeys(json, requiredKeys: const ['userId', 'isEmailConfirmed']);
       final val = IdentityDto(
+        userId: $checkedConvert('userId', (v) => SnowflakeId.fromJson(v)),
         email: $checkedConvert('email', (v) => v as String?),
-        userId: $checkedConvert('userId', (v) => v as String),
         isEmailConfirmed: $checkedConvert('isEmailConfirmed', (v) => v as bool),
       );
       return val;
@@ -96,7 +96,7 @@ IdentityDto _$IdentityDtoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$IdentityDtoToJson(IdentityDto instance) =>
     <String, dynamic>{
+      'userId': instance.userId.toJson(),
       'email': ?instance.email,
-      'userId': instance.userId,
       'isEmailConfirmed': instance.isEmailConfirmed,
     };

@@ -8,78 +8,80 @@ part 'guild.freezed.dart';
 @freezed
 sealed class Guild with _$Guild {
   const factory Guild.asMember({
-    required int? ownerId,
+    required SnowflakeId? ownerId,
     required List<GuildRole>? roles,
     required List<GuildChannel>? channels,
     required String? ownerUserName,
     required int? memberCount,
-    required int id,
+    required SnowflakeId id,
     required String name,
-    required int? mainChannelId,
+    required SnowflakeId? mainChannelId,
     required String? image,
   }) = GuildAsMember;
   const factory Guild.profile({
-    required int id,
+    required SnowflakeId id,
     required String name,
-    required int? mainChannelId,
+    required SnowflakeId? mainChannelId,
     required String? image,
   }) = GuildProfile;
 
   static GuildAsMember fromDto(GuildDto dto) {
     return GuildAsMember(
-      ownerId: dto.ownerId?.toInt(),
+      ownerId: dto.ownerId,
       roles: dto.roles?.map(GuildRole.fromDto).toList(),
       channels: dto.channels?.map(GuildChannel.fromDto).toList(),
       ownerUserName: dto.ownerUserName,
       memberCount: dto.memberCount,
-      id: dto.id.toInt(),
+      id: dto.id,
       name: dto.name,
-      mainChannelId: dto.mainChannelId?.toInt(),
+      mainChannelId: dto.mainChannelId,
       image: dto.image,
     );
   }
 
   static GuildProfile profileFromDto(GuildProfileDto dto) {
     return GuildProfile(
-      id: dto.id.toInt(),
+      id: dto.id,
       name: dto.name,
-      mainChannelId: dto.mainChannelId?.toInt(),
+      mainChannelId: dto.mainChannelId,
       image: dto.image,
     );
   }
 }
 
 class const GuildRole({
-  required final int id,
-  required final int guildId,
+  required final SnowflakeId id,
+  required final SnowflakeId guildId,
   required final String name,
-  required final int? permissions,
+  required final FlagsHelper<GuildPermissions>? permissions,
   required final int? color,
 }) {
   factory GuildRole.fromDto(GuildRoleDto dto) {
     return GuildRole(
-      id: dto.id.toInt(),
-      guildId: dto.guildId.toInt(),
+      id: dto.id,
+      guildId: dto.guildId,
       name: dto.name,
-      permissions: dto.permissions?.toInt(),
+      permissions: dto.permissions != null
+          ? FlagsHelper<GuildPermissions>(dto.permissions!.toInt())
+          : null,
       color: dto.color?.toInt(),
     );
   }
 }
 
 class const GuildChannel({
-  required final int id,
-  required final int guildId,
-  required final int? channelGroupId,
+  required final SnowflakeId id,
+  required final SnowflakeId guildId,
+  required final SnowflakeId? channelGroupId,
   required final String name,
   required final ChannelType? type,
   required final int? orderNumber,
 }) {
   factory GuildChannel.fromDto(GuildChannelDto dto) {
     return GuildChannel(
-      id: dto.id.toInt(),
-      guildId: dto.guildId.toInt(),
-      channelGroupId: dto.channelGroupId?.toInt(),
+      id: dto.id,
+      guildId: dto.guildId,
+      channelGroupId: dto.channelGroupId,
       name: dto.name,
       type: dto.type,
       orderNumber: dto.orderNumber?.toInt(),
@@ -88,14 +90,14 @@ class const GuildChannel({
 }
 
 class const GuildInvitation({
-  required final int id,
+  required final SnowflakeId id,
   required final String code,
   required final Guild guild,
   required final UserProfile createdBy,
 }) {
   factory GuildInvitation.fromDto(GuildInvitationDto dto) {
     return GuildInvitation(
-      id: dto.id.toInt(),
+      id: dto.id,
       guild: Guild.profileFromDto(dto.guild),
       code: dto.code,
       createdBy: UserProfile.fromDto(dto.createdBy),

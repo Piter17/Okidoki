@@ -38,8 +38,8 @@ class GuildIcon extends HookConsumerWidget {
                 ? null
                 : () => context.router.push(
                     GuildChatRoute(
-                      guildId: guildProfile!.id,
-                      channelId: guildProfile!.mainChannelId,
+                      guildId: guildProfile!.id.toString(),
+                      channelId: guildProfile!.mainChannelId.toString(),
                     ),
                   ),
             onHover: hovered.set,
@@ -174,7 +174,7 @@ class NavigatorBaseItem extends StatelessWidget {
     final av =
         child ??
         UserAvatar(
-          id: 1,
+          id: SnowflakeId.zero,
           image: image,
           radius: size,
         );

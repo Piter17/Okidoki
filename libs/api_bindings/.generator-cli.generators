@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/@openapitools/openapi-generator-cli/config.schema.json",
+  "spaces": 2,
+  "generator-cli": {
+    "version": "7.25.0",
+    "generators": {
+      "dart-client": {
+        "generatorName": "dart-dio",
+        "inputSpec": "https://api-dev.okidoki.fun/openapi/v1.json",
+        "output": "./generated/dart-client",
+        "config": "config.yaml",
+        "schemaMappings": {
+          "PasswordOptions": "PasswordOptionsDto",
+          "RegisterOptions": "RegisterOptionsDto",
+          "SnowflakeId": "SnowflakeId"
+        },
+        "importMappings": {
+          "SnowflakeId": "package:snowflake_id/snowflake_id.dart"
+        }
+      }
+    }
+  }
+}

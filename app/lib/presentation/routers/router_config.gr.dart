@@ -98,8 +98,8 @@ class FriendsRoute extends _i15.PageRouteInfo<void> {
 class GuildChatRoute extends _i15.PageRouteInfo<GuildChatRouteArgs> {
   GuildChatRoute({
     _i16.Key? key,
-    required int? channelId,
-    required int guildId,
+    required String? channelId,
+    required String? guildId,
     List<_i15.PageRouteInfo>? children,
   }) : super(
          GuildChatRoute.name,
@@ -120,8 +120,8 @@ class GuildChatRoute extends _i15.PageRouteInfo<GuildChatRouteArgs> {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<GuildChatRouteArgs>(
         orElse: () => GuildChatRouteArgs(
-          channelId: pathParams.optInt('channelId'),
-          guildId: pathParams.getInt('guildId'),
+          channelId: pathParams.optString('channelId'),
+          guildId: pathParams.optString('guildId'),
         ),
       );
       return _i5.GuildChatPage(
@@ -142,9 +142,9 @@ class GuildChatRouteArgs {
 
   final _i16.Key? key;
 
-  final int? channelId;
+  final String? channelId;
 
-  final int guildId;
+  final String? guildId;
 
   @override
   String toString() {
@@ -169,7 +169,7 @@ class GuildChatRouteArgs {
 class GuildRoute extends _i15.PageRouteInfo<GuildRouteArgs> {
   GuildRoute({
     _i16.Key? key,
-    required int guildId,
+    required String guildId,
     List<_i15.PageRouteInfo>? children,
   }) : super(
          GuildRoute.name,
@@ -185,7 +185,7 @@ class GuildRoute extends _i15.PageRouteInfo<GuildRouteArgs> {
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<GuildRouteArgs>(
-        orElse: () => GuildRouteArgs(guildId: pathParams.getInt('guildId')),
+        orElse: () => GuildRouteArgs(guildId: pathParams.getString('guildId')),
       );
       return _i6.GuildPage(key: args.key, guildId: args.guildId);
     },
@@ -197,7 +197,7 @@ class GuildRouteArgs {
 
   final _i16.Key? key;
 
-  final int guildId;
+  final String guildId;
 
   @override
   String toString() {

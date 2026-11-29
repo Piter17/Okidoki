@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:api_bindings/src/model/guild_profile_dto.dart';
+import 'package:snowflake_id/snowflake_id.dart';
 import 'package:api_bindings/src/model/user_profile_dto.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -30,7 +31,7 @@ class GuildInvitationDto {
   });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
-  final String id;
+  final SnowflakeId id;
 
   @JsonKey(name: r'guild', required: true, includeIfNull: false)
   final GuildProfileDto guild;

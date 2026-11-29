@@ -7,7 +7,7 @@ part of 'sent_request_dto.dart';
 // **************************************************************************
 
 abstract class _$SentRequestDtoCWProxy {
-  SentRequestDto targetId(String targetId);
+  SentRequestDto targetId(SnowflakeId targetId);
 
   SentRequestDto target(UserProfileDto target);
 
@@ -21,7 +21,7 @@ abstract class _$SentRequestDtoCWProxy {
   /// SentRequestDto(...).copyWith(id: 12, name: "My name")
   /// ```
   SentRequestDto call({
-    String targetId,
+    SnowflakeId targetId,
     UserProfileDto target,
     DateTime createdAt,
   });
@@ -35,7 +35,7 @@ class _$SentRequestDtoCWProxyImpl implements _$SentRequestDtoCWProxy {
   final SentRequestDto _value;
 
   @override
-  SentRequestDto targetId(String targetId) => call(targetId: targetId);
+  SentRequestDto targetId(SnowflakeId targetId) => call(targetId: targetId);
 
   @override
   SentRequestDto target(UserProfileDto target) => call(target: target);
@@ -60,7 +60,7 @@ class _$SentRequestDtoCWProxyImpl implements _$SentRequestDtoCWProxy {
       targetId: targetId == const $CopyWithPlaceholder() || targetId == null
           ? _value.targetId
           // ignore: cast_nullable_to_non_nullable
-          : targetId as String,
+          : targetId as SnowflakeId,
       target: target == const $CopyWithPlaceholder() || target == null
           ? _value.target
           // ignore: cast_nullable_to_non_nullable
@@ -88,7 +88,7 @@ SentRequestDto _$SentRequestDtoFromJson(Map<String, dynamic> json) =>
     $checkedCreate('SentRequestDto', json, ($checkedConvert) {
       $checkKeys(json, requiredKeys: const ['targetId', 'target', 'createdAt']);
       final val = SentRequestDto(
-        targetId: $checkedConvert('targetId', (v) => v as String),
+        targetId: $checkedConvert('targetId', (v) => SnowflakeId.fromJson(v)),
         target: $checkedConvert(
           'target',
           (v) => UserProfileDto.fromJson(v as Map<String, dynamic>),
@@ -103,7 +103,7 @@ SentRequestDto _$SentRequestDtoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$SentRequestDtoToJson(SentRequestDto instance) =>
     <String, dynamic>{
-      'targetId': instance.targetId,
+      'targetId': instance.targetId.toJson(),
       'target': instance.target.toJson(),
       'createdAt': instance.createdAt.toIso8601String(),
     };

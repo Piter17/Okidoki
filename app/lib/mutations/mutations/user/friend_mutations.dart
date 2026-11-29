@@ -3,9 +3,9 @@ import 'package:okidoki/utils/utils.dart';
 
 class FriendMutations {
   static Mutation<void> getSendInviteById() => Mutation<void>();
-  static MutationCallback<void> sendInviteByIdCb(int id) =>
+  static MutationCallback<void> sendInviteByIdCb(SnowflakeId id) =>
       (tsx) => tsx.callApi(
-        (x) => x.getFriendsApi().sendRequestById(userId: id.toString()),
+        (x) => x.getFriendsApi().sendRequestById(userId: id),
         errorText: "",
       );
 
@@ -16,23 +16,23 @@ class FriendMutations {
         errorText: "",
       );
   static Mutation<void> getAcceptInvite() => Mutation<void>();
-  static MutationCallback<void> acceptInviteCb(int id) =>
+  static MutationCallback<void> acceptInviteCb(SnowflakeId id) =>
       (tsx) => tsx.callApi(
-        (x) => x.getFriendsApi().acceptRequest(senderId: id.toString()),
+        (x) => x.getFriendsApi().acceptRequest(senderId: id),
         errorText: "",
       );
 
   static Mutation<void> getDeclineInvite() => Mutation<void>();
-  static MutationCallback<void> declineInviteCb(int id) =>
+  static MutationCallback<void> declineInviteCb(SnowflakeId id) =>
       (tsx) => tsx.callApi(
-        (x) => x.getFriendsApi().declineRequest(senderId: id.toString()),
+        (x) => x.getFriendsApi().declineRequest(senderId: id),
         errorText: "",
       );
 
   static Mutation<void> getRevokeFriendInvite() => Mutation<void>();
-  static MutationCallback<void> revokeFriendInviteCb(int id) =>
+  static MutationCallback<void> revokeFriendInviteCb(SnowflakeId id) =>
       (tsx) => tsx.callApi(
-        (x) => x.getFriendsApi().revokeRequest(targetId: id.toString()),
+        (x) => x.getFriendsApi().revokeRequest(targetId: id),
         errorText: "",
       );
 }

@@ -1,17 +1,18 @@
+import 'package:okidoki/domain/domain.dart' as domain;
 import 'package:okidoki/utils/riverpod_extensions.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:okidoki/domain/domain.dart' as domain;
+import 'package:snowflake_id/snowflake_id.dart';
 
 part 'guild.g.dart';
 
 @Riverpod()
 class Guild extends _$Guild {
   @override
-  FutureOr<domain.Guild> build(int id) async => await ref
+  FutureOr<domain.Guild> build(SnowflakeId id) async => await ref
       .cacheFor(const Duration(hours: 12))
       .callApiConvert(
         (api, ct) => api.getGuildsApi().getGuildById(
-          guildId: id.toString(),
+          guildId: id,
           cancelToken: ct,
         ),
         domain.Guild.fromDto,
@@ -37,7 +38,7 @@ class Guild extends _$Guild {
     }
   }
 
-  void removeChannel(int channelId) {
+  void removeChannel(SnowflakeId channelId) {
     final guild = state.value;
     if (guild is domain.GuildAsMember) {
       state = .data(

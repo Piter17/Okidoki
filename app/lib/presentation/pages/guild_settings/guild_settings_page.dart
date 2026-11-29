@@ -11,7 +11,7 @@ class GuildSettingsPage extends HookConsumerWidget {
 
   final List<SettingsTab> settings;
 
-  static Future<void> open(BuildContext context, int guildId) {
+  static Future<void> open(BuildContext context, SnowflakeId guildId) {
     final guildSettings = [
       SettingsTab(
         lang: (s) => s.guild_title,

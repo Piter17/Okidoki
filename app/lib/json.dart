@@ -7,7 +7,7 @@ class JsonConverter {
     return factory(json) as T;
   }
 
-  static T? tryFromJson<T>(Map<String, dynamic> json) {
+  static T? tryFromJson<T>(dynamic json) {
     final factory = _factories[T];
     return factory == null ? null : factory(json) as T;
   }

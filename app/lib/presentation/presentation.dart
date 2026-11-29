@@ -36,6 +36,7 @@ export 'pages/login/initial_page.dart';
 export 'pages/login/login_page.dart';
 export 'pages/login/register_page.dart';
 export 'pages/login/welcome_page.dart';
+export 'pages/main_page/chat_navigation_state.dart';
 export 'pages/main_page/main_page.dart';
 export 'pages/main_page/main_page_layout.dart';
 export 'pages/main_page/navigation_pane_layout.dart';

@@ -7,11 +7,11 @@ part of 'guild_profile_dto.dart';
 // **************************************************************************
 
 abstract class _$GuildProfileDtoCWProxy {
-  GuildProfileDto id(String id);
+  GuildProfileDto id(SnowflakeId id);
 
   GuildProfileDto name(String name);
 
-  GuildProfileDto mainChannelId(String? mainChannelId);
+  GuildProfileDto mainChannelId(SnowflakeId? mainChannelId);
 
   GuildProfileDto image(String? image);
 
@@ -23,9 +23,9 @@ abstract class _$GuildProfileDtoCWProxy {
   /// GuildProfileDto(...).copyWith(id: 12, name: "My name")
   /// ```
   GuildProfileDto call({
-    String id,
+    SnowflakeId id,
     String name,
-    String? mainChannelId,
+    SnowflakeId? mainChannelId,
     String? image,
   });
 }
@@ -38,13 +38,13 @@ class _$GuildProfileDtoCWProxyImpl implements _$GuildProfileDtoCWProxy {
   final GuildProfileDto _value;
 
   @override
-  GuildProfileDto id(String id) => call(id: id);
+  GuildProfileDto id(SnowflakeId id) => call(id: id);
 
   @override
   GuildProfileDto name(String name) => call(name: name);
 
   @override
-  GuildProfileDto mainChannelId(String? mainChannelId) =>
+  GuildProfileDto mainChannelId(SnowflakeId? mainChannelId) =>
       call(mainChannelId: mainChannelId);
 
   @override
@@ -68,7 +68,7 @@ class _$GuildProfileDtoCWProxyImpl implements _$GuildProfileDtoCWProxy {
       id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
-          : id as String,
+          : id as SnowflakeId,
       name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
@@ -76,7 +76,7 @@ class _$GuildProfileDtoCWProxyImpl implements _$GuildProfileDtoCWProxy {
       mainChannelId: mainChannelId == const $CopyWithPlaceholder()
           ? _value.mainChannelId
           // ignore: cast_nullable_to_non_nullable
-          : mainChannelId as String?,
+          : mainChannelId as SnowflakeId?,
       image: image == const $CopyWithPlaceholder()
           ? _value.image
           // ignore: cast_nullable_to_non_nullable
@@ -100,9 +100,12 @@ GuildProfileDto _$GuildProfileDtoFromJson(Map<String, dynamic> json) =>
     $checkedCreate('GuildProfileDto', json, ($checkedConvert) {
       $checkKeys(json, requiredKeys: const ['id', 'name']);
       final val = GuildProfileDto(
-        id: $checkedConvert('id', (v) => v as String),
+        id: $checkedConvert('id', (v) => SnowflakeId.fromJson(v)),
         name: $checkedConvert('name', (v) => v as String),
-        mainChannelId: $checkedConvert('mainChannelId', (v) => v as String?),
+        mainChannelId: $checkedConvert(
+          'mainChannelId',
+          (v) => v == null ? null : SnowflakeId.fromJson(v),
+        ),
         image: $checkedConvert('image', (v) => v as String?),
       );
       return val;
@@ -110,8 +113,8 @@ GuildProfileDto _$GuildProfileDtoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$GuildProfileDtoToJson(GuildProfileDto instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'id': instance.id.toJson(),
       'name': instance.name,
-      'mainChannelId': ?instance.mainChannelId,
+      'mainChannelId': ?instance.mainChannelId?.toJson(),
       'image': ?instance.image,
     };

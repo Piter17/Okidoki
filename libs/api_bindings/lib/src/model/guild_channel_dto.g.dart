@@ -7,11 +7,11 @@ part of 'guild_channel_dto.dart';
 // **************************************************************************
 
 abstract class _$GuildChannelDtoCWProxy {
-  GuildChannelDto id(String id);
+  GuildChannelDto id(SnowflakeId id);
 
-  GuildChannelDto guildId(String guildId);
+  GuildChannelDto guildId(SnowflakeId guildId);
 
-  GuildChannelDto channelGroupId(String? channelGroupId);
+  GuildChannelDto channelGroupId(SnowflakeId? channelGroupId);
 
   GuildChannelDto name(String name);
 
@@ -27,9 +27,9 @@ abstract class _$GuildChannelDtoCWProxy {
   /// GuildChannelDto(...).copyWith(id: 12, name: "My name")
   /// ```
   GuildChannelDto call({
-    String id,
-    String guildId,
-    String? channelGroupId,
+    SnowflakeId id,
+    SnowflakeId guildId,
+    SnowflakeId? channelGroupId,
     String name,
     ChannelType? type,
     int? orderNumber,
@@ -44,13 +44,13 @@ class _$GuildChannelDtoCWProxyImpl implements _$GuildChannelDtoCWProxy {
   final GuildChannelDto _value;
 
   @override
-  GuildChannelDto id(String id) => call(id: id);
+  GuildChannelDto id(SnowflakeId id) => call(id: id);
 
   @override
-  GuildChannelDto guildId(String guildId) => call(guildId: guildId);
+  GuildChannelDto guildId(SnowflakeId guildId) => call(guildId: guildId);
 
   @override
-  GuildChannelDto channelGroupId(String? channelGroupId) =>
+  GuildChannelDto channelGroupId(SnowflakeId? channelGroupId) =>
       call(channelGroupId: channelGroupId);
 
   @override
@@ -83,15 +83,15 @@ class _$GuildChannelDtoCWProxyImpl implements _$GuildChannelDtoCWProxy {
       id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
-          : id as String,
+          : id as SnowflakeId,
       guildId: guildId == const $CopyWithPlaceholder() || guildId == null
           ? _value.guildId
           // ignore: cast_nullable_to_non_nullable
-          : guildId as String,
+          : guildId as SnowflakeId,
       channelGroupId: channelGroupId == const $CopyWithPlaceholder()
           ? _value.channelGroupId
           // ignore: cast_nullable_to_non_nullable
-          : channelGroupId as String?,
+          : channelGroupId as SnowflakeId?,
       name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
@@ -123,9 +123,12 @@ GuildChannelDto _$GuildChannelDtoFromJson(Map<String, dynamic> json) =>
     $checkedCreate('GuildChannelDto', json, ($checkedConvert) {
       $checkKeys(json, requiredKeys: const ['id', 'guildId', 'name']);
       final val = GuildChannelDto(
-        id: $checkedConvert('id', (v) => v as String),
-        guildId: $checkedConvert('guildId', (v) => v as String),
-        channelGroupId: $checkedConvert('channelGroupId', (v) => v as String?),
+        id: $checkedConvert('id', (v) => SnowflakeId.fromJson(v)),
+        guildId: $checkedConvert('guildId', (v) => SnowflakeId.fromJson(v)),
+        channelGroupId: $checkedConvert(
+          'channelGroupId',
+          (v) => v == null ? null : SnowflakeId.fromJson(v),
+        ),
         name: $checkedConvert('name', (v) => v as String),
         type: $checkedConvert(
           'type',
@@ -141,9 +144,9 @@ GuildChannelDto _$GuildChannelDtoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$GuildChannelDtoToJson(GuildChannelDto instance) =>
     <String, dynamic>{
-      'id': instance.id,
-      'guildId': instance.guildId,
-      'channelGroupId': ?instance.channelGroupId,
+      'id': instance.id.toJson(),
+      'guildId': instance.guildId.toJson(),
+      'channelGroupId': ?instance.channelGroupId?.toJson(),
       'name': instance.name,
       'type': ?_$ChannelTypeEnumMap[instance.type],
       'orderNumber': ?instance.orderNumber,

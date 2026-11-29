@@ -8,11 +8,11 @@ import 'package:okidoki/utils/utils.dart';
 final createInvitationMutation = Mutation<GuildInvitationDto>();
 
 class GuildInvitePopup extends HookConsumerWidget {
-  final int guildId;
+  final SnowflakeId guildId;
 
   const new({super.key, required this.guildId});
 
-  static Future<void> open(BuildContext context, int guildId) {
+  static Future<void> open(BuildContext context, SnowflakeId guildId) {
     return showResponsivePopup(
       context: context,
       dialogConstraints: BoxConstraints(maxWidth: 420, maxHeight: 409),
@@ -28,8 +28,7 @@ class GuildInvitePopup extends HookConsumerWidget {
       Future(
         () => createInvitationMutation.run(ref, (tsx) async {
           return tsx.callApi(
-            (f) =>
-                f.getGuildsApi().createInvitation(guildId: guildId.toString()),
+            (f) => f.getGuildsApi().createInvitation(guildId: guildId),
           );
         }),
       );

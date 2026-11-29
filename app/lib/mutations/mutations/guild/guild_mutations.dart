@@ -31,12 +31,12 @@ class GuildMutations {
   static Mutation<GuildChannelDto> getCreateChannel() =>
       Mutation<GuildChannelDto>();
   static MutationCallback<GuildChannelDto> createChannelCb({
-    required int guildId,
+    required SnowflakeId guildId,
     required String name,
   }) =>
       (tsx) => tsx.callApi(
         (x) => x.getGuildsApi().createChannel(
-          guildId: guildId.toString(),
+          guildId: guildId,
           createGuildChannelRequest: CreateGuildChannelRequest(
             name: name,
             type: .text,
@@ -47,13 +47,13 @@ class GuildMutations {
 
   static Mutation<void> getRemoveChannel() => Mutation<void>();
   static MutationCallback<void> removeChannelCb({
-    required int guildId,
-    required int channelId,
+    required SnowflakeId guildId,
+    required SnowflakeId channelId,
   }) =>
       (tsx) => tsx.callApi(
         (x) => x.getGuildsApi().removeChannel(
-          guildId: guildId.toString(),
-          channelId: channelId.toString(),
+          guildId: guildId,
+          channelId: channelId,
         ),
         errorText: "Failed to remove channel $channelId in guild $guildId",
       );
@@ -61,12 +61,12 @@ class GuildMutations {
   static Mutation<GuildProfileDto> getUpdateImage() =>
       Mutation<GuildProfileDto>();
   static MutationCallback<GuildProfileDto> updateImageCb({
-    required int guildId,
+    required SnowflakeId guildId,
     required FileContent? image,
   }) =>
       (tsx) => tsx.callApi(
         (a) => a.getGuildsApi().updateImage(
-          guildId: guildId.toString(),
+          guildId: guildId,
           image: image?.toDio(),
         ),
         errorText: "Failed to update image for guild $guildId",
@@ -75,12 +75,12 @@ class GuildMutations {
   static Mutation<GuildProfileDto> getUpdateName() =>
       Mutation<GuildProfileDto>();
   static MutationCallback<GuildProfileDto> updateNameCb({
-    required int guildId,
+    required SnowflakeId guildId,
     required String name,
   }) =>
       (tsx) => tsx.callApi(
         (a) => a.getGuildsApi().updateName(
-          guildId: guildId.toString(),
+          guildId: guildId,
           updateGuildNameRequest: UpdateGuildNameRequest(
             name: name,
           ),
@@ -91,10 +91,10 @@ class GuildMutations {
   static Mutation<GuildInvitationDto> getCreateInvite() =>
       Mutation<GuildInvitationDto>();
   static MutationCallback<GuildInvitationDto> createInviteCb({
-    required int guildId,
+    required SnowflakeId guildId,
   }) =>
       (tsx) => tsx.callApi(
-        (a) => a.getGuildsApi().createInvitation(guildId: guildId.toString()),
+        (a) => a.getGuildsApi().createInvitation(guildId: guildId),
         errorText: "Failed to create invite for guild $guildId",
       );
 }

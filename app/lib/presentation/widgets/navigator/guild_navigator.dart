@@ -33,8 +33,8 @@ class const SideNavigatorBase({
 
 class const GuildNavigator({
   super.key,
-  required final int? guildId,
-  required final int? channelId,
+  required final SnowflakeId? guildId,
+  required final SnowflakeId? channelId,
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -67,9 +67,14 @@ class const GuildNavigator({
                   child: ChannelEntry(
                     channel,
                     channel.id == channelId,
-                    onTapOverride: () => context.router.push(
-                      GuildChatRoute(guildId: guildId!, channelId: channel.id),
-                    ),
+                    onTapOverride: channel.id == channelId
+                        ? null
+                        : () => context.router.push(
+                            GuildChatRoute(
+                              guildId: guildId!.toString(),
+                              channelId: channel.id.toString(),
+                            ),
+                          ),
                   ),
                 );
               },
@@ -85,8 +90,8 @@ class const GuildNavigator({
 
 class ChannelEntry extends StatelessWidget {
   final bool isSelected;
-  final int? guildId;
-  final int? channelId;
+  final SnowflakeId? guildId;
+  final SnowflakeId? channelId;
   final String? _name;
   final bool isSkeleton;
   final VoidCallback? onTapOverride;
@@ -112,7 +117,7 @@ class ChannelEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = _name ?? TextGen.channelName();
-    final onTap = isSkeleton ? null : (onTapOverride ?? () {});
+    final onTap = isSkeleton || isSelected ? null : onTapOverride;
 
     return Skeletonizer(
       enabled: isSkeleton,
@@ -147,7 +152,7 @@ class ChannelEntry extends StatelessWidget {
   }
 }
 
-class const GuildHeader({super.key, required final int? guildId})
+class const GuildHeader({super.key, required final SnowflakeId? guildId})
     extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {

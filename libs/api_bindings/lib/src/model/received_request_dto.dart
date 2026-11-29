@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:snowflake_id/snowflake_id.dart';
 import 'package:api_bindings/src/model/user_profile_dto.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -27,7 +28,7 @@ class ReceivedRequestDto {
   });
 
   @JsonKey(name: r'senderId', required: true, includeIfNull: false)
-  final String senderId;
+  final SnowflakeId senderId;
 
   @JsonKey(name: r'sender', required: true, includeIfNull: false)
   final UserProfileDto sender;

@@ -7,7 +7,7 @@ part of 'create_guild_channel_request.dart';
 // **************************************************************************
 
 abstract class _$CreateGuildChannelRequestCWProxy {
-  CreateGuildChannelRequest groupId(String? groupId);
+  CreateGuildChannelRequest groupId(SnowflakeId? groupId);
 
   CreateGuildChannelRequest name(String name);
 
@@ -21,7 +21,7 @@ abstract class _$CreateGuildChannelRequestCWProxy {
   /// CreateGuildChannelRequest(...).copyWith(id: 12, name: "My name")
   /// ```
   CreateGuildChannelRequest call({
-    String? groupId,
+    SnowflakeId? groupId,
     String name,
     ChannelType type,
   });
@@ -36,7 +36,8 @@ class _$CreateGuildChannelRequestCWProxyImpl
   final CreateGuildChannelRequest _value;
 
   @override
-  CreateGuildChannelRequest groupId(String? groupId) => call(groupId: groupId);
+  CreateGuildChannelRequest groupId(SnowflakeId? groupId) =>
+      call(groupId: groupId);
 
   @override
   CreateGuildChannelRequest name(String name) => call(name: name);
@@ -61,7 +62,7 @@ class _$CreateGuildChannelRequestCWProxyImpl
       groupId: groupId == const $CopyWithPlaceholder()
           ? _value.groupId
           // ignore: cast_nullable_to_non_nullable
-          : groupId as String?,
+          : groupId as SnowflakeId?,
       name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
@@ -91,7 +92,10 @@ CreateGuildChannelRequest _$CreateGuildChannelRequestFromJson(
 ) => $checkedCreate('CreateGuildChannelRequest', json, ($checkedConvert) {
   $checkKeys(json, requiredKeys: const ['name', 'type']);
   final val = CreateGuildChannelRequest(
-    groupId: $checkedConvert('groupId', (v) => v as String?),
+    groupId: $checkedConvert(
+      'groupId',
+      (v) => v == null ? null : SnowflakeId.fromJson(v),
+    ),
     name: $checkedConvert('name', (v) => v as String),
     type: $checkedConvert('type', (v) => $enumDecode(_$ChannelTypeEnumMap, v)),
   );
@@ -101,7 +105,7 @@ CreateGuildChannelRequest _$CreateGuildChannelRequestFromJson(
 Map<String, dynamic> _$CreateGuildChannelRequestToJson(
   CreateGuildChannelRequest instance,
 ) => <String, dynamic>{
-  'groupId': ?instance.groupId,
+  'groupId': ?instance.groupId?.toJson(),
   'name': instance.name,
   'type': _$ChannelTypeEnumMap[instance.type]!,
 };

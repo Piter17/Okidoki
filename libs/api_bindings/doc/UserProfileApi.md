@@ -9,7 +9,7 @@ All URIs are relative to *http://api-dev.okidoki.fun*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**getByUserId**](UserProfileApi.md#getbyuserid) | **GET** /api/UserProfile/GetUserProfile | 
+[**getByUserId**](UserProfileApi.md#getbyuserid) | **GET** /api/UserProfile/{userId} | 
 [**updateAvatar**](UserProfileApi.md#updateavatar) | **PATCH** /api/UserProfile/SetAvatar | 
 [**updateProfile**](UserProfileApi.md#updateprofile) | **PATCH** /api/UserProfile/profile | 
 
@@ -24,7 +24,7 @@ Method | HTTP request | Description
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getUserProfileApi();
-final String userId = userId_example; // String | 
+final SnowflakeId userId = userId_example; // SnowflakeId | 
 
 try {
     final response = api.getByUserId(userId);
@@ -38,7 +38,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **userId** | **String**|  | [optional] 
+ **userId** | **SnowflakeId**|  | 
 
 ### Return type
 
