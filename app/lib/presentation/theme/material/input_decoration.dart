@@ -1,6 +1,6 @@
 import 'package:okidoki/presentation/presentation.dart';
 
-InputDecorationTheme getInputDecoration(ColorPalette colors, Values values) {
+InputDecorationTheme getInputDecoration(SurfaceColors colors, Values values) {
   return InputDecorationTheme(
     fillColor: WidgetStateColor.fromMap({
       WidgetState.disabled: colors.disabled,

@@ -16,125 +16,112 @@ extension RiverpodX on Ref {
     return this;
   }
 
-  Future<R> callUnauthApi<R>(
-    Future<Response<R>> Function(ApiBindings api, CancelToken ct) f, [
-    String? throwError,
-  ]) => _callApi(f: f, throwError: throwError, authenticated: false);
-
-  Future<List<TEntity>> callApiConvertAll<TDto, TEntity>(
-    Future<Response<List<TDto>>> Function(ApiBindings api, CancelToken ct) f,
-    TEntity Function(TDto dto) transform, [
-    String? throwError,
-  ]) {
-    return callApiConvert(
-      f,
-      (x) => x.map(transform).toList(),
-      throwError,
-    );
-  }
-
-  Future<TEntity> callApiConvert<TDto, TEntity>(
-    Future<Response<TDto>> Function(ApiBindings api, CancelToken ct) f,
-    TEntity Function(TDto dto) transform, [
-    String? throwError,
-  ]) {
-    return _callApi(
-      f: f,
-      throwError: throwError,
-      authenticated: true,
-    ).then(transform);
-  }
-
   Future<R> callApi<R>(
-    Future<Response<R>> Function(ApiBindings api, CancelToken ct) f, [
-    String? throwError,
-  ]) {
-    return _callApi(
-      f: f,
-      throwError: throwError,
-      authenticated: true,
-    );
-  }
-
-  Future<R> _callApi<R>({
-    required Future<Response<R>> Function(ApiBindings api, CancelToken ct) f,
-    required bool authenticated,
-    String? throwError,
+    Future<Response<R>> Function(ApiBindings api, CancelToken ct) f, {
+    String errorTitle = 'API request failed',
+    bool authenticated = true,
   }) {
     final api = read(httpClientProvider(authenticated: authenticated))
         .requireValue;
     final ct = CancelToken();
     onDispose(ct.cancel);
-    return f(api, ct).resultOrThrow(throwError ?? "unkown error");
+    return _executeApiRequest(f(api, ct), errorTitle: errorTitle);
   }
 }
 
 extension TransactionMutationX on MutationTransaction {
-  Future<R> callApiE<R, E>(
+  Future<R> callApiWithError<R, E>(
     Future<Response<R>> Function(ApiBindings api) f, {
     required String errorTitle,
-    required dynamic Function(E ex) getError,
+    required String? Function(E error) getError,
     bool authenticated = true,
-  }) async {
+  }) {
     final api = get(httpClientProvider(authenticated: authenticated))
         .requireValue;
-    try {
-      final result = await f(api);
-      if (result.isSuccess && result.data is R) {
-        return result.data as R;
-      }
-      throw ApiException(
-        errorTitle,
-        "Request status code indicates success, but result could not be matched to response type (${R.toString()})",
-        StackTrace.current,
-      );
-    } catch (e, st) {
-      debugPrint([e, st].join("\n"));
-      if (e is DioException) {
-        print(["DioException", e.response?.data]);
-        final result = tryDeserialize<E>(e.response?.data);
-        final error = result.fold(
-          getError,
-          (error) => [
-            error.error,
-            if (e.message != null) "Inner Exception: ${e.message}",
-          ].join('\n'),
-        );
-        throw ApiException(errorTitle, error, st);
-      }
-    }
-    throw ApiException(
-      errorTitle,
-      "Request could not be handled. Unknown error <${R.toString()}, ${E.toString()}>.",
-      StackTrace.current,
+    return _executeApiRequest(
+      f(api),
+      errorTitle: errorTitle,
+      errorMessage: (error) => tryDeserialize<E>(error.response?.data).fold(
+        getError,
+        (_) => null,
+      ),
     );
   }
 
   Future<R> callApi<R>(
     Future<Response<R>> Function(ApiBindings api) f, {
-    String? errorText,
+    String errorTitle = 'API request failed',
     bool authenticated = true,
   }) {
     final api = get(httpClientProvider(authenticated: authenticated))
         .requireValue;
-    return f(api).resultOrThrow(errorText ?? "unkown error");
+    return _executeApiRequest(f(api), errorTitle: errorTitle);
   }
 }
 
-extension ResponseX<T> on Future<Response<T?>> {
-  Future<T> resultOrThrow(String error) async {
-    try {
-      final result = await this;
-      if (result.isSuccess && result.data is T) {
-        return result.data as T;
-      }
-      throw Exception(error);
-    } catch (e, st) {
-      if (e is DioException) {
-        debugPrint("resultOrThrow: ${e.error} ${e.response}");
-        throw ApiException("Dio $error", e, st);
-      }
-      throw ApiException(error, e, st);
-    }
+Future<R> _executeApiRequest<R>(
+  Future<Response<R>> request, {
+  required String errorTitle,
+  String? Function(DioException error)? errorMessage,
+}) async {
+  late final Response<R> response;
+  try {
+    response = await request;
+  } on DioException catch (error, stackTrace) {
+    final message =
+        errorMessage?.call(error) ??
+        error.message ??
+        'The server did not return a successful response.';
+    Error.throwWithStackTrace(
+      ApiException(
+        errorTitle,
+        message,
+        cause: error,
+        stackTrace: stackTrace,
+      ),
+      stackTrace,
+    );
   }
+
+  if (!response.isSuccess) {
+    final statusCode = response.statusCode;
+    final error = statusCode == null
+        ? DioException(
+            requestOptions: response.requestOptions,
+            response: response,
+            error: 'Response did not include an HTTP status code.',
+          )
+        : DioException.badResponse(
+            statusCode: statusCode,
+            requestOptions: response.requestOptions,
+            response: response,
+          );
+    Error.throwWithStackTrace(
+      ApiException(
+        errorTitle,
+        statusCode == null
+            ? 'The server returned a response without an HTTP status.'
+            : 'The server returned status $statusCode.',
+        cause: error,
+        stackTrace: StackTrace.current,
+      ),
+      StackTrace.current,
+    );
+  }
+
+  final data = response.data;
+  if (data is R) return data;
+
+  final error = StateError(
+    'Successful API response did not contain the expected $R value.',
+  );
+  Error.throwWithStackTrace(
+    ApiException(
+      errorTitle,
+      error.message,
+      cause: error,
+      stackTrace: StackTrace.current,
+    ),
+    StackTrace.current,
+  );
 }

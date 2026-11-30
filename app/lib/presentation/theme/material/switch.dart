@@ -1,24 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:okidoki/presentation/presentation.dart';
 
-SwitchThemeData getSwitchTheme(ColorPalette colors) {
+SwitchThemeData getSwitchTheme(
+  AccentColors colors,
+  SurfaceColors surface,
+) {
   Color resolveTrackColor(Set<WidgetState> states) {
     if (states.contains(WidgetState.disabled)) return colors.disabled;
     if (states.contains(WidgetState.selected)) {
       if (states.contains(WidgetState.pressed)) return colors.pressed;
-      if (states.contains(WidgetState.focused)) return colors.focus;
+      if (states.contains(WidgetState.focused)) return colors.focused;
       if (states.contains(WidgetState.hovered)) return colors.hover;
-      return colors.primary;
+      return colors.base;
     }
 
-    if (states.contains(WidgetState.pressed)) return colors.tone;
+    if (states.contains(WidgetState.pressed)) return surface.pressed;
     if (states.contains(WidgetState.hovered)) return colors.hover;
-    return colors.background;
+    return surface.background;
   }
 
   Color resolveThumbColor(Set<WidgetState> states) {
-    if (states.contains(WidgetState.disabled)) return colors.tone;
-    return states.contains(WidgetState.selected) ? colors.text : colors.text;
+    if (states.contains(WidgetState.disabled)) return surface.tone;
+    return states.contains(WidgetState.selected)
+        ? colors.onBase
+        : surface.onSurface;
   }
 
   Color resolveOutlineColor(Set<WidgetState> states) {
@@ -35,7 +40,7 @@ SwitchThemeData getSwitchTheme(ColorPalette colors) {
     overlayColor: WidgetStateProperty.resolveWith((states) {
       if (states.contains(WidgetState.disabled)) return null;
       if (states.contains(WidgetState.pressed)) return colors.pressed;
-      if (states.contains(WidgetState.focused)) return colors.focus;
+      if (states.contains(WidgetState.focused)) return colors.focused;
       if (states.contains(WidgetState.hovered)) return colors.hover;
       return null;
     }),

@@ -102,7 +102,7 @@ class UiMessage extends HookConsumerWidget {
       child: Container(
         decoration: BoxDecoration(
           color: editMode == true
-              ? context.appColors.info.color.withValues(alpha: 0.18)
+              ? context.appColors.info.base.withValues(alpha: 0.18)
               : context.palette.getHover(hovered.value),
           // border: colorSet == context.palette.background
           //     ? null

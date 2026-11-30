@@ -20,14 +20,14 @@ class UserProfile extends _$UserProfile {
   FutureOr<domain.UserProfile> build(SnowflakeId userId) {
     return ref
         .cacheFor(Duration(minutes: 10))
-        .callApiConvert(
+        .callApi(
           (api, ct) => api.getUserProfileApi().getByUserId(
             userId: userId,
             cancelToken: ct,
           ),
-          domain.UserProfile.fromDto,
-          ("Failed to fetch userProfile ($userId)"),
-        );
+          errorTitle: "Failed to fetch userProfile ($userId)",
+        )
+        .then(domain.UserProfile.fromDto);
   }
 
   void set(domain.UserProfile profile) {

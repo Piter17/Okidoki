@@ -10,13 +10,13 @@ class GuildInvite extends _$GuildInvite {
   FutureOr<GuildInvitation> build(String guildInvitationCode) {
     return ref
         .cacheFor(const Duration(minutes: 5))
-        .callApiConvert(
+        .callApi(
           (api, ct) => api.getGuildsApi().getInvitation(
             invitationCode: guildInvitationCode,
             cancelToken: ct,
           ),
-          GuildInvitation.fromDto,
-          "Failed to fetch guild invitation $guildInvitationCode",
-        );
+          errorTitle: "Failed to fetch guild invitation $guildInvitationCode",
+        )
+        .then(GuildInvitation.fromDto);
   }
 }

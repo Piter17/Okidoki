@@ -15,10 +15,11 @@ class AuthRepository extends BaseRepository {
   Future<void> addCredentials(AddCredentialsRequest request) async {
     return ref
         .callApi(
-          (x, ct) => x.getAuthApi().addCredentials(
+          (api, ct) => api.getAuthApi().addCredentials(
             addCredentialsRequest: request,
+            cancelToken: ct,
           ),
-          "Failed to add credentials",
+          errorTitle: "Failed to add credentials",
         )
         .then(
           (_) => ref.invalidate(currentUserProvider),

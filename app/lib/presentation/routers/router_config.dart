@@ -47,6 +47,11 @@ class AppRouter extends RootStackRouter {
           maintainState: false,
         ),
         AutoRoute(
+          page: TestSurfacesRoute.page,
+          path: 'testSurfaces',
+          maintainState: false,
+        ),
+        AutoRoute(
           page: SettingsRoute.page,
           path: 'settings',
           type: RouteType.cupertino(),

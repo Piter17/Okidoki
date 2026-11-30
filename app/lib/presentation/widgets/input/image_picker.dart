@@ -35,7 +35,7 @@ class _ImagePickerState extends State<ImagePicker> {
     final maxDiameter = widget._diameter ?? 150;
     final borderRadius = 50;
 
-    final outlineColor = context.appColors.bPrimary.border;
+    final outlineColor = context.palette.border;
 
     final overlay = InkWell(
       onTap: () async {

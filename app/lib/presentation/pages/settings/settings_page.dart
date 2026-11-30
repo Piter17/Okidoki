@@ -33,6 +33,15 @@ class SettingsPage extends HookWidget {
         pageBuilder: (context) => DeveloperSettingsPage(),
       ),
       SettingsTab.button(
+        lang: (s) => 'Test powierzchni',
+        icon: Icons.palette_outlined,
+        onTap: (context, ref) {
+          final router = context.router;
+          Navigator.of(context).pop();
+          router.push(TestSurfacesRoute());
+        },
+      ),
+      SettingsTab.button(
         lang: (x) => x.generic_logoff,
         icon: Icons.insert_chart_outlined_sharp,
         onTap: (context, ref) {

@@ -1,18 +1,12 @@
-## Dart constructors
+# Dart conventions
 
-Prefer Dart 3 primary constructors whenever they are valid and improve readability.
-
-Use primary constructors for simple data/domain classes:
-
-```dart
-class User(String name, {int age = 0});
-```
-
-Do not expand a primary constructor into a traditional constructor unless:
-
-initialization requires non-trivial logic,
-multiple fields need custom normalization,
-an initializer list is required,
-the class extends a superclass requiring explicit forwarding,
-the existing surrounding code consistently uses traditional constructors.
-When editing existing Dart code, preserve the constructor style already used nearby.
+- For Dart classes, prefer primary constructors when Dart language version is 3.13 or newer.
+- Never convert an existing primary constructor into a traditional constructor with separately declared fields.
+- Do not expand a concise declaration into:
+  - separately declared fields,
+  - a parameter list,
+  - and field assignments,
+  unless explicitly requested.
+- Preserve the existing use of `var`, `final`, named parameters, defaults, and `required`.
+- Use primary constructors also when creating new suitable classes.
+- When changing a class for another reason, preserve its existing constructor style.

@@ -14,7 +14,8 @@
       },
       "problemMatcher": [],
       "runOptions": {
-        "runOn": "folderOpen"
+        "runOn": "folderOpen",
+        "instanceLimit": 1
       }
     },
     {
@@ -30,7 +31,8 @@
       },
       "problemMatcher": [],
       "runOptions": {
-        "runOn": "folderOpen"
+        "runOn": "folderOpen",
+        "instanceLimit": 1
       }
     },
     {
@@ -46,7 +48,8 @@
       },
       "problemMatcher": [],
       "runOptions": {
-        "runOn": "folderOpen"
+        "runOn": "folderOpen",
+        "instanceLimit": 1
       }
     },
     {

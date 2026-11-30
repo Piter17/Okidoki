@@ -36,12 +36,17 @@ class GuildIcon extends HookConsumerWidget {
             backgroundColor: context.palette.tone,
             onTap: guildProfile == null
                 ? null
-                : () => context.router.push(
-                    GuildChatRoute(
-                      guildId: guildProfile!.id.toString(),
-                      channelId: guildProfile!.mainChannelId.toString(),
-                    ),
-                  ),
+                : () {
+                    final guild = guildProfile!;
+                    context.router.push(
+                      guild.mainChannelId == null
+                          ? GuildRoute(guildId: guild.id.toString())
+                          : GuildChatRoute(
+                              guildId: guild.id.toString(),
+                              channelId: guild.mainChannelId!.toString(),
+                            ),
+                    );
+                  },
             onHover: hovered.set,
           ).wrapIf(
             guildProfile != null,
@@ -213,10 +218,10 @@ class NavigatorBaseItem extends StatelessWidget {
             child: CustomPaint(
               size: Size.square(size),
               foregroundPainter: BadgePainter(
-                color: context.appColors.primary.color,
+                color: context.appColors.primary.base,
                 text: badgeText,
                 textStyle: context.fonts.caption1Stronger.withColor(
-                  context.appColors.bSecondary.background,
+                  context.appColors.primary.onBase,
                 ),
               ),
               child: av,

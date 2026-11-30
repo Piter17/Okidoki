@@ -34,7 +34,7 @@ class const MainPageLayout({
             onTap: () => AddCredentialsDialog.open(context),
             child: Container(
               alignment: Alignment.center,
-              color: context.appColors.info.color,
+              color: context.appColors.info.base,
               child: Padding(
                 padding: context.values.buttonPadding,
                 child: Text("Please set your email"),

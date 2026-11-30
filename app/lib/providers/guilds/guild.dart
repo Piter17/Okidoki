@@ -10,14 +10,14 @@ class Guild extends _$Guild {
   @override
   FutureOr<domain.Guild> build(SnowflakeId id) async => await ref
       .cacheFor(const Duration(hours: 12))
-      .callApiConvert(
+      .callApi(
         (api, ct) => api.getGuildsApi().getGuildById(
           guildId: id,
           cancelToken: ct,
         ),
-        domain.Guild.fromDto,
-        "Failed to fetch guild ($id)",
-      );
+        errorTitle: "Failed to fetch guild ($id)",
+      )
+      .then(domain.Guild.fromDto);
 
   void updateProfile(domain.Guild profile) => state.hasValue == false
       ? null

@@ -39,23 +39,23 @@ class _UserBottomBarState extends State<UserBottomBar> {
         decoration: BoxDecoration(
           borderRadius: context.values.border,
           border: Border.all(
-            color: context.appColors.bPopup.border,
+            color: context.palette.border,
           ),
           boxShadow: [
             BoxShadow(
               blurStyle: .outer,
-              color: context.appColors.bPopup.border.withValues(alpha: 0.5),
+              color: context.palette.border.withValues(alpha: 0.5),
               blurRadius: 4,
               offset: Offset(0, 2),
             ),
             BoxShadow(
               blurStyle: .outer,
-              color: context.appColors.bPopup.background.withValues(alpha: 0.5),
+              color: context.palette.background.withValues(alpha: 0.5),
               blurRadius: 4,
               offset: Offset(2, 0),
             ),
           ],
-          // color: context.appColors.bPopup.border,
+          // color: context.palette.border,
         ),
         // contextStyle: ContextColors.light,
         padding: context.values.containerPadding,
@@ -88,7 +88,7 @@ class _UserBottomBarState extends State<UserBottomBar> {
                             userState?.toLocalizedString(S.of(context)!) ??
                                 statusPlaceholder,
                             style: context.fonts.caption1.withColor(
-                              context.palette.text,
+                              context.palette.onSurface,
                             ),
                           ),
                         ],

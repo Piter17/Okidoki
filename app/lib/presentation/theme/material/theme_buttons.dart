@@ -3,13 +3,13 @@ import 'package:okidoki/presentation/presentation.dart';
 class ThemeButtons {
   static ButtonStyle getButtonStyle(
     ThemeFonts fonts,
-    ColorPalette colors,
+    AccentColors colors,
     Values values,
   ) => ButtonStyle(
     minimumSize: WidgetStateProperty.all(const Size(0, 48)),
     maximumSize: WidgetStateProperty.all(const Size(double.infinity, 48)),
     foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
-      return colors.primary;
+      return colors.base;
     }),
     textStyle: WidgetStatePropertyAll(fonts.bodyStrong),
     alignment: Alignment.centerLeft,
@@ -22,13 +22,13 @@ class ThemeButtons {
 
   static TextButtonThemeData getTextButtonTheme(
     ThemeFonts fonts,
-    ColorPalette colors,
+    AccentColors colors,
     Values values,
   ) => TextButtonThemeData(style: getButtonStyle(fonts, colors, values));
 
   static FilledButtonThemeData getFilledButtonTheme(
     ThemeFonts fonts,
-    ColorPalette colors,
+    AccentColors colors,
     Values values,
   ) {
     return FilledButtonThemeData(
@@ -36,20 +36,20 @@ class ThemeButtons {
         minimumSize: const WidgetStatePropertyAll(Size(0, 48)),
         maximumSize: const WidgetStatePropertyAll(Size(double.infinity, 48)),
         backgroundColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.disabled)) return colors.tone;
+          if (states.contains(WidgetState.disabled)) return colors.disabled;
           if (states.contains(WidgetState.pressed)) return colors.pressed;
-          if (states.contains(WidgetState.focused)) return colors.focus;
+          if (states.contains(WidgetState.focused)) return colors.focused;
           if (states.contains(WidgetState.hovered)) return colors.hover;
-          return colors.primary;
+          return colors.base;
         }),
         foregroundColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.disabled)) return colors.disabled;
-          return colors.text;
+          if (states.contains(WidgetState.disabled)) return colors.onDisabled;
+          return colors.onBase;
         }),
         overlayColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.disabled)) return null;
           if (states.contains(WidgetState.pressed)) return colors.pressed;
-          if (states.contains(WidgetState.focused)) return colors.focus;
+          if (states.contains(WidgetState.focused)) return colors.focused;
           if (states.contains(WidgetState.hovered)) return colors.hover;
           return null;
         }),

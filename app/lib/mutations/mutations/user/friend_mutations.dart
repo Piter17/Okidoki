@@ -6,33 +6,33 @@ class FriendMutations {
   static MutationCallback<void> sendInviteByIdCb(SnowflakeId id) =>
       (tsx) => tsx.callApi(
         (x) => x.getFriendsApi().sendRequestById(userId: id),
-        errorText: "",
+        errorTitle: "Failed to send friend request to user $id",
       );
 
   static Mutation<void> getSendInvite() => Mutation<void>();
   static MutationCallback<void> sendInviteCb(String username) =>
       (tsx) => tsx.callApi(
         (x) => x.getFriendsApi().sendRequestByUsername(username: username),
-        errorText: "",
+        errorTitle: "Failed to send friend request to $username",
       );
   static Mutation<void> getAcceptInvite() => Mutation<void>();
   static MutationCallback<void> acceptInviteCb(SnowflakeId id) =>
       (tsx) => tsx.callApi(
         (x) => x.getFriendsApi().acceptRequest(senderId: id),
-        errorText: "",
+        errorTitle: "Failed to accept friend request from user $id",
       );
 
   static Mutation<void> getDeclineInvite() => Mutation<void>();
   static MutationCallback<void> declineInviteCb(SnowflakeId id) =>
       (tsx) => tsx.callApi(
         (x) => x.getFriendsApi().declineRequest(senderId: id),
-        errorText: "",
+        errorTitle: "Failed to decline friend request from user $id",
       );
 
   static Mutation<void> getRevokeFriendInvite() => Mutation<void>();
   static MutationCallback<void> revokeFriendInviteCb(SnowflakeId id) =>
       (tsx) => tsx.callApi(
         (x) => x.getFriendsApi().revokeRequest(targetId: id),
-        errorText: "",
+        errorTitle: "Failed to revoke friend request to user $id",
       );
 }

@@ -1,5 +1,4 @@
 import 'package:api_bindings/api_bindings.dart';
-import 'package:okidoki/domain/domain.dart';
 import 'package:okidoki/mutations/mutations.dart';
 import 'package:okidoki/utils/utils.dart';
 
@@ -17,7 +16,7 @@ class ChatMutations {
             content: content,
           ),
         ),
-        errorText: "Failed to send message to chat $channelId",
+        errorTitle: "Failed to send message to chat $channelId",
       );
 
   static Mutation<ChatMessageDto> getEditMessage() =>
@@ -35,7 +34,7 @@ class ChatMutations {
             content: content,
           ),
         ),
-        errorText: "Failed to edit message $messageId",
+        errorTitle: "Failed to edit message $messageId",
       );
 
   static Mutation<void> getDeleteMessage() => Mutation<void>();
@@ -50,6 +49,6 @@ class ChatMutations {
             messageId: messageId,
           ),
         ),
-        errorText: "Failed to delete message $messageId",
+        errorTitle: "Failed to delete message $messageId",
       );
 }

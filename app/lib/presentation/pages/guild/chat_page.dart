@@ -11,16 +11,13 @@ class const GuildChatPage({
   @PathParam() required final String? guildId,
 }) extends StatefulHookConsumerWidget {
   @override
-  ConsumerState<GuildChatPage> createState() => _GuildChatPageState(
-    channelId: channelId.toNullableSnowflake(),
-    guildId: guildId.toNullableSnowflake(),
-  );
+  ConsumerState<GuildChatPage> createState() => _GuildChatPageState();
 }
 
-class _GuildChatPageState({
-  final SnowflakeId? channelId,
-  final SnowflakeId? guildId,
-}) extends ConsumerState<GuildChatPage> {
+class _GuildChatPageState extends ConsumerState<GuildChatPage> {
+  SnowflakeId? get channelId => widget.channelId.toNullableSnowflake();
+  SnowflakeId? get guildId => widget.guildId.toNullableSnowflake();
+
   final _editingMessage = ValueNotifier<ChatMessage?>(null);
 
   @override

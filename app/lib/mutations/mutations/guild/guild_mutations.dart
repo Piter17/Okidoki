@@ -14,7 +14,7 @@ class GuildMutations {
           name: name,
           image: image?.toDio(),
         ),
-        errorText: "Failed to create guild",
+        errorTitle: "Failed to create guild",
       );
 
   static Mutation<GuildDto> getJoin() => Mutation<GuildDto>();
@@ -25,7 +25,7 @@ class GuildMutations {
         (f) => f.getGuildsApi().acceptInvitation(
           invitationCode: code,
         ),
-        errorText: "Failed to join guild using ivitation $code",
+        errorTitle: "Failed to join guild using invitation $code",
       );
 
   static Mutation<GuildChannelDto> getCreateChannel() =>
@@ -42,7 +42,7 @@ class GuildMutations {
             type: .text,
           ),
         ),
-        errorText: "Failed to create channel in guild $guildId",
+        errorTitle: "Failed to create channel in guild $guildId",
       );
 
   static Mutation<void> getRemoveChannel() => Mutation<void>();
@@ -55,7 +55,7 @@ class GuildMutations {
           guildId: guildId,
           channelId: channelId,
         ),
-        errorText: "Failed to remove channel $channelId in guild $guildId",
+        errorTitle: "Failed to remove channel $channelId in guild $guildId",
       );
 
   static Mutation<GuildProfileDto> getUpdateImage() =>
@@ -69,7 +69,7 @@ class GuildMutations {
           guildId: guildId,
           image: image?.toDio(),
         ),
-        errorText: "Failed to update image for guild $guildId",
+        errorTitle: "Failed to update image for guild $guildId",
       );
 
   static Mutation<GuildProfileDto> getUpdateName() =>
@@ -85,7 +85,7 @@ class GuildMutations {
             name: name,
           ),
         ),
-        errorText: "Failed to update name for guild $guildId",
+        errorTitle: "Failed to update name for guild $guildId",
       );
 
   static Mutation<GuildInvitationDto> getCreateInvite() =>
@@ -95,6 +95,6 @@ class GuildMutations {
   }) =>
       (tsx) => tsx.callApi(
         (a) => a.getGuildsApi().createInvitation(guildId: guildId),
-        errorText: "Failed to create invite for guild $guildId",
+        errorTitle: "Failed to create invite for guild $guildId",
       );
 }

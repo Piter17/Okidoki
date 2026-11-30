@@ -1,8 +1,8 @@
 import 'package:okidoki/presentation/presentation.dart';
 
-class Surface({
+class const Surface({
   super.key,
-  final SurfaceThemes? variant,
+  final SurfaceThemes variant = .primary,
   final BorderRadius? borderRadius,
   final AlignmentGeometry? alignment,
   final EdgeInsetsGeometry? padding,
@@ -17,97 +17,88 @@ class Surface({
   final double? width,
   final double? height,
   final Widget? child,
-}) extends StatefulWidget {
-  this
-    : assert(margin == null || margin.isNonNegative),
-      assert(padding == null || padding.isNonNegative),
-      assert(decoration == null || decoration.debugAssertIsValid()),
-      assert(constraints == null || constraints.debugAssertIsValid()),
-      assert(decoration != null || clipBehavior == Clip.none);
-
-  static SurfaceState? of(BuildContext context) =>
-      context.findAncestorStateOfType<SurfaceState>();
-
-  @override
-  State<Surface> createState() => SurfaceState();
-}
-
-class SurfaceState extends State<Surface> {
-  // BoxDecoration getBoxDecoration(
-  //   BuildContext context,
-  //   BaseSurfaceStyle style,
-  //   ColorPalette palette,
-  // ) {
-  //   return BoxDecoration(
-  //     boxShadow: palette.shadow,
-  //     borderRadius: widget.borderRadius ?? context.values.borderS,
-  //     border: style is SurfaceStyle
-  //         ? style.border
-  //         : BoxBorder.all(
-  //             color: palette.border,
-  //             width: 3,
-  //           ),
-  //     color: palette.background,
-  //   );
-  // }
-
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final variant = widget.variant ?? .primary;
-    final themes = context.surfaceTheme;
-    final theme = themes.get(variant);
-
-    final textColor = theme.text;
-    final iconColor = theme.text;
-
-    final decoration = BoxDecoration(
-      boxShadow: theme.shadow,
-      borderRadius: theme.borderRadius,
-      color: theme.background,
+    final surfaceColors = context.appColors.surfaces.get(variant);
+    final colors = decoration?.color == null
+        ? surfaceColors
+        : SurfaceColors.generate(
+            decoration!.color!,
+            borderRadius: borderRadius ?? surfaceColors.borderRadius,
+            debugLabel: surfaceColors.debugLabel,
+          );
+    final baseDecoration = BoxDecoration(
+      color: colors.background,
+      borderRadius: borderRadius ?? colors.borderRadius,
+      boxShadow: colors.shadow,
+    );
+    final effectiveDecoration = baseDecoration
+        .merge(decoration)
+        .copyWith(
+          borderRadius:
+              borderRadius ?? decoration?.borderRadius ?? colors.borderRadius,
+        );
+    final localColorScheme = Theme.of(context).colorScheme.copyWith(
+      surface: colors.background,
+      onSurface: colors.onSurface,
+      onSurfaceVariant: colors.onSurfaceVariant,
+      surfaceContainerLowest: colors.background,
+      surfaceContainerLow: colors.background,
+      surfaceContainer: colors.tone,
+      surfaceContainerHigh: colors.tone,
+      surfaceContainerHighest: colors.tone,
+      outline: colors.outline,
+      outlineVariant: colors.border,
     );
 
-    final effectiveDecoration = widget.decoration;
-    //  widget.decoration?.copyWithDecoration(
-    decoration;
-    // );
-
-    return Container(
-      alignment: widget.alignment,
-      padding: widget.padding,
-      isAntiAlias: widget.isAntiAlias,
-      decoration: decoration,
-      foregroundDecoration: widget.foregroundDecoration,
-      constraints: widget.constraints,
-      margin: widget.margin,
-      transform: widget.transform,
-      transformAlignment: widget.transformAlignment,
-      clipBehavior: widget.clipBehavior,
-      width: widget.width,
-      height: widget.height,
-      child: widget.child != null
-          ? IconTheme(
-              data: IconThemeData(
-                color: iconColor,
-              ),
-              child: DefaultTextStyle(
-                style: context.fonts.body.withColor(textColor),
-                child: widget.child!,
-              ),
-            )
-          : null,
+    return Theme(
+      data: Theme.of(context).copyWith(colorScheme: localColorScheme),
+      child: SurfaceScope(
+        colors: colors,
+        child: Container(
+          alignment: alignment,
+          padding: padding,
+          isAntiAlias: isAntiAlias,
+          decoration: effectiveDecoration,
+          foregroundDecoration: foregroundDecoration,
+          constraints: constraints,
+          margin: margin,
+          transform: transform,
+          transformAlignment: transformAlignment,
+          clipBehavior: clipBehavior,
+          width: width,
+          height: height,
+          child: child == null
+              ? null
+              : IconTheme.merge(
+                  data: IconThemeData(color: colors.onSurface),
+                  child: DefaultTextStyle.merge(
+                    style: TextStyle(color: colors.onSurface),
+                    child: child!,
+                  ),
+                ),
+        ),
+      ),
     );
   }
 }
 
-extension BoxDecorationExtensions on BoxDecoration {
-  BoxDecoration copyWithDecoration(BoxDecoration newDecoration) => copyWith(
-    color: newDecoration.color,
-    image: newDecoration.image,
-    border: newDecoration.border,
-    borderRadius: newDecoration.borderRadius,
-    boxShadow: newDecoration.boxShadow,
-    gradient: newDecoration.gradient,
-    backgroundBlendMode: newDecoration.backgroundBlendMode,
-    shape: newDecoration.shape,
-  );
+extension on BoxDecoration {
+  BoxDecoration merge(BoxDecoration? other) {
+    if (other == null) {
+      return this;
+    }
+
+    return copyWith(
+      color: other.color,
+      image: other.image,
+      border: other.border,
+      borderRadius: other.borderRadius,
+      boxShadow: other.boxShadow,
+      gradient: other.gradient,
+      backgroundBlendMode: other.backgroundBlendMode,
+      shape: other.shape,
+    );
+  }
 }

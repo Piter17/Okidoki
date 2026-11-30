@@ -7,7 +7,8 @@ part 'register_options.g.dart';
 @riverpod
 Future<RegisterOptions> registerOptions(Ref ref) => ref
     .cacheFor(const Duration(days: 1))
-    .callUnauthApi(
-      (f, _) => f.getAuthApi().getRegisterOptions(),
+    .callApi(
+      (api, ct) => api.getAuthApi().getRegisterOptions(cancelToken: ct),
+      authenticated: false,
     )
     .then(RegisterOptions.fromDto);

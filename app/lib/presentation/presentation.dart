@@ -46,6 +46,7 @@ export 'pages/settings/developer_settings_page.dart';
 export 'pages/settings/language_settings_page.dart';
 export 'pages/settings/profile_settings_page.dart';
 export 'pages/settings/settings_page.dart';
+export 'pages/settings/test_surfaces_page.dart';
 export 'pages/settings/theme_settings_page.dart';
 export 'placeholder/placeholder_grid.dart';
 export 'routers/router_config.dart';

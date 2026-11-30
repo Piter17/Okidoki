@@ -1,6 +1,7 @@
 import 'package:okidoki/presentation/presentation.dart';
 import 'package:okidoki/providers/providers.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:snowflake_id/snowflake_id.dart';
 
 class const GuildList({
   super.key,
@@ -9,7 +10,10 @@ class const GuildList({
   Widget build(BuildContext context, WidgetRef ref) {
     final guilds = ref.watch(guildsProvider);
     final current = AutoRouter.of(context, watch: true).currentChild;
-    final selectedGuildId = current?.params.optInt('guildId');
+    final selectedGuildIdString = current?.params.optString('guildId');
+    final selectedGuildId = selectedGuildIdString == null
+        ? null
+        : SnowflakeId.fromString(selectedGuildIdString);
     final isFriendsSelected = current?.name == FriendsRoute.name;
 
     // final itemCount = guilds.isLoading ? 10 : guilds.requireValue.length;
