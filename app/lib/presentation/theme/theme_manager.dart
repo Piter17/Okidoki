@@ -10,25 +10,15 @@ export 'package:okidoki/presentation/theme/data/typography.dart'
 class const ThemeManager({
   super.key,
   required final Widget child,
-}) extends ConsumerStatefulWidget {
+}) extends ConsumerWidget {
   @override
-  ConsumerState<ThemeManager> createState() => ThemeManagerState();
-}
-
-class ThemeManagerState extends ConsumerState<ThemeManager> {
-  late ThemeFonts fonts;
-  late ThemeColors colors;
-  late MarkdownStyleSheet markdownStyleSheet;
-  late Brightness brightness;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final themeSettings = ref.watch(currentThemeProvider);
 
-    colors = ThemeColors.fromConfig(
+    final colors = ThemeColors.fromConfig(
       primaryColor: themeSettings.primaryColor,
       backgroundColor: themeSettings.backgroundColor,
-      transparency: 0.2,
+      transparency: themeSettings.transparency,
     );
 
     final fonts = ThemeFonts(colors);
@@ -38,11 +28,9 @@ class ThemeManagerState extends ConsumerState<ThemeManager> {
       fonts: fonts,
       values: values,
       markdownStyleSheet: fonts.getMarkdownStyle(),
-      child: Builder(
-        builder: (context) => Theme(
-          data: getTheme(context, fonts, colors, values),
-          child: widget.child,
-        ),
+      child: m.AnimatedTheme(
+        data: getTheme(fonts, colors, values),
+        child: child,
       ),
     );
   }
@@ -80,7 +68,6 @@ class ThemeValues extends InheritedWidget {
 }
 
 ThemeData getTheme(
-  BuildContext context,
   ThemeFonts fonts,
   ThemeColors colors,
   Values values,

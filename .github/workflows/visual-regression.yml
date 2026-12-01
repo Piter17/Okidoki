@@ -1,0 +1,53 @@
+name: Visual regression
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - stage
+
+jobs:
+  goldens:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.6
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate sources
+        run: dart run build_runner build --force-jit
+
+      - name: Run visual regression tests
+        run: flutter test --dart-define=CI=true --tags golden --reporter expanded
+
+      - name: Upload golden failure images
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: app/test/**/failures/**
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Add failure summary
+        if: failure()
+        run: |
+          {
+            echo "## Visual regression failed"
+            echo
+            echo "Download the \`golden-failures\` artifact for the expected, actual, and diff images."
+          } >> "$GITHUB_STEP_SUMMARY"
