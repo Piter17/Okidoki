@@ -48,13 +48,22 @@ Please follow the [installation procedure](#installation--usage) and then run th
 import 'package:api_bindings/api_bindings.dart';
 
 
-final api = ApiBindings().getAuthApi();
-final AddCredentialsRequest addCredentialsRequest = ; // AddCredentialsRequest | 
+final api = ApiBindings().getAdminAuditApi();
+final String actorId = actorId_example; // String | 
+final String action = action_example; // String | 
+final String targetKind = targetKind_example; // String | 
+final String targetId = targetId_example; // String | 
+final AuditLogOutcome outcome = ; // AuditLogOutcome | 
+final DateTime from = 2013-10-20T19:20:30+01:00; // DateTime | 
+final DateTime to = 2013-10-20T19:20:30+01:00; // DateTime | 
+final String beforeId = beforeId_example; // String | 
+final int limit = 56; // int | 
 
 try {
-    api.addCredentials(addCredentialsRequest);
+    final response = await api.query(actorId, action, targetKind, targetId, outcome, from, to, beforeId, limit);
+    print(response);
 } on DioException catch (e) {
-    print("Exception when calling AuthApi->addCredentials: $e\n");
+    print("Exception when calling AdminAuditApi->query: $e\n");
 }
 
 ```
@@ -65,6 +74,7 @@ All URIs are relative to *http://api-dev.okidoki.fun*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+[*AdminAuditApi*](doc/AdminAuditApi.md) | [**query**](doc/AdminAuditApi.md#query) | **GET** /api/admin/audit | 
 [*AuthApi*](doc/AuthApi.md) | [**addCredentials**](doc/AuthApi.md#addcredentials) | **POST** /api/auth/credentials | 
 [*AuthApi*](doc/AuthApi.md) | [**getInfo**](doc/AuthApi.md#getinfo) | **GET** /api/auth/manage/info | 
 [*AuthApi*](doc/AuthApi.md) | [**getRegisterOptions**](doc/AuthApi.md#getregisteroptions) | **GET** /api/auth/registerOptions | 
@@ -110,6 +120,7 @@ Class | Method | HTTP request | Description
 [*GuildsApi*](doc/GuildsApi.md) | [**updateName**](doc/GuildsApi.md#updatename) | **PATCH** /api/Guilds/{guildId}/name | 
 [*UserApi*](doc/UserApi.md) | [**getMe**](doc/UserApi.md#getme) | **GET** /api/User | 
 [*UserApi*](doc/UserApi.md) | [**updateUsername**](doc/UserApi.md#updateusername) | **PATCH** /api/User/SetUserName | 
+[*UserProfileApi*](doc/UserProfileApi.md) | [**callGet**](doc/UserProfileApi.md#callget) | **GET** /api/UserProfile | 
 [*UserProfileApi*](doc/UserProfileApi.md) | [**getByUserId**](doc/UserProfileApi.md#getbyuserid) | **GET** /api/UserProfile/{userId} | 
 [*UserProfileApi*](doc/UserProfileApi.md) | [**updateAvatar**](doc/UserProfileApi.md#updateavatar) | **PATCH** /api/UserProfile/SetAvatar | 
 [*UserProfileApi*](doc/UserProfileApi.md) | [**updateProfile**](doc/UserProfileApi.md#updateprofile) | **PATCH** /api/UserProfile/profile | 
@@ -121,6 +132,9 @@ Class | Method | HTTP request | Description
  - [AddCredentialsRequest](doc/AddCredentialsRequest.md)
  - [AnonymousRegister](doc/AnonymousRegister.md)
  - [AnonymusRegistrationRequest](doc/AnonymusRegistrationRequest.md)
+ - [ApplicationRole](doc/ApplicationRole.md)
+ - [AuditLogEntry](doc/AuditLogEntry.md)
+ - [AuditLogOutcome](doc/AuditLogOutcome.md)
  - [ChannelType](doc/ChannelType.md)
  - [ChatMessageDto](doc/ChatMessageDto.md)
  - [CreateGuildChannelRequest](doc/CreateGuildChannelRequest.md)

@@ -51,6 +51,10 @@
   "profile_account_name": "Account name",
   "profile_placeholder": "Profile option",
   "guild_add_channel": "Add channel",
+  "guild_create_channel_title": "Create channel",
+  "guild_create_channel_description": "Give the channel a short, recognizable name.",
+  "guild_channel_name": "Channel name",
+  "guild_channel_name_hint": "e.g. general",
   "guild_remove_channel": "Remove channel",
   "guild_invite_friends": "Invite friends to: {guildName}",
   "guild_settings": "Community settings",
@@ -58,6 +62,8 @@
   "guild_private_message": "Private message",
   "guild_invite_server": "Invite to community",
   "guild_invite_friend": "Invite to friends",
+  "guild_invite_prompt": "Invite friends to",
+  "guild_invite_creating": "Creating invitation…",
   "guild_create_title": "Create a new community",
   "guild_create_prompt": "Create your own community for your friends and loved ones",
   "guild_create_button": "Create community",
@@ -69,6 +75,21 @@
   "guild_name": "Community name",
   "guild_roles": "Roles",
   "auth_connection_error": "Unable to connect to the server\n{error}",
+  "auth_welcome_title": "Welcome to Okidoki!",
+  "auth_welcome_description": "Chat, share and stay close to your communities.",
+  "auth_login_title": "Welcome back",
+  "auth_login_description": "Sign in to continue to Okidoki.",
+  "auth_register_title": "Create your account",
+  "auth_register_description": "Join Okidoki and start connecting.",
+  "auth_register_invite_description": "Create an account to accept your invitation.",
+  "auth_no_account": "Don't have an account? Register.",
+  "auth_existing_account": "Already have an account",
+  "auth_register_options_error": "Unable to load registration options.",
+  "auth_register_options_error_help": "Check your internet connection and try again.",
+  "auth_invite_title": "You're invited",
+  "auth_invite_inviter": "{inviterName} invited you to",
+  "auth_invite_unavailable": "This invitation is no longer available.",
+  "generic_version": "Version {version} ({buildNumber})",
   "generic_retry": "Try again",
   "auth_go_to_login": "Go to login",
   "chat_message_hint": "Write to @{channelName}",
@@ -95,6 +116,15 @@
   },
   "@auth_connection_error": {
     "placeholders": {"error": {"type": "String"}}
+  },
+  "@auth_invite_inviter": {
+    "placeholders": {"inviterName": {"type": "String"}}
+  },
+  "@generic_version": {
+    "placeholders": {
+      "version": {"type": "String"},
+      "buildNumber": {"type": "String"}
+    }
   },
   "@chat_message_hint": {
     "placeholders": {"channelName": {"type": "String"}}

@@ -68,6 +68,21 @@ Widget welcomePreview() => VisualScenarioComparisonWidget(
   scenario: visualScenario('welcome'),
 );
 
+@OkidokiVisualPreview(scenarioId: 'login')
+Widget loginPreview() => VisualScenarioComparisonWidget(
+  scenario: visualScenario('login'),
+);
+
+@OkidokiVisualPreview(scenarioId: 'register')
+Widget registerPreview() => VisualScenarioComparisonWidget(
+  scenario: visualScenario('register'),
+);
+
+@OkidokiVisualPreview(scenarioId: 'register-mobile')
+Widget registerMobilePreview() => VisualScenarioComparisonWidget(
+  scenario: visualScenario('register-mobile'),
+);
+
 @OkidokiVisualPreview(scenarioId: 'theme-settings')
 Widget themeSettingsPreview() => VisualScenarioComparisonWidget(
   scenario: visualScenario('theme-settings'),
@@ -81,6 +96,16 @@ Widget languageSettingsPreview() => VisualScenarioComparisonWidget(
 @OkidokiVisualPreview(scenarioId: 'add-channel')
 Widget addChannelPreview() => VisualScenarioComparisonWidget(
   scenario: visualScenario('add-channel'),
+);
+
+@OkidokiVisualPreview(scenarioId: 'guild-invite')
+Widget guildInvitePreview() => VisualScenarioComparisonWidget(
+  scenario: visualScenario('guild-invite'),
+);
+
+@OkidokiVisualPreview(scenarioId: 'guild-invite-mobile')
+Widget guildInviteMobilePreview() => VisualScenarioComparisonWidget(
+  scenario: visualScenario('guild-invite-mobile'),
 );
 
 @OkidokiVisualPreview(scenarioId: 'loading')

@@ -6,105 +6,89 @@ class UserBottomBar extends StatefulWidget {
   const UserBottomBar({
     super.key,
     required this.user,
-  }) : isSkeleton = false;
+    this.isSkeleton = false,
+    this.onProfileTap,
+  });
 
-  const new skeleton({super.key}) : isSkeleton = true, user = null;
+  const UserBottomBar.skeleton({super.key})
+    : user = null,
+      isSkeleton = true,
+      onProfileTap = null;
 
   final UserProfile? user;
   final bool isSkeleton;
+  final VoidCallback? onProfileTap;
 
   @override
   State<UserBottomBar> createState() => _UserBottomBarState();
 }
 
 class _UserBottomBarState extends State<UserBottomBar> {
-  late final String usernamePlaceholder;
-  late final String statusPlaceholder;
+  late final String _usernamePlaceholder;
+  late final String _accountPlaceholder;
 
   @override
   void initState() {
     super.initState();
-    usernamePlaceholder = TextGen.nick();
-    statusPlaceholder = TextGen.sentence(1, 2);
+    _usernamePlaceholder = TextGen.nick();
+    _accountPlaceholder = TextGen.nick();
   }
 
   @override
   Widget build(BuildContext context) {
-    final image = widget.user?.profilePicture;
-    final username = widget.user?.nickname ?? usernamePlaceholder;
-    final UserState? userState = null;
+    final user = widget.user;
+    final isSkeleton = widget.isSkeleton;
+    final title =
+        user?.nickname ??
+        (isSkeleton ? _usernamePlaceholder : context.s.user_status_placeholder);
+    final subtitle =
+        user?.userName ??
+        (isSkeleton ? _accountPlaceholder : context.s.user_status_placeholder);
+    final avatar = UserAvatar(
+      id: user?.id ?? SnowflakeId.zero,
+      image: user?.profilePicture,
+      diameter: 40,
+    );
+
     return Skeletonizer(
-      enabled: widget.isSkeleton,
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: context.values.border,
-          border: Border.all(
-            color: context.palette.border,
-          ),
-          boxShadow: [
-            BoxShadow(
-              blurStyle: .outer,
-              color: context.palette.border.withValues(alpha: 0.5),
-              blurRadius: 4,
-              offset: Offset(0, 2),
+      enabled: isSkeleton,
+      child: InteractiveSurface(
+        onTap: isSkeleton ? null : widget.onProfileTap,
+        borderRadius: context.values.border,
+        builder: (context, isHighlighted, child) {
+          final glass = context.glassTheme;
+          return GlassSurface(
+            borderRadius: context.values.border,
+            opacity: glass.opacity * (isHighlighted ? 1 : 0.45),
+            borderOpacity: glass.borderOpacity * (isHighlighted ? 1 : 0.35),
+            shadowOpacity: isHighlighted ? 0.18 : 0.08,
+            padding: context.values.containerPadding,
+            child: child,
+          );
+        },
+        child: Row(
+          spacing: context.values.spacingS,
+          children: [
+            Expanded(
+              child: UserIdentity(
+                avatar: user?.state == null || isSkeleton
+                    ? avatar
+                    : AvatarStatusBadge(
+                        state: user!.state!,
+                        child: avatar,
+                      ),
+                title: title,
+                subtitle: subtitle,
+              ),
             ),
-            BoxShadow(
-              blurStyle: .outer,
-              color: context.palette.background.withValues(alpha: 0.5),
-              blurRadius: 4,
-              offset: Offset(2, 0),
+            Skeleton.keep(
+              child: IconButton(
+                tooltip: context.s.settings_user,
+                icon: const Icon(Icons.settings),
+                onPressed: () => SettingsPage.open(context),
+              ),
             ),
           ],
-          // color: context.palette.border,
-        ),
-        // contextStyle: ContextColors.light,
-        padding: context.values.containerPadding,
-        child: Container(
-          // height: 60,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            mainAxisSize: .max,
-            children: [
-              Expanded(
-                child: InkWell(
-                  onTap: () {},
-                  borderRadius: context.values.border,
-                  child: Row(
-                    children: [
-                      UserAvatar(
-                        id: widget.user?.id ?? SnowflakeId.zero,
-                        image: image,
-                        userState: userState,
-                      ),
-                      Space(),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            username,
-                            style: context.fonts.bodyStrong,
-                          ),
-                          Text(
-                            userState?.toLocalizedString(S.of(context)!) ??
-                                statusPlaceholder,
-                            style: context.fonts.caption1.withColor(
-                              context.palette.onSurface,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Skeleton.keep(
-                child: IconButton(
-                  icon: Icon(Icons.settings),
-                  onPressed: () => SettingsPage.open(context),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );

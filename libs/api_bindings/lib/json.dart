@@ -2,6 +2,8 @@
 import 'package:api_bindings/src/model/access_token_response.dart';
 import 'package:api_bindings/src/model/add_credentials_request.dart';
 import 'package:api_bindings/src/model/anonymus_registration_request.dart';
+import 'package:api_bindings/src/model/application_role.dart';
+import 'package:api_bindings/src/model/audit_log_entry.dart';
 import 'package:api_bindings/src/model/chat_message_dto.dart';
 import 'package:api_bindings/src/model/create_chat_message_request.dart';
 import 'package:api_bindings/src/model/create_guild_channel_request.dart';
@@ -62,6 +64,8 @@ class JsonConverter {
     AccessTokenResponse: (json) => AccessTokenResponse.fromJson(json as Map<String, dynamic>),
     AddCredentialsRequest: (json) => AddCredentialsRequest.fromJson(json as Map<String, dynamic>),
     AnonymusRegistrationRequest: (json) => AnonymusRegistrationRequest.fromJson(json as Map<String, dynamic>),
+    ApplicationRole: (json) => ApplicationRole.fromJson(json as Map<String, dynamic>),
+    AuditLogEntry: (json) => AuditLogEntry.fromJson(json as Map<String, dynamic>),
     ChatMessageDto: (json) => ChatMessageDto.fromJson(json as Map<String, dynamic>),
     CreateChatMessageRequest: (json) => CreateChatMessageRequest.fromJson(json as Map<String, dynamic>),
     CreateGuildChannelRequest: (json) => CreateGuildChannelRequest.fromJson(json as Map<String, dynamic>),

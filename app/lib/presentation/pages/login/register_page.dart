@@ -27,17 +27,40 @@ class const RegisterPage({super.key, final String? guildInvitationCode})
     );
 
     return Column(
+      mainAxisSize: .min,
+      crossAxisAlignment: .stretch,
+      spacing: 20,
       children: [
+        Column(
+          spacing: 6,
+          children: [
+            Text(
+              context.s.auth_register_title,
+              style: context.fonts.title2,
+              textAlign: .center,
+            ),
+            Text(
+              guildInvitationCode == null
+                  ? context.s.auth_register_description
+                  : context.s.auth_register_invite_description,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+              textAlign: .center,
+            ),
+          ],
+        ),
         ReactiveForm(
           formGroup: form.requireValue,
           child: Column(
-            spacing: context.values.spacing,
+            crossAxisAlignment: .stretch,
+            spacing: context.values.spacingS,
             children: [
               ReactiveTextField(
                 formControlName: RegisterForm.profileName,
                 decoration: InputDecoration(
                   labelText: context.s.profile_display_name,
-                  helperText: " ",
+                  prefixIcon: const Icon(Icons.badge_outlined),
                 ),
               ),
               if (form.requireValue is FullRegisterForm) ...[
@@ -45,7 +68,7 @@ class const RegisterPage({super.key, final String? guildInvitationCode})
                   formControlName: FullRegisterForm.email,
                   decoration: InputDecoration(
                     labelText: context.s.generic_email,
-                    helperText: " ",
+                    prefixIcon: const Icon(Icons.alternate_email_rounded),
                   ),
                 ),
                 ReactiveTextField(
@@ -53,14 +76,22 @@ class const RegisterPage({super.key, final String? guildInvitationCode})
                   obscureText: true,
                   decoration: InputDecoration(
                     labelText: context.s.generic_password,
-                    helperText: " ",
+                    prefixIcon: const Icon(Icons.lock_outline_rounded),
                   ),
                 ),
               ],
+              const SizedBox(height: 8),
               ReactiveFormConsumer(
-                builder: (_, formGroup, child) => Button(
-                  onPressed: formGroup.valid && isBusy == false ? send : null,
-                  child: Text(context.s.generic_register),
+                builder: (_, formGroup, child) => Button.icon(
+                  onPressed: formGroup.valid && !isBusy ? send : null,
+                  buttonType: ButtonType.primary,
+                  icon: isBusy
+                      ? const SizedBox.square(
+                          dimension: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.person_add_alt_1_rounded),
+                  label: Text(context.s.generic_register),
                 ),
               ),
             ],
@@ -70,7 +101,7 @@ class const RegisterPage({super.key, final String? guildInvitationCode})
           child: Button(
             onPressed: () => context.router.navigate(LoginRoute()),
             buttonType: ButtonType.text,
-            child: Text("Mam już konto"),
+            child: Text(context.s.auth_existing_account),
           ),
         ),
       ],

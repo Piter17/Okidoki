@@ -3,7 +3,7 @@ import 'package:okidoki/forms/forms.dart';
 import 'package:okidoki/mutations/mutations.dart';
 import 'package:okidoki/presentation/presentation.dart'
     hide ValueListenableBuilder;
-import 'package:okidoki/providers/providers.dart' hide LoginForm;
+import 'package:okidoki/providers/providers.dart';
 
 @RoutePage()
 class const LoginPage({super.key}) extends HookConsumerWidget {
@@ -25,17 +25,38 @@ class const LoginPage({super.key}) extends HookConsumerWidget {
     );
 
     return Column(
+      mainAxisSize: .min,
+      crossAxisAlignment: .stretch,
+      spacing: 20,
       children: [
+        Column(
+          spacing: 6,
+          children: [
+            Text(
+              context.s.auth_login_title,
+              style: context.fonts.title2,
+              textAlign: .center,
+            ),
+            Text(
+              context.s.auth_login_description,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+              textAlign: .center,
+            ),
+          ],
+        ),
         ReactiveForm(
           formGroup: form.requireValue,
           child: Column(
-            spacing: context.values.spacing,
+            crossAxisAlignment: .stretch,
+            spacing: context.values.spacingS,
             children: [
               ReactiveTextField(
                 formControlName: LoginForm.email,
                 decoration: InputDecoration(
                   labelText: context.s.generic_email,
-                  helperText: " ",
+                  prefixIcon: const Icon(Icons.alternate_email_rounded),
                 ),
               ),
               ReactiveTextField(
@@ -43,14 +64,22 @@ class const LoginPage({super.key}) extends HookConsumerWidget {
                 obscureText: true,
                 decoration: InputDecoration(
                   labelText: context.s.generic_password,
-                  helperText: " ",
+                  prefixIcon: const Icon(Icons.lock_outline_rounded),
                 ),
                 onSubmitted: (_) => send(),
               ),
+              const SizedBox(height: 8),
               ReactiveFormConsumer(
-                builder: (_, formGroup, child) => Button(
-                  onPressed: formGroup.valid && isBusy == false ? send : null,
-                  child: Text(context.s.generic_login),
+                builder: (_, formGroup, child) => Button.icon(
+                  onPressed: formGroup.valid && !isBusy ? send : null,
+                  buttonType: ButtonType.primary,
+                  icon: isBusy
+                      ? const SizedBox.square(
+                          dimension: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.login_rounded),
+                  label: Text(context.s.generic_login),
                 ),
               ),
             ],
@@ -59,7 +88,7 @@ class const LoginPage({super.key}) extends HookConsumerWidget {
         Button(
           onPressed: () => context.router.push(RegisterRoute()),
           buttonType: ButtonType.text,
-          child: Text("Nie masz konta? Zarejestruj się."),
+          child: Text(context.s.auth_no_account),
         ),
       ],
     );

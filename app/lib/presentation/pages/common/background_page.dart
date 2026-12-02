@@ -17,55 +17,85 @@ class const BackgroundPage({
   Widget build(BuildContext context, WidgetRef ref) {
     final appVersion = ref.watch(appVersionProvider);
 
-    final constrained = ConstrainedBox(
-      constraints: const BoxConstraints(
-        maxHeight: 500,
-        maxWidth: 300,
-      ),
-      child: Padding(
-        padding: context.values.containerPaddingXL,
-        child: Column(
-          children: [
-            Expanded(child: child),
-            Align(
-              alignment: .bottomRight,
-              child: Text(
-                'Version ${appVersion.version} (${appVersion.buildNumber})',
-                textAlign: .end,
-                style: context.fonts.caption2,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-
-    final content = Padding(
-      padding: context.values.containerPaddingXL,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SvgPicture.asset(
-            Assets.images.logo,
-            width: 200,
-          ),
-          Space(space: 20),
-          GlassSurface(asDialog: true, child: constrained),
-        ],
-      ),
-    );
-
-    final view = LayoutBuilder.constraints(
-      builder: (context, constraints) =>
-          switch (LayoutType.fromConstraints(constraints)) {
-            .phone => SingleChildScrollView(child: content),
-            .tablet => SingleChildScrollView(child: content),
-            .desktop => SingleChildScrollView(child: content),
-          },
+    final logo = SvgPicture.asset(
+      Assets.images.logo,
+      width: context.values.framedPageLogoWidth,
     );
 
     return SizedBox.expand(
-      child: AnimatedBackground(child: view),
+      child: AnimatedBackground(
+        child: ResponsiveLayout(
+          builder: (context, layoutType, usesTouchInput, constraints) {
+            final horizontalPadding =
+                context.values.framedPageHorizontalPadding;
+            final verticalPadding = context.values.framedPageVerticalPadding;
+            final panelPadding = context.values.framedPagePanelPadding;
+
+            final panel = GlassSurface(
+              asDialog: true,
+              borderRadius: BorderRadius.circular(
+                context.values.framedPagePanelRadius,
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(panelPadding),
+                child: Column(
+                  mainAxisSize: .min,
+                  crossAxisAlignment: .stretch,
+                  children: [
+                    if (drawLogo && !logoOutsideContainer) ...[
+                      Align(child: logo),
+                      SizedBox(height: context.values.framedPageLogoGap),
+                    ],
+                    child,
+                    SizedBox(height: context.values.framedPageSectionGap),
+                    Align(
+                      alignment: .centerRight,
+                      child: Text(
+                        context.s.generic_version(
+                          appVersion.version,
+                          appVersion.buildNumber,
+                        ),
+                        textAlign: .end,
+                        style: context.fonts.caption2,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+
+            return SingleChildScrollView(
+              padding: EdgeInsets.symmetric(
+                horizontal: horizontalPadding,
+                vertical: verticalPadding,
+              ),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: max(
+                    0,
+                    constraints.maxHeight - verticalPadding * 2,
+                  ),
+                  maxWidth: context.values.framedPageMaxWidth,
+                ),
+                child: Center(
+                  child: Column(
+                    mainAxisSize: .min,
+                    children: [
+                      if (drawLogo && logoOutsideContainer) ...[
+                        logo,
+                        SizedBox(
+                          height: context.values.framedPageOutsideLogoGap,
+                        ),
+                      ],
+                      panel,
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }
@@ -252,7 +282,7 @@ class _BackgroundPainter extends CustomPainter {
       );
       final direction = Offset(cos(particle.angle), sin(particle.angle));
       final trailPaint = Paint()
-        ..color = particle.color.withOpacity(particle.opacity * 0.22)
+        ..color = particle.color.withValues(alpha: particle.opacity * 0.22)
         ..strokeWidth = 1.5
         ..strokeCap = StrokeCap.round;
       canvas.drawLine(
@@ -262,14 +292,14 @@ class _BackgroundPainter extends CustomPainter {
       );
 
       final paint = Paint()
-        ..color = particle.color.withOpacity(particle.opacity)
+        ..color = particle.color.withValues(alpha: particle.opacity)
         ..style = PaintingStyle.fill;
 
       canvas.save();
       canvas.translate(center.dx, center.dy);
       canvas.rotate(particle.rotation);
       final glowPaint = Paint()
-        ..color = particle.color.withOpacity(particle.opacity * 0.3)
+        ..color = particle.color.withValues(alpha: particle.opacity * 0.3)
         ..maskFilter = MaskFilter.blur(
           BlurStyle.normal,
           particle.size * 0.35,
@@ -283,8 +313,8 @@ class _BackgroundPainter extends CustomPainter {
             Offset(-particle.size * 0.14, -particle.size * 0.14),
             particle.size * 0.12,
             Paint()
-              ..color = const Color(0xFFFFFFFF).withOpacity(
-                particle.opacity * 0.65,
+              ..color = const Color(0xFFFFFFFF).withValues(
+                alpha: particle.opacity * 0.65,
               ),
           );
         case _ParticleShape.plus:

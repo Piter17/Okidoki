@@ -22,7 +22,7 @@ class const NavigationPane({
       return null;
     }, const []);
 
-    return LayoutBuilder.constraints(
+    return LayoutBuilder(
       builder: (context, constraints) {
         return NavigationPaneLayoutScope(
           bottomSpace: bottomSpace.value,

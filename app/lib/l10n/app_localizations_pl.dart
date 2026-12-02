@@ -164,6 +164,19 @@ class SPl extends S {
   String get guild_add_channel => 'Dodaj kanał';
 
   @override
+  String get guild_create_channel_title => 'Utwórz kanał';
+
+  @override
+  String get guild_create_channel_description =>
+      'Nadaj kanałowi krótką, rozpoznawalną nazwę.';
+
+  @override
+  String get guild_channel_name => 'Nazwa kanału';
+
+  @override
+  String get guild_channel_name_hint => 'np. ogólny';
+
+  @override
   String get guild_remove_channel => 'Usuń kanał';
 
   @override
@@ -185,6 +198,12 @@ class SPl extends S {
 
   @override
   String get guild_invite_friend => 'Zaproś do znajomych';
+
+  @override
+  String get guild_invite_prompt => 'Zaproś znajomych do';
+
+  @override
+  String get guild_invite_creating => 'Tworzenie zaproszenia…';
 
   @override
   String get guild_create_title => 'Stwórz nową społeczność';
@@ -222,6 +241,61 @@ class SPl extends S {
   @override
   String auth_connection_error(String error) {
     return 'Nie można się połączyć z serwerem\n$error';
+  }
+
+  @override
+  String get auth_welcome_title => 'Witaj w Okidoki!';
+
+  @override
+  String get auth_welcome_description =>
+      'Rozmawiaj, dziel się i pozostań blisko swoich społeczności.';
+
+  @override
+  String get auth_login_title => 'Witaj ponownie';
+
+  @override
+  String get auth_login_description =>
+      'Zaloguj się, aby kontynuować korzystanie z Okidoki.';
+
+  @override
+  String get auth_register_title => 'Utwórz konto';
+
+  @override
+  String get auth_register_description =>
+      'Dołącz do Okidoki i zacznij budować relacje.';
+
+  @override
+  String get auth_register_invite_description =>
+      'Utwórz konto, aby zaakceptować zaproszenie.';
+
+  @override
+  String get auth_no_account => 'Nie masz konta? Zarejestruj się.';
+
+  @override
+  String get auth_existing_account => 'Mam już konto';
+
+  @override
+  String get auth_register_options_error =>
+      'Nie udało się załadować opcji rejestracji.';
+
+  @override
+  String get auth_register_options_error_help =>
+      'Sprawdź połączenie z internetem i spróbuj ponownie.';
+
+  @override
+  String get auth_invite_title => 'Masz zaproszenie';
+
+  @override
+  String auth_invite_inviter(String inviterName) {
+    return '$inviterName zaprosił Cię do';
+  }
+
+  @override
+  String get auth_invite_unavailable => 'Zaproszenie nie jest już dostępne.';
+
+  @override
+  String generic_version(String version, String buildNumber) {
+    return 'Wersja $version ($buildNumber)';
   }
 
   @override

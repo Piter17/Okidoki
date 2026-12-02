@@ -620,7 +620,7 @@ void (empty response body)
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getGuildsApi();
-final String roleId = roleId_example; // String | 
+final SnowflakeId roleId = roleId_example; // SnowflakeId | 
 
 try {
     api.removeRole(roleId);
@@ -633,7 +633,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **roleId** | **String**|  | 
+ **roleId** | **SnowflakeId**|  | 
 
 ### Return type
 

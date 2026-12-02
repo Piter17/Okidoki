@@ -42,27 +42,28 @@ class const MainPageLayout({
             ),
           ),
         Expanded(
-          child: LayoutBuilder(
-            builder: (context, layoutType, isPhone) => switch (layoutType) {
-              .phone => PageView(
-                controller: pageController,
-                children: [
-                  NavigationPane(
-                    floatingChild: userBar,
-                    navigator: navigatior,
+          child: ResponsiveLayout(
+            builder: (context, layoutType, usesTouchInput, constraints) =>
+                switch (layoutType) {
+                  .phone => PageView(
+                    controller: pageController,
+                    children: [
+                      NavigationPane(
+                        floatingChild: userBar,
+                        navigator: navigatior,
+                      ),
+                      mainView,
+                    ],
                   ),
-                  mainView,
-                ],
-              ),
-              .tablet || .desktop => ResizableSplitLayout(
-                viewKey: "mainView",
-                leftChild: NavigationPane(
-                  floatingChild: userBar,
-                  navigator: navigatior,
-                ),
-                rightChild: mainView,
-              ),
-            },
+                  .tablet || .desktop => ResizableSplitLayout(
+                    viewKey: "mainView",
+                    leftChild: NavigationPane(
+                      floatingChild: userBar,
+                      navigator: navigatior,
+                    ),
+                    rightChild: mainView,
+                  ),
+                },
           ),
         ),
       ],

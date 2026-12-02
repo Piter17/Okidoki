@@ -8,6 +8,7 @@ export 'package:api_bindings/src/auth/basic_auth.dart';
 export 'package:api_bindings/src/auth/bearer_auth.dart';
 export 'package:api_bindings/src/auth/oauth.dart';
 
+export 'package:api_bindings/src/api/admin_audit_api.dart';
 export 'package:api_bindings/src/api/auth_api.dart';
 export 'package:api_bindings/src/api/channel_api.dart';
 export 'package:api_bindings/src/api/friends_api.dart';
@@ -19,6 +20,9 @@ export 'package:api_bindings/src/model/access_token_response.dart';
 export 'package:api_bindings/src/model/add_credentials_request.dart';
 export 'package:api_bindings/src/model/anonymous_register.dart';
 export 'package:api_bindings/src/model/anonymus_registration_request.dart';
+export 'package:api_bindings/src/model/application_role.dart';
+export 'package:api_bindings/src/model/audit_log_entry.dart';
+export 'package:api_bindings/src/model/audit_log_outcome.dart';
 export 'package:api_bindings/src/model/channel_type.dart';
 export 'package:api_bindings/src/model/chat_message_dto.dart';
 export 'package:api_bindings/src/model/create_guild_channel_request.dart';

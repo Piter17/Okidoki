@@ -1144,7 +1144,7 @@ class GuildsApi {
   /// Returns a [Future]
   /// Throws [DioException] if API call or serialization fails
   Future<Response<void>> removeRole({
-    required String roleId,
+    required SnowflakeId roleId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,

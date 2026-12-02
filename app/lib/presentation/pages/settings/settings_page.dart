@@ -94,8 +94,9 @@ class SettingsTopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final adaptableLayout = AdaptableLayout.maybeOf(context);
     return BaseTopBar(
-      prefixIcon: LayoutBuilder(
-        builder: (context, layout, _) => layout == .phone
+      prefixIcon: ResponsiveLayout(
+        builder: (context, layout, usesTouchInput, constraints) =>
+            layout == .phone
             ? Button(
                 buttonType: .primary,
                 onPressed: adaptableLayout?.backToMenu,

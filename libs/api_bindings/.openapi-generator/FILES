@@ -3,8 +3,12 @@ README.md
 build.yaml
 doc/AccessTokenResponse.md
 doc/AddCredentialsRequest.md
+doc/AdminAuditApi.md
 doc/AnonymousRegister.md
 doc/AnonymusRegistrationRequest.md
+doc/ApplicationRole.md
+doc/AuditLogEntry.md
+doc/AuditLogOutcome.md
 doc/AuthApi.md
 doc/ChannelApi.md
 doc/ChannelType.md
@@ -51,6 +55,7 @@ doc/UserProfileApi.md
 doc/UserProfileDto.md
 lib/api_bindings.dart
 lib/src/api.dart
+lib/src/api/admin_audit_api.dart
 lib/src/api/auth_api.dart
 lib/src/api/channel_api.dart
 lib/src/api/friends_api.dart
@@ -67,6 +72,9 @@ lib/src/model/access_token_response.dart
 lib/src/model/add_credentials_request.dart
 lib/src/model/anonymous_register.dart
 lib/src/model/anonymus_registration_request.dart
+lib/src/model/application_role.dart
+lib/src/model/audit_log_entry.dart
+lib/src/model/audit_log_outcome.dart
 lib/src/model/channel_type.dart
 lib/src/model/chat_message_dto.dart
 lib/src/model/create_guild_channel_request.dart
@@ -105,3 +113,7 @@ lib/src/model/update_guild_name_request.dart
 lib/src/model/update_user_profile_request.dart
 lib/src/model/user_online_state.dart
 lib/src/model/user_profile_dto.dart
+test/admin_audit_api_test.dart
+test/application_role_test.dart
+test/audit_log_entry_test.dart
+test/audit_log_outcome_test.dart

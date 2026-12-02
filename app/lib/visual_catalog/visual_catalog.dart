@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:okidoki/core/core.dart' hide Settings;
 import 'package:okidoki/core/types/user_settings.dart';
 import 'package:okidoki/domain/domain.dart' as domain;
+import 'package:okidoki/forms/auth_forms.dart' as auth_forms;
 import 'package:okidoki/presentation/presentation.dart';
 import 'package:okidoki/providers/providers.dart' as providers;
 import 'package:okidoki/providers/providers.dart';
@@ -65,6 +66,12 @@ class VisualScenarioWidget extends StatelessWidget {
         chatProvider.overrideWith2((_) => _VisualChat()),
         userProfileProvider.overrideWith2((_) => _VisualUserProfile()),
         currentUserProvider.overrideWith(_VisualCurrentUser.new),
+        loginFormProvider.overrideWith(_VisualLoginFormProvider.new),
+        registerFormProvider(
+          guildInvitationCode: null,
+        ).overrideWith(
+          _VisualRegisterFormProvider.new,
+        ),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -526,6 +533,27 @@ const List<VisualScenario> visualScenarios = [
     builder: _welcome,
   ),
   VisualScenario(
+    id: 'login',
+    name: 'Login form',
+    group: 'Pages',
+    size: Size(620, 620),
+    builder: _login,
+  ),
+  VisualScenario(
+    id: 'register',
+    name: 'Register form',
+    group: 'Pages',
+    size: Size(620, 700),
+    builder: _register,
+  ),
+  VisualScenario(
+    id: 'register-mobile',
+    name: 'Register form on phone',
+    group: 'Pages',
+    size: Size(390, 760),
+    builder: _registerMobile,
+  ),
+  VisualScenario(
     id: 'theme-settings',
     name: 'Theme settings',
     group: 'Settings',
@@ -543,8 +571,22 @@ const List<VisualScenario> visualScenarios = [
     id: 'add-channel',
     name: 'Add channel dialog',
     group: 'Dialogs',
-    size: Size(620, 420),
+    size: Size(620, 520),
     builder: _addChannel,
+  ),
+  VisualScenario(
+    id: 'guild-invite',
+    name: 'Guild invite dialog',
+    group: 'Dialogs',
+    size: Size(620, 560),
+    builder: _guildInvite,
+  ),
+  VisualScenario(
+    id: 'guild-invite-mobile',
+    name: 'Guild invite dialog on phone',
+    group: 'Dialogs',
+    size: Size(390, 560),
+    builder: _guildInviteMobile,
   ),
   VisualScenario(
     id: 'loading',
@@ -638,6 +680,23 @@ class _VisualCurrentUser extends providers.CurrentUser {
   );
 }
 
+class _VisualLoginFormProvider extends providers.LoginFormProvider {
+  @override
+  Future<auth_forms.LoginForm> build() async => auth_forms.LoginForm(
+    passwordOptions: _visualPasswordOptions,
+  );
+}
+
+class _VisualRegisterFormProvider extends providers.RegisterFormProvider {
+  @override
+  Future<auth_forms.RegisterForm> build({
+    required String? guildInvitationCode,
+  }) async => auth_forms.FullRegisterForm(
+    guildInvitationCode: guildInvitationCode,
+    passwordOptions: _visualPasswordOptions,
+  );
+}
+
 final domain.UserProfile _visualUser = domain.UserProfile.fromDto(
   UserProfileDto(
     id: SnowflakeId(42),
@@ -652,6 +711,15 @@ final domain.Guild _visualGuild = domain.Guild.profile(
   name: 'Okidoki team',
   mainChannelId: SnowflakeId(12),
   image: null,
+);
+
+const domain.PasswordOptions _visualPasswordOptions = domain.PasswordOptions(
+  requiredLength: 8,
+  requiredUniqueChars: 1,
+  requireNonAlphanumeric: true,
+  requireLowercase: true,
+  requireUppercase: true,
+  requireDigit: true,
 );
 
 final domain.ChatMessage _visualMessage = domain.ChatMessage(
@@ -755,17 +823,26 @@ Widget _userAndNavigation() => Padding(
   padding: const EdgeInsets.all(32),
   child: Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: 12,
     children: [
       UserTile(user: _visualUser),
-      const SizedBox(height: 24),
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           GuildIcon(guildProfile: _visualGuild, isSelected: true),
           const DMIcon(unreadItems: 3),
           const AddGuildIcon(),
-          UserAvatar(id: SnowflakeId(21), image: null),
+          AvatarStatusBadge(
+            state: UserOnlineState.online,
+            child: UserAvatar(id: SnowflakeId(21), image: null),
+          ),
         ],
+      ),
+      SizedBox(
+        height: 56,
+        child: UserBottomBar(
+          user: _visualUser,
+        ),
       ),
     ],
   ),
@@ -809,6 +886,42 @@ Widget _welcome() => const Center(
   ),
 );
 
+Widget _login() => Center(
+  child: ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 500),
+    child: Surface(
+      variant: SurfaceThemes.popup,
+      borderRadius: const BorderRadius.all(Radius.circular(24)),
+      padding: const EdgeInsets.all(32),
+      child: const LoginPage(),
+    ),
+  ),
+);
+
+Widget _register() => Center(
+  child: ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 500),
+    child: Surface(
+      variant: SurfaceThemes.popup,
+      borderRadius: const BorderRadius.all(Radius.circular(24)),
+      padding: const EdgeInsets.all(32),
+      child: const RegisterPage(),
+    ),
+  ),
+);
+
+Widget _registerMobile() => Center(
+  child: Padding(
+    padding: const EdgeInsets.all(16),
+    child: Surface(
+      variant: SurfaceThemes.popup,
+      borderRadius: const BorderRadius.all(Radius.circular(24)),
+      padding: const EdgeInsets.all(20),
+      child: const SingleChildScrollView(child: RegisterPage()),
+    ),
+  ),
+);
+
 Widget _themeSettings() => const Padding(
   padding: EdgeInsets.all(24),
   child: ThemeSettingsPage(),
@@ -825,6 +938,34 @@ Widget _addChannel() => Center(
     child: Surface(
       variant: .popup,
       child: AddChannelDialog(guildId: SnowflakeId(7)),
+    ),
+  ),
+);
+
+Widget _guildInvite() => Center(
+  child: SizedBox(
+    width: 480,
+    child: Surface(
+      variant: SurfaceThemes.popup,
+      child: GuildInviteView(
+        guild: _visualGuild,
+        invitationUrl:
+            'https://okidoki.app/invite/visual-regression-invitation',
+      ),
+    ),
+  ),
+);
+
+Widget _guildInviteMobile() => Center(
+  child: Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16),
+    child: Surface(
+      variant: SurfaceThemes.popup,
+      child: GuildInviteView(
+        guild: _visualGuild,
+        invitationUrl:
+            'https://okidoki.app/invite/visual-regression-invitation',
+      ),
     ),
   ),
 );

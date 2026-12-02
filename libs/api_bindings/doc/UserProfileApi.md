@@ -9,10 +9,48 @@ All URIs are relative to *http://api-dev.okidoki.fun*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**callGet**](UserProfileApi.md#callget) | **GET** /api/UserProfile | 
 [**getByUserId**](UserProfileApi.md#getbyuserid) | **GET** /api/UserProfile/{userId} | 
 [**updateAvatar**](UserProfileApi.md#updateavatar) | **PATCH** /api/UserProfile/SetAvatar | 
 [**updateProfile**](UserProfileApi.md#updateprofile) | **PATCH** /api/UserProfile/profile | 
 
+
+# **callGet**
+> UserProfileDto callGet()
+
+
+
+### Example
+```dart
+import 'package:api_bindings/api.dart';
+
+final api = ApiBindings().getUserProfileApi();
+
+try {
+    final response = api.callGet();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling UserProfileApi->callGet: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**UserProfileDto**](UserProfileDto.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getByUserId**
 > UserProfileDto getByUserId(userId)

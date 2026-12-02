@@ -13,6 +13,8 @@ abstract class _$IdentityDtoCWProxy {
 
   IdentityDto isEmailConfirmed(bool isEmailConfirmed);
 
+  IdentityDto roles(List<ApplicationRole> roles);
+
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `IdentityDto(...).copyWith.fieldName(value)`.
   ///
@@ -20,7 +22,12 @@ abstract class _$IdentityDtoCWProxy {
   /// ```dart
   /// IdentityDto(...).copyWith(id: 12, name: "My name")
   /// ```
-  IdentityDto call({SnowflakeId userId, String? email, bool isEmailConfirmed});
+  IdentityDto call({
+    SnowflakeId userId,
+    String? email,
+    bool isEmailConfirmed,
+    List<ApplicationRole> roles,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -40,6 +47,9 @@ class _$IdentityDtoCWProxyImpl implements _$IdentityDtoCWProxy {
   IdentityDto isEmailConfirmed(bool isEmailConfirmed) =>
       call(isEmailConfirmed: isEmailConfirmed);
 
+  @override
+  IdentityDto roles(List<ApplicationRole> roles) => call(roles: roles);
+
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `IdentityDto(...).copyWith.fieldName(value)`.
   ///
@@ -52,6 +62,7 @@ class _$IdentityDtoCWProxyImpl implements _$IdentityDtoCWProxy {
     Object? userId = const $CopyWithPlaceholder(),
     Object? email = const $CopyWithPlaceholder(),
     Object? isEmailConfirmed = const $CopyWithPlaceholder(),
+    Object? roles = const $CopyWithPlaceholder(),
   }) {
     return IdentityDto(
       userId: userId == const $CopyWithPlaceholder() || userId == null
@@ -68,6 +79,10 @@ class _$IdentityDtoCWProxyImpl implements _$IdentityDtoCWProxy {
           ? _value.isEmailConfirmed
           // ignore: cast_nullable_to_non_nullable
           : isEmailConfirmed as bool,
+      roles: roles == const $CopyWithPlaceholder() || roles == null
+          ? _value.roles
+          // ignore: cast_nullable_to_non_nullable
+          : roles as List<ApplicationRole>,
     );
   }
 }
@@ -85,11 +100,20 @@ extension $IdentityDtoCopyWith on IdentityDto {
 
 IdentityDto _$IdentityDtoFromJson(Map<String, dynamic> json) =>
     $checkedCreate('IdentityDto', json, ($checkedConvert) {
-      $checkKeys(json, requiredKeys: const ['userId', 'isEmailConfirmed']);
+      $checkKeys(
+        json,
+        requiredKeys: const ['userId', 'isEmailConfirmed', 'roles'],
+      );
       final val = IdentityDto(
         userId: $checkedConvert('userId', (v) => SnowflakeId.fromJson(v)),
         email: $checkedConvert('email', (v) => v as String?),
         isEmailConfirmed: $checkedConvert('isEmailConfirmed', (v) => v as bool),
+        roles: $checkedConvert(
+          'roles',
+          (v) => (v as List<dynamic>)
+              .map((e) => ApplicationRole.fromJson(e as Map<String, dynamic>))
+              .toList(),
+        ),
       );
       return val;
     });
@@ -99,4 +123,5 @@ Map<String, dynamic> _$IdentityDtoToJson(IdentityDto instance) =>
       'userId': instance.userId.toJson(),
       'email': ?instance.email,
       'isEmailConfirmed': instance.isEmailConfirmed,
+      'roles': instance.roles.map((e) => e.toJson()).toList(),
     };

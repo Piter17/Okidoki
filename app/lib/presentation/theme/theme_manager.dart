@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:okidoki/presentation/presentation.dart';
 import 'package:okidoki/providers/providers.dart';
+import 'package:okidoki/utils/device_utilis.dart';
 
 export 'package:okidoki/presentation/theme/data/typography.dart'
     show TextStyleExtensions;
@@ -22,7 +23,10 @@ class const ThemeManager({
     );
 
     final fonts = ThemeFonts(colors);
-    final values = Values(LayoutType.fromContext(context) == LayoutType.phone);
+    final values = Values(
+      LayoutType.fromContext(context),
+      DeviceUtils.usesTouchInput,
+    );
     return ThemeValues(
       colors: colors,
       fonts: fonts,

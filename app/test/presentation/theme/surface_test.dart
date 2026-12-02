@@ -117,7 +117,7 @@ void main() {
       transparency: .2,
     );
     final fonts = ThemeFonts(appColors);
-    final values = Values(false);
+    final values = Values(LayoutType.desktop, false);
 
     await tester.pumpWidget(
       MaterialApp(

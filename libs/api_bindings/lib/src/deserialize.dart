@@ -1,6 +1,8 @@
 import 'package:api_bindings/src/model/access_token_response.dart';
 import 'package:api_bindings/src/model/add_credentials_request.dart';
 import 'package:api_bindings/src/model/anonymus_registration_request.dart';
+import 'package:api_bindings/src/model/application_role.dart';
+import 'package:api_bindings/src/model/audit_log_entry.dart';
 import 'package:api_bindings/src/model/chat_message_dto.dart';
 import 'package:api_bindings/src/model/create_guild_channel_request.dart';
 import 'package:api_bindings/src/model/create_guild_invitation_request.dart';
@@ -69,6 +71,13 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'AnonymusRegistrationRequest':
       return AnonymusRegistrationRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'ApplicationRole':
+      return ApplicationRole.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AuditLogEntry':
+      return AuditLogEntry.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AuditLogOutcome':
     case 'ChannelType':
     case 'ChatMessageDto':
       return ChatMessageDto.fromJson(value as Map<String, dynamic>)

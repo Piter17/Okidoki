@@ -20,7 +20,6 @@ dirs:
       - ../utils/widget_utils.dart
       - export: package:flutter/widgets.dart
         hide:
-          - LayoutBuilder
           - ValueListenableBuilder
       - package:flutter_hooks/flutter_hooks.dart
       - package:hooks_riverpod/hooks_riverpod.dart
@@ -68,6 +67,9 @@ dirs:
           - SelectionArea
           - UnderlineInputBorder
           - Tooltip
+          - DropdownMenu
+          - DropdownMenuEntry
+          - ChoiceChip
           - MaterialApp
           - DividerThemeData
           - DividerTheme

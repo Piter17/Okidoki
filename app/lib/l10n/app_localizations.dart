@@ -403,6 +403,30 @@ abstract class S {
   /// **'Dodaj kanał'**
   String get guild_add_channel;
 
+  /// No description provided for @guild_create_channel_title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Utwórz kanał'**
+  String get guild_create_channel_title;
+
+  /// No description provided for @guild_create_channel_description.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nadaj kanałowi krótką, rozpoznawalną nazwę.'**
+  String get guild_create_channel_description;
+
+  /// No description provided for @guild_channel_name.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nazwa kanału'**
+  String get guild_channel_name;
+
+  /// No description provided for @guild_channel_name_hint.
+  ///
+  /// In pl, this message translates to:
+  /// **'np. ogólny'**
+  String get guild_channel_name_hint;
+
   /// No description provided for @guild_remove_channel.
   ///
   /// In pl, this message translates to:
@@ -444,6 +468,18 @@ abstract class S {
   /// In pl, this message translates to:
   /// **'Zaproś do znajomych'**
   String get guild_invite_friend;
+
+  /// No description provided for @guild_invite_prompt.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaproś znajomych do'**
+  String get guild_invite_prompt;
+
+  /// No description provided for @guild_invite_creating.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tworzenie zaproszenia…'**
+  String get guild_invite_creating;
 
   /// No description provided for @guild_create_title.
   ///
@@ -510,6 +546,96 @@ abstract class S {
   /// In pl, this message translates to:
   /// **'Nie można się połączyć z serwerem\n{error}'**
   String auth_connection_error(String error);
+
+  /// No description provided for @auth_welcome_title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Witaj w Okidoki!'**
+  String get auth_welcome_title;
+
+  /// No description provided for @auth_welcome_description.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozmawiaj, dziel się i pozostań blisko swoich społeczności.'**
+  String get auth_welcome_description;
+
+  /// No description provided for @auth_login_title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Witaj ponownie'**
+  String get auth_login_title;
+
+  /// No description provided for @auth_login_description.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaloguj się, aby kontynuować korzystanie z Okidoki.'**
+  String get auth_login_description;
+
+  /// No description provided for @auth_register_title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Utwórz konto'**
+  String get auth_register_title;
+
+  /// No description provided for @auth_register_description.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dołącz do Okidoki i zacznij budować relacje.'**
+  String get auth_register_description;
+
+  /// No description provided for @auth_register_invite_description.
+  ///
+  /// In pl, this message translates to:
+  /// **'Utwórz konto, aby zaakceptować zaproszenie.'**
+  String get auth_register_invite_description;
+
+  /// No description provided for @auth_no_account.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie masz konta? Zarejestruj się.'**
+  String get auth_no_account;
+
+  /// No description provided for @auth_existing_account.
+  ///
+  /// In pl, this message translates to:
+  /// **'Mam już konto'**
+  String get auth_existing_account;
+
+  /// No description provided for @auth_register_options_error.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się załadować opcji rejestracji.'**
+  String get auth_register_options_error;
+
+  /// No description provided for @auth_register_options_error_help.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sprawdź połączenie z internetem i spróbuj ponownie.'**
+  String get auth_register_options_error_help;
+
+  /// No description provided for @auth_invite_title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Masz zaproszenie'**
+  String get auth_invite_title;
+
+  /// No description provided for @auth_invite_inviter.
+  ///
+  /// In pl, this message translates to:
+  /// **'{inviterName} zaprosił Cię do'**
+  String auth_invite_inviter(String inviterName);
+
+  /// No description provided for @auth_invite_unavailable.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaproszenie nie jest już dostępne.'**
+  String get auth_invite_unavailable;
+
+  /// No description provided for @generic_version.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wersja {version} ({buildNumber})'**
+  String generic_version(String version, String buildNumber);
 
   /// No description provided for @generic_retry.
   ///

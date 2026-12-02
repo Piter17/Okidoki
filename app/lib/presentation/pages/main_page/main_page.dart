@@ -75,6 +75,7 @@ class MainPageState extends ConsumerState<MainPage> {
                 userBar: UserBottomBar(
                   key: profileKey,
                   user: userProfile.value,
+                  isSkeleton: userProfile.isLoading,
                 ),
                 navigatior: navigator,
                 mainView: content,

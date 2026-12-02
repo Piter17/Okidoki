@@ -1,5 +1,5 @@
-import 'package:flutter/widgets.dart' as w show LayoutBuilder;
-import 'package:okidoki/presentation/presentation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:okidoki/utils/device_utilis.dart';
 
 typedef LayoutChangedCallback = void Function(
   LayoutType oldLayout,
@@ -9,7 +9,8 @@ typedef LayoutChangedCallback = void Function(
 typedef AdaptiveBuilder = Widget Function(
   BuildContext context,
   LayoutType layoutType,
-  bool isPhone,
+  bool usesTouchInput,
+  BoxConstraints constraints,
 );
 
 // enum Orientation {
@@ -43,30 +44,21 @@ enum LayoutType {
       fromWidth(MediaQuery.sizeOf(context).width);
 }
 
-class LayoutBuilder extends StatefulWidget {
-  final AdaptiveBuilder? adaptiveBuilder;
-  final Widget Function(BuildContext context, BoxConstraints constraints)?
-  builder;
+class ResponsiveLayout extends StatefulWidget {
+  final AdaptiveBuilder builder;
   final LayoutChangedCallback? layoutChangedCallback;
 
-  const new({
-    super.key,
-    required AdaptiveBuilder? builder,
-    this.layoutChangedCallback,
-  }) : adaptiveBuilder = builder,
-       builder = null;
-
-  const new constraints({
+  const ResponsiveLayout({
     super.key,
     required this.builder,
     this.layoutChangedCallback,
-  }) : adaptiveBuilder = null;
+  });
 
   @override
-  State<LayoutBuilder> createState() => LayoutBuilderState();
+  State<ResponsiveLayout> createState() => ResponsiveLayoutState();
 }
 
-class LayoutBuilderState extends State<LayoutBuilder> {
+class ResponsiveLayoutState extends State<ResponsiveLayout> {
   LayoutType? lastLayout;
 
   void _layoutChanged(LayoutType oldLayout, LayoutType newLayout) {
@@ -75,26 +67,22 @@ class LayoutBuilderState extends State<LayoutBuilder> {
 
   @override
   Widget build(BuildContext context) {
-    return w.LayoutBuilder(
-      builder: widget.builder != null
-          ? widget.builder!
-          : (context, constraints) {
-              var newLayout = LayoutType.fromWidth(constraints.maxWidth);
-              if (lastLayout == null) {
-                lastLayout = newLayout;
-              } else {
-                if (lastLayout != newLayout) {
-                  _layoutChanged(lastLayout!, newLayout);
-                  lastLayout = newLayout;
-                }
-              }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final newLayout = LayoutType.fromConstraints(constraints);
+        final previousLayout = lastLayout;
+        if (previousLayout != null && previousLayout != newLayout) {
+          _layoutChanged(previousLayout, newLayout);
+        }
+        lastLayout = newLayout;
 
-              return widget.adaptiveBuilder!.call(
-                context,
-                newLayout,
-                newLayout == LayoutType.phone,
-              );
-            },
+        return widget.builder(
+          context,
+          newLayout,
+          DeviceUtils.usesTouchInput,
+          constraints,
+        );
+      },
     );
   }
 }
