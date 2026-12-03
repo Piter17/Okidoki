@@ -121,3 +121,9 @@ app.*.symbols
 .DS_Store
 # Widget Preview related
 .widget_preview/
+
+# Visual regression
+app/test/**/goldens/**
+!app/test/**/goldens/ci/
+!app/test/**/goldens/ci/**
+app/test/**/failures/**

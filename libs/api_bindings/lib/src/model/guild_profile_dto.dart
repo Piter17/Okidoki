@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:snowflake_id/snowflake_id.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -28,13 +29,13 @@ class GuildProfileDto {
   });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
-  final String id;
+  final SnowflakeId id;
 
   @JsonKey(name: r'name', required: true, includeIfNull: false)
   final String name;
 
   @JsonKey(name: r'mainChannelId', required: false, includeIfNull: false)
-  final String? mainChannelId;
+  final SnowflakeId? mainChannelId;
 
   @JsonKey(name: r'image', required: false, includeIfNull: false)
   final String? image;

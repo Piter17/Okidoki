@@ -51,6 +51,10 @@
   "profile_account_name": "Nazwa konta",
   "profile_placeholder": "Opcja profilu",
   "guild_add_channel": "Dodaj kanał",
+  "guild_create_channel_title": "Utwórz kanał",
+  "guild_create_channel_description": "Nadaj kanałowi krótką, rozpoznawalną nazwę.",
+  "guild_channel_name": "Nazwa kanału",
+  "guild_channel_name_hint": "np. ogólny",
   "guild_remove_channel": "Usuń kanał",
   "guild_invite_friends": "Zaproś znajomych na: {guildName}",
   "guild_settings": "Ustawienia społeczności",
@@ -58,6 +62,8 @@
   "guild_private_message": "Wiadomość prywatna",
   "guild_invite_server": "Zaproś do społeczności",
   "guild_invite_friend": "Zaproś do znajomych",
+  "guild_invite_prompt": "Zaproś znajomych do",
+  "guild_invite_creating": "Tworzenie zaproszenia…",
   "guild_create_title": "Stwórz nową społeczność",
   "guild_create_prompt": "Załóż własną społeczność dla swoich przyjaciół i bliskich",
   "guild_create_button": "Stwórz społeczność",
@@ -69,6 +75,21 @@
   "guild_name": "Nazwa społeczności",
   "guild_roles": "Role",
   "auth_connection_error": "Nie można się połączyć z serwerem\n{error}",
+  "auth_welcome_title": "Witaj w Okidoki!",
+  "auth_welcome_description": "Rozmawiaj, dziel się i pozostań blisko swoich społeczności.",
+  "auth_login_title": "Witaj ponownie",
+  "auth_login_description": "Zaloguj się, aby kontynuować korzystanie z Okidoki.",
+  "auth_register_title": "Utwórz konto",
+  "auth_register_description": "Dołącz do Okidoki i zacznij budować relacje.",
+  "auth_register_invite_description": "Utwórz konto, aby zaakceptować zaproszenie.",
+  "auth_no_account": "Nie masz konta? Zarejestruj się.",
+  "auth_existing_account": "Mam już konto",
+  "auth_register_options_error": "Nie udało się załadować opcji rejestracji.",
+  "auth_register_options_error_help": "Sprawdź połączenie z internetem i spróbuj ponownie.",
+  "auth_invite_title": "Masz zaproszenie",
+  "auth_invite_inviter": "{inviterName} zaprosił Cię do",
+  "auth_invite_unavailable": "Zaproszenie nie jest już dostępne.",
+  "generic_version": "Wersja {version} ({buildNumber})",
   "generic_retry": "Spróbuj ponownie",
   "auth_go_to_login": "Przejdź na stronę logowania",
   "chat_message_hint": "Napisz na @{channelName}",
@@ -95,6 +116,15 @@
   },
   "@auth_connection_error": {
     "placeholders": {"error": {"type": "String"}}
+  },
+  "@auth_invite_inviter": {
+    "placeholders": {"inviterName": {"type": "String"}}
+  },
+  "@generic_version": {
+    "placeholders": {
+      "version": {"type": "String"},
+      "buildNumber": {"type": "String"}
+    }
   },
   "@chat_message_hint": {
     "placeholders": {"channelName": {"type": "String"}}

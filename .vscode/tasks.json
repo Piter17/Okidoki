@@ -14,7 +14,8 @@
       },
       "problemMatcher": [],
       "runOptions": {
-        "runOn": "folderOpen"
+        "runOn": "folderOpen",
+        "instanceLimit": 1
       }
     },
     {
@@ -30,7 +31,8 @@
       },
       "problemMatcher": [],
       "runOptions": {
-        "runOn": "folderOpen"
+        "runOn": "folderOpen",
+        "instanceLimit": 1
       }
     },
     {
@@ -46,13 +48,14 @@
       },
       "problemMatcher": [],
       "runOptions": {
-        "runOn": "folderOpen"
+        "runOn": "folderOpen",
+        "instanceLimit": 1
       }
     },
     {
       "label": "Build api bindings",
       "type": "shell",
-      "command": "${workspaceFolder}/scripts/api_gen.sh",
+      "command": "./api_gen.sh",
       "options": {
         "cwd": "${workspaceFolder}/libs/api_bindings"
       },
@@ -66,6 +69,19 @@
       "label": "Run application in web wasm",
       "type": "shell",
       "command": "flutter run -d chrome --wasm",
+      "options": {
+        "cwd": "${workspaceFolder}/app"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run widget preview",
+      "type": "shell",
+      "command": "flutter widget-preview start",
       "options": {
         "cwd": "${workspaceFolder}/app"
       },

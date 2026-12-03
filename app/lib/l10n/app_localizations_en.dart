@@ -164,6 +164,19 @@ class SEn extends S {
   String get guild_add_channel => 'Add channel';
 
   @override
+  String get guild_create_channel_title => 'Create channel';
+
+  @override
+  String get guild_create_channel_description =>
+      'Give the channel a short, recognizable name.';
+
+  @override
+  String get guild_channel_name => 'Channel name';
+
+  @override
+  String get guild_channel_name_hint => 'e.g. general';
+
+  @override
   String get guild_remove_channel => 'Remove channel';
 
   @override
@@ -185,6 +198,12 @@ class SEn extends S {
 
   @override
   String get guild_invite_friend => 'Invite to friends';
+
+  @override
+  String get guild_invite_prompt => 'Invite friends to';
+
+  @override
+  String get guild_invite_creating => 'Creating invitation…';
 
   @override
   String get guild_create_title => 'Create a new community';
@@ -222,6 +241,60 @@ class SEn extends S {
   @override
   String auth_connection_error(String error) {
     return 'Unable to connect to the server\n$error';
+  }
+
+  @override
+  String get auth_welcome_title => 'Welcome to Okidoki!';
+
+  @override
+  String get auth_welcome_description =>
+      'Chat, share and stay close to your communities.';
+
+  @override
+  String get auth_login_title => 'Welcome back';
+
+  @override
+  String get auth_login_description => 'Sign in to continue to Okidoki.';
+
+  @override
+  String get auth_register_title => 'Create your account';
+
+  @override
+  String get auth_register_description => 'Join Okidoki and start connecting.';
+
+  @override
+  String get auth_register_invite_description =>
+      'Create an account to accept your invitation.';
+
+  @override
+  String get auth_no_account => 'Don\'t have an account? Register.';
+
+  @override
+  String get auth_existing_account => 'Already have an account';
+
+  @override
+  String get auth_register_options_error =>
+      'Unable to load registration options.';
+
+  @override
+  String get auth_register_options_error_help =>
+      'Check your internet connection and try again.';
+
+  @override
+  String get auth_invite_title => 'You\'re invited';
+
+  @override
+  String auth_invite_inviter(String inviterName) {
+    return '$inviterName invited you to';
+  }
+
+  @override
+  String get auth_invite_unavailable =>
+      'This invitation is no longer available.';
+
+  @override
+  String generic_version(String version, String buildNumber) {
+    return 'Version $version ($buildNumber)';
   }
 
   @override

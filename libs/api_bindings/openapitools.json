@@ -9,6 +9,10 @@
   "config": "config.yaml",
   "schemaMappings": {
     "PasswordOptions": "PasswordOptionsDto",
-    "RegisterOptions": "RegisterOptionsDto"
+    "RegisterOptions": "RegisterOptionsDto",
+    "SnowflakeId": "SnowflakeId"
+  },
+  "importMappings": {
+    "SnowflakeId": "package:snowflake_id/snowflake_id.dart"
   }
 }

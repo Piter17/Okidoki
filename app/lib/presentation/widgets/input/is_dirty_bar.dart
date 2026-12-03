@@ -16,7 +16,7 @@ class const IsDirtyBar({super.key}) extends StatelessWidget {
           child: Surface(
             decoration: BoxDecoration(
               color: popCanceled
-                  ? context.appColors.danger.color
+                  ? context.appColors.danger.base
                   : context.palette.background,
             ),
             height: 60,

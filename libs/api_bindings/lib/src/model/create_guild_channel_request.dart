@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:snowflake_id/snowflake_id.dart';
 import 'package:api_bindings/src/model/channel_type.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -27,7 +28,7 @@ class CreateGuildChannelRequest {
   });
 
   @JsonKey(name: r'groupId', required: false, includeIfNull: false)
-  final String? groupId;
+  final SnowflakeId? groupId;
 
   @JsonKey(name: r'name', required: true, includeIfNull: false)
   final String name;

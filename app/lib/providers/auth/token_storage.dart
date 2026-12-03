@@ -114,8 +114,8 @@ class TokenStorage extends _$TokenStorage {
   Future<AccessToken> _refreshToken(String refreshToken) {
     debugPrint("Refreshing access token");
     return ref
-        .callUnauthApi(
-          (x, ct) => x.getAuthApi().postRefresh(
+        .callApi(
+          (api, ct) => api.getAuthApi().postRefresh(
             refreshRequest: RefreshRequest(refreshToken: refreshToken),
             validateStatus: (status) {
               if (status == 401) {
@@ -128,7 +128,8 @@ class TokenStorage extends _$TokenStorage {
             },
             cancelToken: ct,
           ),
-          "Failed to refresh authenticaion token",
+          authenticated: false,
+          errorTitle: "Failed to refresh authentication token",
         )
         .then(AccessToken.fromResult);
   }

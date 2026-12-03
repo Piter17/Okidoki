@@ -25,12 +25,13 @@ class ThemeSettingsPage extends HookConsumerWidget {
           text: Text(context.s.settings_primary_color),
           value: theme.primaryColor,
           possibleValues: {
-            Color(0xff7d0340): context.s.settings_color_red,
-            Color(0xff78ed78): context.s.settings_color_green,
-            Color(0xff0d6efd): context.s.settings_color_blue,
-            CurrentTheme.defaultPrimaryColor: context.flexTranslations.Default(
-              .male,
-            ),
+            for (final color in ThemeSettings.primaryColors)
+              color: switch (color) {
+                ThemeSettings.redPrimaryColor => context.s.settings_color_red,
+                ThemeSettings.greenPrimaryColor =>
+                  context.s.settings_color_green,
+                _ => context.flexTranslations.Default(.male),
+              },
           },
           onItemSelected: ref.read(currentThemeProvider.notifier).setColor,
         ),

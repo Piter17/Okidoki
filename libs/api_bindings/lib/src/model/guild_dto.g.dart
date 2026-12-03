@@ -7,7 +7,7 @@ part of 'guild_dto.dart';
 // **************************************************************************
 
 abstract class _$GuildDtoCWProxy {
-  GuildDto ownerId(String? ownerId);
+  GuildDto ownerId(SnowflakeId? ownerId);
 
   GuildDto roles(List<GuildRoleDto>? roles);
 
@@ -17,11 +17,11 @@ abstract class _$GuildDtoCWProxy {
 
   GuildDto memberCount(int? memberCount);
 
-  GuildDto id(String id);
+  GuildDto id(SnowflakeId id);
 
   GuildDto name(String name);
 
-  GuildDto mainChannelId(String? mainChannelId);
+  GuildDto mainChannelId(SnowflakeId? mainChannelId);
 
   GuildDto image(String? image);
 
@@ -33,14 +33,14 @@ abstract class _$GuildDtoCWProxy {
   /// GuildDto(...).copyWith(id: 12, name: "My name")
   /// ```
   GuildDto call({
-    String? ownerId,
+    SnowflakeId? ownerId,
     List<GuildRoleDto>? roles,
     List<GuildChannelDto>? channels,
     String? ownerUserName,
     int? memberCount,
-    String id,
+    SnowflakeId id,
     String name,
-    String? mainChannelId,
+    SnowflakeId? mainChannelId,
     String? image,
   });
 }
@@ -53,7 +53,7 @@ class _$GuildDtoCWProxyImpl implements _$GuildDtoCWProxy {
   final GuildDto _value;
 
   @override
-  GuildDto ownerId(String? ownerId) => call(ownerId: ownerId);
+  GuildDto ownerId(SnowflakeId? ownerId) => call(ownerId: ownerId);
 
   @override
   GuildDto roles(List<GuildRoleDto>? roles) => call(roles: roles);
@@ -70,13 +70,13 @@ class _$GuildDtoCWProxyImpl implements _$GuildDtoCWProxy {
   GuildDto memberCount(int? memberCount) => call(memberCount: memberCount);
 
   @override
-  GuildDto id(String id) => call(id: id);
+  GuildDto id(SnowflakeId id) => call(id: id);
 
   @override
   GuildDto name(String name) => call(name: name);
 
   @override
-  GuildDto mainChannelId(String? mainChannelId) =>
+  GuildDto mainChannelId(SnowflakeId? mainChannelId) =>
       call(mainChannelId: mainChannelId);
 
   @override
@@ -105,7 +105,7 @@ class _$GuildDtoCWProxyImpl implements _$GuildDtoCWProxy {
       ownerId: ownerId == const $CopyWithPlaceholder()
           ? _value.ownerId
           // ignore: cast_nullable_to_non_nullable
-          : ownerId as String?,
+          : ownerId as SnowflakeId?,
       roles: roles == const $CopyWithPlaceholder()
           ? _value.roles
           // ignore: cast_nullable_to_non_nullable
@@ -125,7 +125,7 @@ class _$GuildDtoCWProxyImpl implements _$GuildDtoCWProxy {
       id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
-          : id as String,
+          : id as SnowflakeId,
       name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
@@ -133,7 +133,7 @@ class _$GuildDtoCWProxyImpl implements _$GuildDtoCWProxy {
       mainChannelId: mainChannelId == const $CopyWithPlaceholder()
           ? _value.mainChannelId
           // ignore: cast_nullable_to_non_nullable
-          : mainChannelId as String?,
+          : mainChannelId as SnowflakeId?,
       image: image == const $CopyWithPlaceholder()
           ? _value.image
           // ignore: cast_nullable_to_non_nullable
@@ -159,7 +159,10 @@ GuildDto _$GuildDtoFromJson(Map<String, dynamic> json) => $checkedCreate(
   ($checkedConvert) {
     $checkKeys(json, requiredKeys: const ['id', 'name']);
     final val = GuildDto(
-      ownerId: $checkedConvert('ownerId', (v) => v as String?),
+      ownerId: $checkedConvert(
+        'ownerId',
+        (v) => v == null ? null : SnowflakeId.fromJson(v),
+      ),
       roles: $checkedConvert(
         'roles',
         (v) => (v as List<dynamic>?)
@@ -174,9 +177,12 @@ GuildDto _$GuildDtoFromJson(Map<String, dynamic> json) => $checkedCreate(
       ),
       ownerUserName: $checkedConvert('ownerUserName', (v) => v as String?),
       memberCount: $checkedConvert('memberCount', (v) => (v as num?)?.toInt()),
-      id: $checkedConvert('id', (v) => v as String),
+      id: $checkedConvert('id', (v) => SnowflakeId.fromJson(v)),
       name: $checkedConvert('name', (v) => v as String),
-      mainChannelId: $checkedConvert('mainChannelId', (v) => v as String?),
+      mainChannelId: $checkedConvert(
+        'mainChannelId',
+        (v) => v == null ? null : SnowflakeId.fromJson(v),
+      ),
       image: $checkedConvert('image', (v) => v as String?),
     );
     return val;
@@ -184,13 +190,13 @@ GuildDto _$GuildDtoFromJson(Map<String, dynamic> json) => $checkedCreate(
 );
 
 Map<String, dynamic> _$GuildDtoToJson(GuildDto instance) => <String, dynamic>{
-  'ownerId': ?instance.ownerId,
+  'ownerId': ?instance.ownerId?.toJson(),
   'roles': ?instance.roles?.map((e) => e.toJson()).toList(),
   'channels': ?instance.channels?.map((e) => e.toJson()).toList(),
   'ownerUserName': ?instance.ownerUserName,
   'memberCount': ?instance.memberCount,
-  'id': instance.id,
+  'id': instance.id.toJson(),
   'name': instance.name,
-  'mainChannelId': ?instance.mainChannelId,
+  'mainChannelId': ?instance.mainChannelId?.toJson(),
   'image': ?instance.image,
 };

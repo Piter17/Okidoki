@@ -10,8 +10,8 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'package:auto_route/auto_route.dart' as _i15;
-import 'package:collection/collection.dart' as _i17;
+import 'package:auto_route/auto_route.dart' as _i16;
+import 'package:collection/collection.dart' as _i18;
 import 'package:okidoki/presentation/dialogs/add_guild_page.dart' as _i1;
 import 'package:okidoki/presentation/pages/common/empty_page.dart' as _i3;
 import 'package:okidoki/presentation/pages/common/loading_page.dart' as _i9;
@@ -26,18 +26,20 @@ import 'package:okidoki/presentation/pages/login/welcome_page.dart' as _i8;
 import 'package:okidoki/presentation/pages/main_page/main_page.dart' as _i11;
 import 'package:okidoki/presentation/pages/reset_page.dart' as _i13;
 import 'package:okidoki/presentation/pages/settings/settings_page.dart' as _i14;
-import 'package:okidoki/presentation/presentation.dart' as _i16;
+import 'package:okidoki/presentation/pages/settings/test_surfaces_page.dart'
+    as _i15;
+import 'package:okidoki/presentation/presentation.dart' as _i17;
 import 'package:okidoki/presentation/widgets/friends/friends_page.dart' as _i4;
 
 /// generated route for
 /// [_i1.AddGuildPage]
-class AddGuildRoute extends _i15.PageRouteInfo<void> {
-  const AddGuildRoute({List<_i15.PageRouteInfo>? children})
+class AddGuildRoute extends _i16.PageRouteInfo<void> {
+  const AddGuildRoute({List<_i16.PageRouteInfo>? children})
     : super(AddGuildRoute.name, initialChildren: children);
 
   static const String name = 'AddGuildRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       return const _i1.AddGuildPage();
@@ -47,13 +49,13 @@ class AddGuildRoute extends _i15.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i2.AuthPage]
-class AuthRoute extends _i15.PageRouteInfo<void> {
-  const AuthRoute({List<_i15.PageRouteInfo>? children})
+class AuthRoute extends _i16.PageRouteInfo<void> {
+  const AuthRoute({List<_i16.PageRouteInfo>? children})
     : super(AuthRoute.name, initialChildren: children);
 
   static const String name = 'AuthRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       return const _i2.AuthPage();
@@ -63,13 +65,13 @@ class AuthRoute extends _i15.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i3.EmptyPage]
-class EmptyRoute extends _i15.PageRouteInfo<void> {
-  const EmptyRoute({List<_i15.PageRouteInfo>? children})
+class EmptyRoute extends _i16.PageRouteInfo<void> {
+  const EmptyRoute({List<_i16.PageRouteInfo>? children})
     : super(EmptyRoute.name, initialChildren: children);
 
   static const String name = 'EmptyRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       return const _i3.EmptyPage();
@@ -79,13 +81,13 @@ class EmptyRoute extends _i15.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i4.FriendsPage]
-class FriendsRoute extends _i15.PageRouteInfo<void> {
-  const FriendsRoute({List<_i15.PageRouteInfo>? children})
+class FriendsRoute extends _i16.PageRouteInfo<void> {
+  const FriendsRoute({List<_i16.PageRouteInfo>? children})
     : super(FriendsRoute.name, initialChildren: children);
 
   static const String name = 'FriendsRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       return const _i4.FriendsPage();
@@ -95,12 +97,12 @@ class FriendsRoute extends _i15.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i5.GuildChatPage]
-class GuildChatRoute extends _i15.PageRouteInfo<GuildChatRouteArgs> {
+class GuildChatRoute extends _i16.PageRouteInfo<GuildChatRouteArgs> {
   GuildChatRoute({
-    _i16.Key? key,
-    required int? channelId,
-    required int guildId,
-    List<_i15.PageRouteInfo>? children,
+    _i17.Key? key,
+    required String? channelId,
+    required String? guildId,
+    List<_i16.PageRouteInfo>? children,
   }) : super(
          GuildChatRoute.name,
          args: GuildChatRouteArgs(
@@ -114,14 +116,14 @@ class GuildChatRoute extends _i15.PageRouteInfo<GuildChatRouteArgs> {
 
   static const String name = 'GuildChatRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<GuildChatRouteArgs>(
         orElse: () => GuildChatRouteArgs(
-          channelId: pathParams.optInt('channelId'),
-          guildId: pathParams.getInt('guildId'),
+          channelId: pathParams.optString('channelId'),
+          guildId: pathParams.optString('guildId'),
         ),
       );
       return _i5.GuildChatPage(
@@ -140,11 +142,11 @@ class GuildChatRouteArgs {
     required this.guildId,
   });
 
-  final _i16.Key? key;
+  final _i17.Key? key;
 
-  final int? channelId;
+  final String? channelId;
 
-  final int guildId;
+  final String? guildId;
 
   @override
   String toString() {
@@ -166,11 +168,11 @@ class GuildChatRouteArgs {
 
 /// generated route for
 /// [_i6.GuildPage]
-class GuildRoute extends _i15.PageRouteInfo<GuildRouteArgs> {
+class GuildRoute extends _i16.PageRouteInfo<GuildRouteArgs> {
   GuildRoute({
-    _i16.Key? key,
-    required int guildId,
-    List<_i15.PageRouteInfo>? children,
+    _i17.Key? key,
+    required String guildId,
+    List<_i16.PageRouteInfo>? children,
   }) : super(
          GuildRoute.name,
          args: GuildRouteArgs(key: key, guildId: guildId),
@@ -180,12 +182,12 @@ class GuildRoute extends _i15.PageRouteInfo<GuildRouteArgs> {
 
   static const String name = 'GuildRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
       final args = data.argsAs<GuildRouteArgs>(
-        orElse: () => GuildRouteArgs(guildId: pathParams.getInt('guildId')),
+        orElse: () => GuildRouteArgs(guildId: pathParams.getString('guildId')),
       );
       return _i6.GuildPage(key: args.key, guildId: args.guildId);
     },
@@ -195,9 +197,9 @@ class GuildRoute extends _i15.PageRouteInfo<GuildRouteArgs> {
 class GuildRouteArgs {
   const GuildRouteArgs({this.key, required this.guildId});
 
-  final _i16.Key? key;
+  final _i17.Key? key;
 
-  final int guildId;
+  final String guildId;
 
   @override
   String toString() {
@@ -217,11 +219,11 @@ class GuildRouteArgs {
 
 /// generated route for
 /// [_i7.GuildSettingsPage]
-class GuildSettingsRoute extends _i15.PageRouteInfo<GuildSettingsRouteArgs> {
+class GuildSettingsRoute extends _i16.PageRouteInfo<GuildSettingsRouteArgs> {
   GuildSettingsRoute({
-    _i16.Key? key,
-    required List<_i16.SettingsTab> settings,
-    List<_i15.PageRouteInfo>? children,
+    _i17.Key? key,
+    required List<_i17.SettingsTab> settings,
+    List<_i16.PageRouteInfo>? children,
   }) : super(
          GuildSettingsRoute.name,
          args: GuildSettingsRouteArgs(key: key, settings: settings),
@@ -230,7 +232,7 @@ class GuildSettingsRoute extends _i15.PageRouteInfo<GuildSettingsRouteArgs> {
 
   static const String name = 'GuildSettingsRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<GuildSettingsRouteArgs>();
@@ -242,9 +244,9 @@ class GuildSettingsRoute extends _i15.PageRouteInfo<GuildSettingsRouteArgs> {
 class GuildSettingsRouteArgs {
   const GuildSettingsRouteArgs({this.key, required this.settings});
 
-  final _i16.Key? key;
+  final _i17.Key? key;
 
-  final List<_i16.SettingsTab> settings;
+  final List<_i17.SettingsTab> settings;
 
   @override
   String toString() {
@@ -256,7 +258,7 @@ class GuildSettingsRouteArgs {
     if (identical(this, other)) return true;
     if (other is! GuildSettingsRouteArgs) return false;
     return key == other.key &&
-        const _i17.ListEquality<_i16.SettingsTab>().equals(
+        const _i18.ListEquality<_i17.SettingsTab>().equals(
           settings,
           other.settings,
         );
@@ -264,16 +266,16 @@ class GuildSettingsRouteArgs {
 
   @override
   int get hashCode =>
-      key.hashCode ^ const _i17.ListEquality<_i16.SettingsTab>().hash(settings);
+      key.hashCode ^ const _i18.ListEquality<_i17.SettingsTab>().hash(settings);
 }
 
 /// generated route for
 /// [_i8.InvitePage]
-class InviteRoute extends _i15.PageRouteInfo<InviteRouteArgs> {
+class InviteRoute extends _i16.PageRouteInfo<InviteRouteArgs> {
   InviteRoute({
-    _i16.Key? key,
+    _i17.Key? key,
     required String guildInvitationCode,
-    List<_i15.PageRouteInfo>? children,
+    List<_i16.PageRouteInfo>? children,
   }) : super(
          InviteRoute.name,
          args: InviteRouteArgs(
@@ -286,7 +288,7 @@ class InviteRoute extends _i15.PageRouteInfo<InviteRouteArgs> {
 
   static const String name = 'InviteRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -306,7 +308,7 @@ class InviteRoute extends _i15.PageRouteInfo<InviteRouteArgs> {
 class InviteRouteArgs {
   const InviteRouteArgs({this.key, required this.guildInvitationCode});
 
-  final _i16.Key? key;
+  final _i17.Key? key;
 
   final String guildInvitationCode;
 
@@ -328,13 +330,13 @@ class InviteRouteArgs {
 
 /// generated route for
 /// [_i9.LoadingPage]
-class LoadingRoute extends _i15.PageRouteInfo<void> {
-  const LoadingRoute({List<_i15.PageRouteInfo>? children})
+class LoadingRoute extends _i16.PageRouteInfo<void> {
+  const LoadingRoute({List<_i16.PageRouteInfo>? children})
     : super(LoadingRoute.name, initialChildren: children);
 
   static const String name = 'LoadingRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       return const _i9.LoadingPage();
@@ -344,13 +346,13 @@ class LoadingRoute extends _i15.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i10.LoginPage]
-class LoginRoute extends _i15.PageRouteInfo<void> {
-  const LoginRoute({List<_i15.PageRouteInfo>? children})
+class LoginRoute extends _i16.PageRouteInfo<void> {
+  const LoginRoute({List<_i16.PageRouteInfo>? children})
     : super(LoginRoute.name, initialChildren: children);
 
   static const String name = 'LoginRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       return const _i10.LoginPage();
@@ -360,13 +362,13 @@ class LoginRoute extends _i15.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i11.MainPage]
-class MainRoute extends _i15.PageRouteInfo<void> {
-  const MainRoute({List<_i15.PageRouteInfo>? children})
+class MainRoute extends _i16.PageRouteInfo<void> {
+  const MainRoute({List<_i16.PageRouteInfo>? children})
     : super(MainRoute.name, initialChildren: children);
 
   static const String name = 'MainRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       return const _i11.MainPage();
@@ -376,11 +378,11 @@ class MainRoute extends _i15.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i12.RegisterPage]
-class RegisterRoute extends _i15.PageRouteInfo<RegisterRouteArgs> {
+class RegisterRoute extends _i16.PageRouteInfo<RegisterRouteArgs> {
   RegisterRoute({
-    _i16.Key? key,
+    _i17.Key? key,
     String? guildInvitationCode,
-    List<_i15.PageRouteInfo>? children,
+    List<_i16.PageRouteInfo>? children,
   }) : super(
          RegisterRoute.name,
          args: RegisterRouteArgs(
@@ -392,7 +394,7 @@ class RegisterRoute extends _i15.PageRouteInfo<RegisterRouteArgs> {
 
   static const String name = 'RegisterRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<RegisterRouteArgs>(
@@ -409,7 +411,7 @@ class RegisterRoute extends _i15.PageRouteInfo<RegisterRouteArgs> {
 class RegisterRouteArgs {
   const RegisterRouteArgs({this.key, this.guildInvitationCode});
 
-  final _i16.Key? key;
+  final _i17.Key? key;
 
   final String? guildInvitationCode;
 
@@ -431,13 +433,13 @@ class RegisterRouteArgs {
 
 /// generated route for
 /// [_i13.ResetPage]
-class ResetRoute extends _i15.PageRouteInfo<void> {
-  const ResetRoute({List<_i15.PageRouteInfo>? children})
+class ResetRoute extends _i16.PageRouteInfo<void> {
+  const ResetRoute({List<_i16.PageRouteInfo>? children})
     : super(ResetRoute.name, initialChildren: children);
 
   static const String name = 'ResetRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       return const _i13.ResetPage();
@@ -447,11 +449,11 @@ class ResetRoute extends _i15.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i14.SettingsPage]
-class SettingsRoute extends _i15.PageRouteInfo<SettingsRouteArgs> {
+class SettingsRoute extends _i16.PageRouteInfo<SettingsRouteArgs> {
   SettingsRoute({
-    _i16.Key? key,
+    _i17.Key? key,
     required List<_i14.SettingsTab> settings,
-    List<_i15.PageRouteInfo>? children,
+    List<_i16.PageRouteInfo>? children,
   }) : super(
          SettingsRoute.name,
          args: SettingsRouteArgs(key: key, settings: settings),
@@ -460,7 +462,7 @@ class SettingsRoute extends _i15.PageRouteInfo<SettingsRouteArgs> {
 
   static const String name = 'SettingsRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SettingsRouteArgs>();
@@ -472,7 +474,7 @@ class SettingsRoute extends _i15.PageRouteInfo<SettingsRouteArgs> {
 class SettingsRouteArgs {
   const SettingsRouteArgs({this.key, required this.settings});
 
-  final _i16.Key? key;
+  final _i17.Key? key;
 
   final List<_i14.SettingsTab> settings;
 
@@ -486,7 +488,7 @@ class SettingsRouteArgs {
     if (identical(this, other)) return true;
     if (other is! SettingsRouteArgs) return false;
     return key == other.key &&
-        const _i17.ListEquality<_i14.SettingsTab>().equals(
+        const _i18.ListEquality<_i14.SettingsTab>().equals(
           settings,
           other.settings,
         );
@@ -494,18 +496,34 @@ class SettingsRouteArgs {
 
   @override
   int get hashCode =>
-      key.hashCode ^ const _i17.ListEquality<_i14.SettingsTab>().hash(settings);
+      key.hashCode ^ const _i18.ListEquality<_i14.SettingsTab>().hash(settings);
+}
+
+/// generated route for
+/// [_i15.TestSurfacesPage]
+class TestSurfacesRoute extends _i16.PageRouteInfo<void> {
+  const TestSurfacesRoute({List<_i16.PageRouteInfo>? children})
+    : super(TestSurfacesRoute.name, initialChildren: children);
+
+  static const String name = 'TestSurfacesRoute';
+
+  static _i16.PageInfo page = _i16.PageInfo(
+    name,
+    builder: (data) {
+      return const _i15.TestSurfacesPage();
+    },
+  );
 }
 
 /// generated route for
 /// [_i8.WelcomePage]
-class WelcomeRoute extends _i15.PageRouteInfo<void> {
-  const WelcomeRoute({List<_i15.PageRouteInfo>? children})
+class WelcomeRoute extends _i16.PageRouteInfo<void> {
+  const WelcomeRoute({List<_i16.PageRouteInfo>? children})
     : super(WelcomeRoute.name, initialChildren: children);
 
   static const String name = 'WelcomeRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       return const _i8.WelcomePage();

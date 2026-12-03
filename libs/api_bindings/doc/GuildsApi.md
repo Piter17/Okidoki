@@ -21,6 +21,7 @@ Method | HTTP request | Description
 [**getUserList**](GuildsApi.md#getuserlist) | **GET** /api/Guilds/{guildId}/userList | 
 [**kickUser**](GuildsApi.md#kickuser) | **DELETE** /api/Guilds/{guildId}/users/{userId} | 
 [**leaveGuild**](GuildsApi.md#leaveguild) | **DELETE** /api/Guilds/{guildId}/membership | 
+[**moveRole**](GuildsApi.md#moverole) | **PUT** /api/Guilds/roles/{roleId}/position | 
 [**removeChannel**](GuildsApi.md#removechannel) | **DELETE** /api/Guilds/{guildId}/channels/{channelId} | 
 [**removeRole**](GuildsApi.md#removerole) | **DELETE** /api/Guilds/roles/{roleId} | 
 [**unassignRole**](GuildsApi.md#unassignrole) | **DELETE** /api/Guilds/roles/{roleId}/users/{userId} | 
@@ -79,8 +80,8 @@ Name | Type | Description  | Notes
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getGuildsApi();
-final String roleId = roleId_example; // String | 
-final String userId = userId_example; // String | 
+final SnowflakeId roleId = roleId_example; // SnowflakeId | 
+final SnowflakeId userId = userId_example; // SnowflakeId | 
 
 try {
     api.assignRole(roleId, userId);
@@ -93,8 +94,8 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **roleId** | **String**|  | 
- **userId** | **String**|  | 
+ **roleId** | **SnowflakeId**|  | 
+ **userId** | **SnowflakeId**|  | 
 
 ### Return type
 
@@ -121,7 +122,7 @@ void (empty response body)
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getGuildsApi();
-final String guildId = guildId_example; // String | 
+final SnowflakeId guildId = guildId_example; // SnowflakeId | 
 final CreateGuildChannelRequest createGuildChannelRequest = ; // CreateGuildChannelRequest | 
 
 try {
@@ -136,7 +137,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **guildId** | **String**|  | 
+ **guildId** | **SnowflakeId**|  | 
  **createGuildChannelRequest** | [**CreateGuildChannelRequest**](CreateGuildChannelRequest.md)|  | 
 
 ### Return type
@@ -207,7 +208,7 @@ Name | Type | Description  | Notes
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getGuildsApi();
-final String guildId = guildId_example; // String | 
+final SnowflakeId guildId = guildId_example; // SnowflakeId | 
 final CreateGuildInvitationRequest createGuildInvitationRequest = ; // CreateGuildInvitationRequest | 
 
 try {
@@ -222,7 +223,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **guildId** | **String**|  | 
+ **guildId** | **SnowflakeId**|  | 
  **createGuildInvitationRequest** | [**CreateGuildInvitationRequest**](CreateGuildInvitationRequest.md)|  | [optional] 
 
 ### Return type
@@ -250,7 +251,7 @@ Name | Type | Description  | Notes
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getGuildsApi();
-final String guildId = guildId_example; // String | 
+final SnowflakeId guildId = guildId_example; // SnowflakeId | 
 final CreateGuildRoleRequest createGuildRoleRequest = ; // CreateGuildRoleRequest | 
 
 try {
@@ -265,7 +266,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **guildId** | **String**|  | 
+ **guildId** | **SnowflakeId**|  | 
  **createGuildRoleRequest** | [**CreateGuildRoleRequest**](CreateGuildRoleRequest.md)|  | 
 
 ### Return type
@@ -293,7 +294,7 @@ Name | Type | Description  | Notes
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getGuildsApi();
-final String guildId = guildId_example; // String | 
+final SnowflakeId guildId = guildId_example; // SnowflakeId | 
 
 try {
     final response = api.getGuildById(guildId);
@@ -307,7 +308,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **guildId** | **String**|  | 
+ **guildId** | **SnowflakeId**|  | 
 
 ### Return type
 
@@ -412,7 +413,7 @@ Name | Type | Description  | Notes
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getGuildsApi();
-final String guildId = guildId_example; // String | 
+final SnowflakeId guildId = guildId_example; // SnowflakeId | 
 
 try {
     final response = api.getUserList(guildId);
@@ -426,7 +427,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **guildId** | **String**|  | 
+ **guildId** | **SnowflakeId**|  | 
 
 ### Return type
 
@@ -453,8 +454,8 @@ Name | Type | Description  | Notes
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getGuildsApi();
-final String guildId = guildId_example; // String | 
-final String userId = userId_example; // String | 
+final SnowflakeId guildId = guildId_example; // SnowflakeId | 
+final SnowflakeId userId = userId_example; // SnowflakeId | 
 
 try {
     api.kickUser(guildId, userId);
@@ -467,8 +468,8 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **guildId** | **String**|  | 
- **userId** | **String**|  | 
+ **guildId** | **SnowflakeId**|  | 
+ **userId** | **SnowflakeId**|  | 
 
 ### Return type
 
@@ -495,7 +496,7 @@ void (empty response body)
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getGuildsApi();
-final String guildId = guildId_example; // String | 
+final SnowflakeId guildId = guildId_example; // SnowflakeId | 
 
 try {
     api.leaveGuild(guildId);
@@ -508,7 +509,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **guildId** | **String**|  | 
+ **guildId** | **SnowflakeId**|  | 
 
 ### Return type
 
@@ -525,6 +526,48 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **moveRole**
+> moveRole(roleId, moveGuildRoleRequest)
+
+
+
+### Example
+```dart
+import 'package:api_bindings/api.dart';
+
+final api = ApiBindings().getGuildsApi();
+final SnowflakeId roleId = roleId_example; // SnowflakeId | 
+final MoveGuildRoleRequest moveGuildRoleRequest = ; // MoveGuildRoleRequest | 
+
+try {
+    api.moveRole(roleId, moveGuildRoleRequest);
+} on DioException catch (e) {
+    print('Exception when calling GuildsApi->moveRole: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **roleId** | **SnowflakeId**|  | 
+ **moveGuildRoleRequest** | [**MoveGuildRoleRequest**](MoveGuildRoleRequest.md)|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json, text/json, application/*+json
+ - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **removeChannel**
 > removeChannel(guildId, channelId)
 
@@ -535,8 +578,8 @@ void (empty response body)
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getGuildsApi();
-final String guildId = guildId_example; // String | 
-final String channelId = channelId_example; // String | 
+final SnowflakeId guildId = guildId_example; // SnowflakeId | 
+final SnowflakeId channelId = channelId_example; // SnowflakeId | 
 
 try {
     api.removeChannel(guildId, channelId);
@@ -549,8 +592,8 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **guildId** | **String**|  | 
- **channelId** | **String**|  | 
+ **guildId** | **SnowflakeId**|  | 
+ **channelId** | **SnowflakeId**|  | 
 
 ### Return type
 
@@ -577,7 +620,7 @@ void (empty response body)
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getGuildsApi();
-final String roleId = roleId_example; // String | 
+final SnowflakeId roleId = roleId_example; // SnowflakeId | 
 
 try {
     api.removeRole(roleId);
@@ -590,7 +633,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **roleId** | **String**|  | 
+ **roleId** | **SnowflakeId**|  | 
 
 ### Return type
 
@@ -617,8 +660,8 @@ void (empty response body)
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getGuildsApi();
-final String roleId = roleId_example; // String | 
-final String userId = userId_example; // String | 
+final SnowflakeId roleId = roleId_example; // SnowflakeId | 
+final SnowflakeId userId = userId_example; // SnowflakeId | 
 
 try {
     api.unassignRole(roleId, userId);
@@ -631,8 +674,8 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **roleId** | **String**|  | 
- **userId** | **String**|  | 
+ **roleId** | **SnowflakeId**|  | 
+ **userId** | **SnowflakeId**|  | 
 
 ### Return type
 
@@ -659,7 +702,7 @@ void (empty response body)
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getGuildsApi();
-final String guildId = guildId_example; // String | 
+final SnowflakeId guildId = guildId_example; // SnowflakeId | 
 final MultipartFile image = BINARY_DATA_HERE; // MultipartFile | 
 
 try {
@@ -674,7 +717,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **guildId** | **String**|  | 
+ **guildId** | **SnowflakeId**|  | 
  **image** | **MultipartFile**|  | [optional] 
 
 ### Return type
@@ -702,7 +745,7 @@ Name | Type | Description  | Notes
 import 'package:api_bindings/api.dart';
 
 final api = ApiBindings().getGuildsApi();
-final String guildId = guildId_example; // String | 
+final SnowflakeId guildId = guildId_example; // SnowflakeId | 
 final UpdateGuildNameRequest updateGuildNameRequest = ; // UpdateGuildNameRequest | 
 
 try {
@@ -717,7 +760,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **guildId** | **String**|  | 
+ **guildId** | **SnowflakeId**|  | 
  **updateGuildNameRequest** | [**UpdateGuildNameRequest**](UpdateGuildNameRequest.md)|  | 
 
 ### Return type

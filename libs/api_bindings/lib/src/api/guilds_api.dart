@@ -18,8 +18,10 @@ import 'package:api_bindings/src/model/guild_dto.dart';
 import 'package:api_bindings/src/model/guild_invitation_dto.dart';
 import 'package:api_bindings/src/model/guild_profile_dto.dart';
 import 'package:api_bindings/src/model/guild_role_dto.dart';
+import 'package:api_bindings/src/model/move_guild_role_request.dart';
 import 'package:api_bindings/src/model/update_guild_name_request.dart';
 import 'package:api_bindings/src/model/user_profile_dto.dart';
+import 'package:snowflake_id/snowflake_id.dart';
 
 class GuildsApi {
   final Dio _dio;
@@ -124,8 +126,8 @@ class GuildsApi {
   /// Returns a [Future]
   /// Throws [DioException] if API call or serialization fails
   Future<Response<void>> assignRole({
-    required String roleId,
-    required String userId,
+    required SnowflakeId roleId,
+    required SnowflakeId userId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -185,7 +187,7 @@ class GuildsApi {
   /// Returns a [Future] containing a [Response] with a [GuildChannelDto] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<GuildChannelDto>> createChannel({
-    required String guildId,
+    required SnowflakeId guildId,
     required CreateGuildChannelRequest createGuildChannelRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -381,7 +383,7 @@ class GuildsApi {
   /// Returns a [Future] containing a [Response] with a [GuildInvitationDto] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<GuildInvitationDto>> createInvitation({
-    required String guildId,
+    required SnowflakeId guildId,
     CreateGuildInvitationRequest? createGuildInvitationRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -480,7 +482,7 @@ class GuildsApi {
   /// Returns a [Future] containing a [Response] with a [GuildRoleDto] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<GuildRoleDto>> createRole({
-    required String guildId,
+    required SnowflakeId guildId,
     required CreateGuildRoleRequest createGuildRoleRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -578,7 +580,7 @@ class GuildsApi {
   /// Returns a [Future] containing a [Response] with a [GuildDto] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<GuildDto>> getGuildById({
-    required String guildId,
+    required SnowflakeId guildId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -817,7 +819,7 @@ class GuildsApi {
   /// Returns a [Future] containing a [Response] with a [List<UserProfileDto>] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<List<UserProfileDto>>> getUserList({
-    required String guildId,
+    required SnowflakeId guildId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -900,8 +902,8 @@ class GuildsApi {
   /// Returns a [Future]
   /// Throws [DioException] if API call or serialization fails
   Future<Response<void>> kickUser({
-    required String guildId,
-    required String userId,
+    required SnowflakeId guildId,
+    required SnowflakeId userId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -960,7 +962,7 @@ class GuildsApi {
   /// Returns a [Future]
   /// Throws [DioException] if API call or serialization fails
   Future<Response<void>> leaveGuild({
-    required String guildId,
+    required SnowflakeId guildId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -997,6 +999,75 @@ class GuildsApi {
     return _response;
   }
 
+  /// moveRole
+  ///
+  ///
+  /// Parameters:
+  /// * [roleId]
+  /// * [moveGuildRoleRequest]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future]
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<void>> moveRole({
+    required SnowflakeId roleId,
+    required MoveGuildRoleRequest moveGuildRoleRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/Guilds/roles/{roleId}/position'.replaceAll(
+      '{'
+      r'roleId'
+      '}',
+      roleId.toString(),
+    );
+    final _options = Options(
+      method: r'PUT',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'Bearer'},
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(moveGuildRoleRequest);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(_dio.options, _path),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    return _response;
+  }
+
   /// removeChannel
   ///
   ///
@@ -1013,8 +1084,8 @@ class GuildsApi {
   /// Returns a [Future]
   /// Throws [DioException] if API call or serialization fails
   Future<Response<void>> removeChannel({
-    required String guildId,
-    required String channelId,
+    required SnowflakeId guildId,
+    required SnowflakeId channelId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -1073,7 +1144,7 @@ class GuildsApi {
   /// Returns a [Future]
   /// Throws [DioException] if API call or serialization fails
   Future<Response<void>> removeRole({
-    required String roleId,
+    required SnowflakeId roleId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -1126,8 +1197,8 @@ class GuildsApi {
   /// Returns a [Future]
   /// Throws [DioException] if API call or serialization fails
   Future<Response<void>> unassignRole({
-    required String roleId,
-    required String userId,
+    required SnowflakeId roleId,
+    required SnowflakeId userId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -1187,7 +1258,7 @@ class GuildsApi {
   /// Returns a [Future] containing a [Response] with a [GuildProfileDto] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<GuildProfileDto>> updateImage({
-    required String guildId,
+    required SnowflakeId guildId,
     MultipartFile? image,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1288,7 +1359,7 @@ class GuildsApi {
   /// Returns a [Future] containing a [Response] with a [GuildProfileDto] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<GuildProfileDto>> updateName({
-    required String guildId,
+    required SnowflakeId guildId,
     required UpdateGuildNameRequest updateGuildNameRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,

@@ -7,7 +7,7 @@ part of 'user_profile_dto.dart';
 // **************************************************************************
 
 abstract class _$UserProfileDtoCWProxy {
-  UserProfileDto id(String id);
+  UserProfileDto id(SnowflakeId id);
 
   UserProfileDto userName(String userName);
 
@@ -25,7 +25,7 @@ abstract class _$UserProfileDtoCWProxy {
   /// UserProfileDto(...).copyWith(id: 12, name: "My name")
   /// ```
   UserProfileDto call({
-    String id,
+    SnowflakeId id,
     String userName,
     String? nickname,
     UserOnlineState? state,
@@ -41,7 +41,7 @@ class _$UserProfileDtoCWProxyImpl implements _$UserProfileDtoCWProxy {
   final UserProfileDto _value;
 
   @override
-  UserProfileDto id(String id) => call(id: id);
+  UserProfileDto id(SnowflakeId id) => call(id: id);
 
   @override
   UserProfileDto userName(String userName) => call(userName: userName);
@@ -75,7 +75,7 @@ class _$UserProfileDtoCWProxyImpl implements _$UserProfileDtoCWProxy {
       id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
-          : id as String,
+          : id as SnowflakeId,
       userName: userName == const $CopyWithPlaceholder() || userName == null
           ? _value.userName
           // ignore: cast_nullable_to_non_nullable
@@ -111,7 +111,7 @@ UserProfileDto _$UserProfileDtoFromJson(Map<String, dynamic> json) =>
     $checkedCreate('UserProfileDto', json, ($checkedConvert) {
       $checkKeys(json, requiredKeys: const ['id', 'userName']);
       final val = UserProfileDto(
-        id: $checkedConvert('id', (v) => v as String),
+        id: $checkedConvert('id', (v) => SnowflakeId.fromJson(v)),
         userName: $checkedConvert('userName', (v) => v as String),
         nickname: $checkedConvert('nickname', (v) => v as String?),
         state: $checkedConvert(
@@ -125,7 +125,7 @@ UserProfileDto _$UserProfileDtoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$UserProfileDtoToJson(UserProfileDto instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'id': instance.id.toJson(),
       'userName': instance.userName,
       'nickname': ?instance.nickname,
       'state': ?_$UserOnlineStateEnumMap[instance.state],

@@ -89,7 +89,7 @@ class _AuthGateState extends ConsumerState<AuthGate> {
           ),
           Button(
             buttonType: .secondary,
-            onPressed: () => _navigateToLoginPage,
+            onPressed: _navigateToLoginPage,
             child: Text(context.s.auth_go_to_login),
           ),
         ],

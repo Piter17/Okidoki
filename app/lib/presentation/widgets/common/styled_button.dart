@@ -15,7 +15,7 @@ enum ButtonType {
 
     ButtonStyle? getTextRadio() => theme.textButtonTheme.style?.copyWith(
       foregroundColor: WidgetStateColor.resolveWith(
-        (states) => colors.text,
+        (states) => colors.onSurface,
       ),
     );
 

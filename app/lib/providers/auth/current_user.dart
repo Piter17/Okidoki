@@ -46,10 +46,11 @@ class CurrentUser extends _$CurrentUser {
   }
 
   Future<User> _fetchUser() async {
-    return ref.callApiConvert(
-      (api, ct) => api.getUserApi().getMe(cancelToken: ct),
-      User.fromDto,
-      "Failed to fetch current user",
-    );
+    return ref
+        .callApi(
+          (api, ct) => api.getUserApi().getMe(cancelToken: ct),
+          errorTitle: "Failed to fetch current user",
+        )
+        .then(User.fromDto);
   }
 }

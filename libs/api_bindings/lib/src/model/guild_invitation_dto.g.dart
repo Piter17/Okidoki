@@ -7,7 +7,7 @@ part of 'guild_invitation_dto.dart';
 // **************************************************************************
 
 abstract class _$GuildInvitationDtoCWProxy {
-  GuildInvitationDto id(String id);
+  GuildInvitationDto id(SnowflakeId id);
 
   GuildInvitationDto guild(GuildProfileDto guild);
 
@@ -23,7 +23,7 @@ abstract class _$GuildInvitationDtoCWProxy {
   /// GuildInvitationDto(...).copyWith(id: 12, name: "My name")
   /// ```
   GuildInvitationDto call({
-    String id,
+    SnowflakeId id,
     GuildProfileDto guild,
     String code,
     UserProfileDto createdBy,
@@ -38,7 +38,7 @@ class _$GuildInvitationDtoCWProxyImpl implements _$GuildInvitationDtoCWProxy {
   final GuildInvitationDto _value;
 
   @override
-  GuildInvitationDto id(String id) => call(id: id);
+  GuildInvitationDto id(SnowflakeId id) => call(id: id);
 
   @override
   GuildInvitationDto guild(GuildProfileDto guild) => call(guild: guild);
@@ -68,7 +68,7 @@ class _$GuildInvitationDtoCWProxyImpl implements _$GuildInvitationDtoCWProxy {
       id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
-          : id as String,
+          : id as SnowflakeId,
       guild: guild == const $CopyWithPlaceholder() || guild == null
           ? _value.guild
           // ignore: cast_nullable_to_non_nullable
@@ -104,7 +104,7 @@ GuildInvitationDto _$GuildInvitationDtoFromJson(Map<String, dynamic> json) =>
         requiredKeys: const ['id', 'guild', 'code', 'createdBy'],
       );
       final val = GuildInvitationDto(
-        id: $checkedConvert('id', (v) => v as String),
+        id: $checkedConvert('id', (v) => SnowflakeId.fromJson(v)),
         guild: $checkedConvert(
           'guild',
           (v) => GuildProfileDto.fromJson(v as Map<String, dynamic>),
@@ -120,7 +120,7 @@ GuildInvitationDto _$GuildInvitationDtoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$GuildInvitationDtoToJson(GuildInvitationDto instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'id': instance.id.toJson(),
       'guild': instance.guild.toJson(),
       'code': instance.code,
       'createdBy': instance.createdBy.toJson(),

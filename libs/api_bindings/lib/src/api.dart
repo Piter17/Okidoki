@@ -7,8 +7,9 @@ import 'package:api_bindings/src/auth/api_key_auth.dart';
 import 'package:api_bindings/src/auth/basic_auth.dart';
 import 'package:api_bindings/src/auth/bearer_auth.dart';
 import 'package:api_bindings/src/auth/oauth.dart';
+import 'package:api_bindings/src/api/admin_audit_api.dart';
 import 'package:api_bindings/src/api/auth_api.dart';
-import 'package:api_bindings/src/api/chat_api.dart';
+import 'package:api_bindings/src/api/channel_api.dart';
 import 'package:api_bindings/src/api/friends_api.dart';
 import 'package:api_bindings/src/api/guilds_api.dart';
 import 'package:api_bindings/src/api/user_api.dart';
@@ -126,16 +127,22 @@ class ApiBindings {
     }
   }
 
+  /// Get AdminAuditApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AdminAuditApi getAdminAuditApi() {
+    return AdminAuditApi(dio);
+  }
+
   /// Get AuthApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   AuthApi getAuthApi() {
     return AuthApi(dio);
   }
 
-  /// Get ChatApi instance, base route and serializer can be overridden by a given but be careful,
+  /// Get ChannelApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
-  ChatApi getChatApi() {
-    return ChatApi(dio);
+  ChannelApi getChannelApi() {
+    return ChannelApi(dio);
   }
 
   /// Get FriendsApi instance, base route and serializer can be overridden by a given but be careful,

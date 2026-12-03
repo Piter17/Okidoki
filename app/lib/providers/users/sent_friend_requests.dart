@@ -6,9 +6,10 @@ part 'sent_friend_requests.g.dart';
 
 @riverpod
 FutureOr<List<SentRequest>> sentFriendRequests(Ref ref) {
-  return ref.callApiConvertAll(
-    (api, ct) => api.getFriendsApi().getSentRequestsAsync(cancelToken: ct),
-    SentRequest.fromDto,
-    "Failed to fetch user sent friend requests",
-  );
+  return ref
+      .callApi(
+        (api, ct) => api.getFriendsApi().getSentRequestsAsync(cancelToken: ct),
+        errorTitle: "Failed to fetch user sent friend requests",
+      )
+      .then((requests) => requests.map(SentRequest.fromDto).toList());
 }

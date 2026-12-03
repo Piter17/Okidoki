@@ -5,9 +5,9 @@ import 'package:okidoki/providers/providers.dart';
 import 'package:okidoki/utils/utils.dart';
 
 class UiMessage extends HookConsumerWidget {
-  final int? messageId;
-  final int? guildId;
-  final int? chatId;
+  final SnowflakeId? messageId;
+  final SnowflakeId? guildId;
+  final SnowflakeId? chatId;
   final bool compact;
   final bool? editMode;
   final bool isSkeleton;
@@ -49,7 +49,11 @@ class UiMessage extends HookConsumerWidget {
     ).wrapIf(isUserLoading, (c) => Skeletonizer(child: c));
   }
 
-  Widget _userAvatar(bool isUserLoading, String? profilePicture, int senderId) {
+  Widget _userAvatar(
+    bool isUserLoading,
+    String? profilePicture,
+    SnowflakeId senderId,
+  ) {
     return UserAvatar(
       id: senderId,
       image: profilePicture,
@@ -97,7 +101,9 @@ class UiMessage extends HookConsumerWidget {
       enabled: isSkeleton,
       child: Container(
         decoration: BoxDecoration(
-          color: context.palette.getHover(hovered.value),
+          color: editMode == true
+              ? context.appColors.info.base.withValues(alpha: 0.18)
+              : context.palette.getHover(hovered.value),
           // border: colorSet == context.palette.background
           //     ? null
           //     : Border(left: BorderSide(color: colorSet.background, width: 4)),
@@ -181,7 +187,11 @@ class UiMessage extends HookConsumerWidget {
             // )
             .wrapIf(
               isSkeleton == false,
-              (x) => MessageContextMenu(message: message, child: x),
+              (x) => MessageContextMenu(
+                message: message,
+                channelId: message.chatId,
+                child: x,
+              ),
             ),
       ),
     );

@@ -5,7 +5,7 @@ import 'package:okidoki/presentation/presentation.dart';
 class GuildPage extends StatelessWidget {
   const GuildPage({super.key, @PathParam() required this.guildId});
 
-  final int guildId;
+  final String guildId;
 
   @override
   Widget build(BuildContext context) => const EmptyPage();

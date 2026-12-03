@@ -8,9 +8,9 @@ import 'package:api_bindings/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  | 
-**guildChannelId** | **String** |  | 
-**senderId** | **String** |  | 
+**id** | [**SnowflakeId**](SnowflakeId.md) |  | 
+**guildChannelId** | [**SnowflakeId**](SnowflakeId.md) |  | 
+**senderId** | [**SnowflakeId**](SnowflakeId.md) |  | 
 **content** | **String** |  | 
 **sendTime** | [**DateTime**](DateTime.md) |  | 
 **modifiedTime** | [**DateTime**](DateTime.md) |  | [optional] 

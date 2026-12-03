@@ -1,3 +1,4 @@
+import 'package:api_bindings/api_bindings.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:okidoki/domain/domain.dart';
 import 'package:okidoki/mutations/mutations.dart';
@@ -89,10 +90,12 @@ class ReceivedFriendRequestEntry extends ConsumerWidget {
     final mutation = useMemoized(FriendMutations.getAcceptInvite);
     mutation.showPopupOnError(context, ref);
     return BaseFriendRequestEntry(
-      userId: request?.sender.id ?? 0,
+      userId: request?.sender.id ?? SnowflakeId.zero,
       profilePicture: request?.sender.profilePicture,
+      state: request?.sender.state,
       nickname: request?.sender.nickname ?? TextGen.nick(),
       username: request?.sender.userName ?? TextGen.nick(),
+      isSkeleton: request == null,
       hasAcceptButton: true,
       accept: request == null
           ? null
@@ -118,63 +121,91 @@ class SentFriendRequestEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BaseFriendRequestEntry(
-      userId: request?.target.id ?? 0,
+      userId: request?.target.id ?? SnowflakeId.zero,
       profilePicture: request?.target.profilePicture,
+      state: request?.target.state,
       nickname: request?.target.nickname ?? TextGen.nick(),
       username: request?.target.userName ?? TextGen.nick(),
+      isSkeleton: request == null,
       decline: request == null ? null : () {},
     );
   }
 }
 
-class BaseFriendRequestEntry extends HookWidget {
+class BaseFriendRequestEntry extends StatelessWidget {
   const new({
     super.key,
     required this.userId,
     required this.profilePicture,
+    required this.state,
     required this.nickname,
     required this.username,
+    this.isSkeleton = false,
     this.accept,
     this.decline,
     this.hasAcceptButton = false,
   });
 
-  final int userId;
+  final SnowflakeId userId;
   final String? profilePicture;
+  final UserOnlineState? state;
   final String nickname;
   final String username;
+  final bool isSkeleton;
   final void Function()? accept;
   final void Function()? decline;
   final bool hasAcceptButton;
 
   @override
   Widget build(BuildContext context) {
-    final hovered = useState(false);
-    return InkWell(
-      borderRadius: context.values.borderXL,
-      onHover: hovered.set,
-      onTap: () {},
-      child: Row(
-        children: [
-          UserAvatar(id: userId, image: profilePicture),
-          Space(),
-          Column(
-            children: [
-              Text(nickname),
-              Text(username),
-            ],
+    final avatar = UserAvatar(
+      id: userId,
+      image: profilePicture,
+      diameter: 40,
+    );
+
+    return Skeletonizer(
+      enabled: isSkeleton,
+      child: SizedBox(
+        height: 56,
+        child: InteractiveSurface(
+          borderRadius: context.values.border,
+          builder: (context, isHighlighted, child) => GlassSurface(
+            borderRadius: context.values.border,
+            blur: isHighlighted ? 8 : 0,
+            opacity: isHighlighted ? 0.16 : 0,
+            borderOpacity: isHighlighted ? 0.12 : 0,
+            shadowOpacity: isHighlighted ? 0.08 : 0,
+            padding: const EdgeInsets.symmetric(
+              horizontal: 8,
+              vertical: 4,
+            ),
+            child: child,
           ),
-          Spacer(),
-          if (hasAcceptButton) ...[
-            IconButton(onPressed: accept, icon: Icon(Icons.check)),
-            Space(),
-          ],
-          IconButton(onPressed: decline, icon: Icon(Icons.close)),
-        ],
+          child: UserIdentity(
+            avatar: state == null || isSkeleton
+                ? avatar
+                : AvatarStatusBadge(state: state!, child: avatar),
+            title: nickname,
+            subtitle: username,
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: context.values.spacingS,
+              children: [
+                if (hasAcceptButton)
+                  IconButton(
+                    onPressed: accept,
+                    icon: const Icon(Icons.check),
+                  ),
+                IconButton(
+                  onPressed: decline,
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
-    ).wrapIf(
-      hovered.value,
-      (x) => Surface(child: x),
     );
   }
 }

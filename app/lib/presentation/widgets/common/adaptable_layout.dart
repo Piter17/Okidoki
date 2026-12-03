@@ -34,9 +34,9 @@ class AdaptableLayoutState extends State<AdaptableLayout> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
+    return ResponsiveLayout(
       layoutChangedCallback: widget.layoutChangedCallback,
-      builder: (context, device, isPhone) {
+      builder: (context, device, usesTouchInput, constraints) {
         return switch (device) {
           .phone => BaseMainScreen(
             topBar: widget.topBar,

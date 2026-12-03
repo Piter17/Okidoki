@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:okidoki/presentation/presentation.dart';
 import 'package:okidoki/providers/providers.dart';
+import 'package:okidoki/utils/device_utilis.dart';
 
 export 'package:okidoki/presentation/theme/data/typography.dart'
     show TextStyleExtensions;
@@ -10,39 +11,30 @@ export 'package:okidoki/presentation/theme/data/typography.dart'
 class const ThemeManager({
   super.key,
   required final Widget child,
-}) extends ConsumerStatefulWidget {
+}) extends ConsumerWidget {
   @override
-  ConsumerState<ThemeManager> createState() => ThemeManagerState();
-}
-
-class ThemeManagerState extends ConsumerState<ThemeManager> {
-  late ThemeFonts fonts;
-  late ThemeColors colors;
-  late MarkdownStyleSheet markdownStyleSheet;
-  late Brightness brightness;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final themeSettings = ref.watch(currentThemeProvider);
 
-    colors = ThemeColors.fromConfig(
+    final colors = ThemeColors.fromConfig(
       primaryColor: themeSettings.primaryColor,
       backgroundColor: themeSettings.backgroundColor,
-      transparency: 0.2,
+      transparency: themeSettings.transparency,
     );
 
     final fonts = ThemeFonts(colors);
-    final values = Values(LayoutType.fromContext(context) == LayoutType.phone);
+    final values = Values(
+      LayoutType.fromContext(context),
+      DeviceUtils.usesTouchInput,
+    );
     return ThemeValues(
       colors: colors,
       fonts: fonts,
       values: values,
       markdownStyleSheet: fonts.getMarkdownStyle(),
-      child: Builder(
-        builder: (context) => Theme(
-          data: getTheme(context, fonts, colors, values),
-          child: widget.child,
-        ),
+      child: m.AnimatedTheme(
+        data: getTheme(fonts, colors, values),
+        child: child,
       ),
     );
   }
@@ -80,20 +72,44 @@ class ThemeValues extends InheritedWidget {
 }
 
 ThemeData getTheme(
-  BuildContext context,
   ThemeFonts fonts,
   ThemeColors colors,
   Values values,
 ) {
-  final palette = colors.defaultPalette;
+  final primarySurface = colors.surfaces.primary;
+  final colorScheme =
+      m.ColorScheme.fromSeed(
+        seedColor: colors.primary.base,
+        brightness: colors.brightness,
+        dynamicSchemeVariant: .vibrant,
+      ).copyWith(
+        primary: colors.primary.base,
+        onPrimary: colors.primary.onBase,
+        primaryContainer: colors.primary.hover,
+        onPrimaryContainer: colors.primary.onBase,
+        secondary: colors.secondary.base,
+        onSecondary: colors.secondary.onBase,
+        secondaryContainer: colors.secondary.hover,
+        onSecondaryContainer: colors.secondary.onBase,
+        error: colors.danger.base,
+        onError: colors.danger.onBase,
+        errorContainer: colors.danger.hover,
+        onErrorContainer: colors.danger.onBase,
+        surface: primarySurface.background,
+        onSurface: primarySurface.onSurface,
+        surfaceContainerLowest: primarySurface.background,
+        surfaceContainerLow: colors.surfaces.secondary.background,
+        surfaceContainer: colors.surfaces.secondary.background,
+        surfaceContainerHigh: colors.surfaces.popup.background,
+        surfaceContainerHighest: colors.surfaces.tonal.background,
+        onSurfaceVariant: primarySurface.onSurfaceVariant,
+        outline: primarySurface.outline,
+        outlineVariant: primarySurface.border,
+      );
   final data = ThemeData(
-    colorScheme: m.ColorScheme.fromSeed(
-      seedColor: colors.primary.color,
-      brightness: colors.brightness,
-      dynamicSchemeVariant: .vibrant,
-    ),
+    colorScheme: colorScheme,
     fontFamily: FontFamily.redHatDisplay,
-    scaffoldBackgroundColor: palette.background,
+    scaffoldBackgroundColor: primarySurface.background,
     useMaterial3: true,
     textTheme: m.TextTheme(
       // textEdit
@@ -109,15 +125,19 @@ ThemeData getTheme(
     // inputDecorationTheme: getInputDecoration(palette, values),
     filledButtonTheme: ThemeButtons.getFilledButtonTheme(
       fonts,
-      palette,
+      colors.primary,
       values,
     ),
 
     // outlinedButtonTheme: ThemeButtons.getOutlinedButtonTheme(colors),
-    textButtonTheme: ThemeButtons.getTextButtonTheme(fonts, palette, values),
-    // dialogTheme: .new(backgroundColor: colors.bPopup.background),
+    textButtonTheme: ThemeButtons.getTextButtonTheme(
+      fonts,
+      colors.primary,
+      values,
+    ),
+    // dialogTheme: .new(backgroundColor: colors.surfaces.popup.background),
     // bottomSheetTheme: .new(
-    //   backgroundColor: colors.bPopup.background,
+    //   backgroundColor: colors.surfaces.popup.background,
     // ),
     extensions: [
       colors,
@@ -125,33 +145,6 @@ ThemeData getTheme(
         Brightness.dark => GlassThemeData.dark(),
         Brightness.light => GlassThemeData.light(),
       },
-      SurfaceTheme(
-        primary: SurfaceThemeVariant(
-          background: colors.bPrimary.background,
-          text: colors.bPrimary.text,
-          // borderRadius: BorderRadius.all(.circular(16)),
-          icon: colors.bPrimary.text,
-          shadow: colors.bPrimary.shadow,
-          debugLabel: SurfaceThemes.primary.name,
-        ),
-        secondary: SurfaceThemeVariant(
-          background: colors.bSecondary.background,
-          text: colors.bSecondary.text,
-          borderRadius: BorderRadius.all(.circular(16)),
-          // border: BoxBorder.all(color: colors.bSecondary.border, ),
-          icon: colors.bSecondary.text,
-          shadow: colors.bSecondary.shadow,
-          debugLabel: SurfaceThemes.secondary.name,
-        ),
-        popup: SurfaceThemeVariant(
-          background: colors.bPopup.background,
-          text: colors.bPopup.text,
-          borderRadius: BorderRadius.all(.circular(16)),
-          icon: colors.bPopup.text,
-          shadow: colors.bPopup.shadow,
-          debugLabel: SurfaceThemes.popup.name,
-        ),
-      ),
     ],
   );
   return data;
@@ -162,7 +155,8 @@ extension ContextThemeX on BuildContext {
   ThemeFonts get fonts => _t.fonts;
   Values get values => _t.values;
 
-  ColorPalette get palette => appColors.defaultPalette;
+  SurfaceColors get palette =>
+      SurfaceScope.maybeOf(this) ?? appColors.surfaces.primary;
 
   Axis get flexDirection {
     final direction = findAncestorRenderObjectOfType<RenderFlex>()?.direction;

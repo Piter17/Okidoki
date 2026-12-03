@@ -7,34 +7,64 @@ import 'package:okidoki/utils/utils.dart';
 @RoutePage()
 class const GuildChatPage({
   super.key,
-  @PathParam() required final int? channelId,
-  @PathParam() required final int guildId,
+  @PathParam() required final String? channelId,
+  @PathParam() required final String? guildId,
 }) extends StatefulHookConsumerWidget {
   @override
   ConsumerState<GuildChatPage> createState() => _GuildChatPageState();
 }
 
 class _GuildChatPageState extends ConsumerState<GuildChatPage> {
+  SnowflakeId? get channelId => widget.channelId.toNullableSnowflake();
+  SnowflakeId? get guildId => widget.guildId.toNullableSnowflake();
+
+  final _editingMessage = ValueNotifier<ChatMessage?>(null);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (channelId != null) {
+      ChatNavigationScope.of(context).retainChat(channelId!);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant GuildChatPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.channelId != widget.channelId ||
+        oldWidget.guildId != widget.guildId) {
+      _editingMessage.value = null;
+      final channelId = this.channelId;
+      if (channelId != null) {
+        ChatNavigationScope.of(context).retainChat(channelId);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _editingMessage.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final settings = ref.watch(appSettingsProvider);
-    final channelId = widget.channelId;
-    final guildId = widget.guildId;
     if (channelId == null) {
       return const Center(
         child: Text("nic tu nie ma :o"),
       );
     }
 
-    final guild = ref.watch(guildProvider(guildId));
+    final guild = ref.watch(guildProvider(guildId!));
     final channel = guild.value?.mapOrNull(
-      asMember: (value) => value.channels!.singleWhere(
-        (x) => x.id == channelId,
-      ),
+      asMember: (value) =>
+          value.channels?.where((x) => x.id == channelId).firstOrNull,
     );
 
-    final users = ref.watch(guildUsersProvider(guildId));
+    final users = ref.watch(guildUsersProvider(guildId!));
     final messagesKey = ValueKey(channelId);
+    final navigation = ChatNavigationScope.of(context);
 
     return BaseMainScreen(
       topBar: ChatTopBar(
@@ -47,10 +77,14 @@ class _GuildChatPageState extends ConsumerState<GuildChatPage> {
       body: ChatMessageList(
         key: messagesKey,
         guild: guild.value,
-        channelId: channelId,
+        channelId: channelId!,
+        editingMessage: _editingMessage,
+        scrollPositions: navigation.scrollPositions,
         bottom: MessageTextField(
-          channelId: channelId,
+          channelId: channelId!,
           guildId: guildId,
+          editingMessage: _editingMessage,
+          navigation: navigation,
           hintText: channel != null
               ? context.s.chat_message_hint(channel.name)
               : context.s.chat_message_hint(TextGen.channelName()),
@@ -103,8 +137,10 @@ class ChatTopBar extends BaseTopBar {
   ];
 
   @override
-  Widget? get title => ChatContextMenu(
-    chatId: channel!.id,
-    child: Text(channel?.name ?? TextGen.channelName()),
-  );
+  Widget? get title => channel == null
+      ? Text(TextGen.channelName())
+      : ChatContextMenu(
+          chatId: channel!.id,
+          child: Text(channel!.name),
+        );
 }

@@ -17,18 +17,23 @@ part 'create_guild_role_request.g.dart';
 )
 class CreateGuildRoleRequest {
   /// Returns a new [CreateGuildRoleRequest] instance.
-  CreateGuildRoleRequest({this.name});
+  CreateGuildRoleRequest({this.name, this.permissions});
 
   @JsonKey(name: r'name', required: false, includeIfNull: false)
   final String? name;
 
+  @JsonKey(name: r'permissions', required: false, includeIfNull: false)
+  final int? permissions;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is CreateGuildRoleRequest && other.name == name;
+      other is CreateGuildRoleRequest &&
+          other.name == name &&
+          other.permissions == permissions;
 
   @override
-  int get hashCode => name.hashCode;
+  int get hashCode => name.hashCode + permissions.hashCode;
 
   factory CreateGuildRoleRequest.fromJson(Map<String, dynamic> json) =>
       _$CreateGuildRoleRequestFromJson(json);

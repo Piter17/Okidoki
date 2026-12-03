@@ -13,7 +13,7 @@ class const ErrorDialog({
     return switch (error) {
       ApiException e => _show(
         context: context,
-        error: e.error.toString(),
+        error: e.message,
         title: e.title,
       ),
       _ => _show(context: context, error: error.toString()),

@@ -8,7 +8,7 @@ import 'package:api_bindings/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  | 
+**id** | [**SnowflakeId**](SnowflakeId.md) |  | 
 **userName** | **String** |  | 
 **nickname** | **String** |  | [optional] 
 **state** | [**UserOnlineState**](UserOnlineState.md) |  | [optional] 

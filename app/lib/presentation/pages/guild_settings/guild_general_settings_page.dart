@@ -5,7 +5,7 @@ import 'package:okidoki/utils/utils.dart';
 
 class const GuildGeneralSettingsPage({
   super.key,
-  required final int _guildId,
+  required final SnowflakeId _guildId,
 }) extends ConsumerStatefulWidget {
   @override
   ConsumerState<ConsumerStatefulWidget> createState() =>

@@ -48,13 +48,22 @@ Please follow the [installation procedure](#installation--usage) and then run th
 import 'package:api_bindings/api_bindings.dart';
 
 
-final api = ApiBindings().getAuthApi();
-final AddCredentialsRequest addCredentialsRequest = ; // AddCredentialsRequest | 
+final api = ApiBindings().getAdminAuditApi();
+final String actorId = actorId_example; // String | 
+final String action = action_example; // String | 
+final String targetKind = targetKind_example; // String | 
+final String targetId = targetId_example; // String | 
+final AuditLogOutcome outcome = ; // AuditLogOutcome | 
+final DateTime from = 2013-10-20T19:20:30+01:00; // DateTime | 
+final DateTime to = 2013-10-20T19:20:30+01:00; // DateTime | 
+final String beforeId = beforeId_example; // String | 
+final int limit = 56; // int | 
 
 try {
-    api.addCredentials(addCredentialsRequest);
+    final response = await api.query(actorId, action, targetKind, targetId, outcome, from, to, beforeId, limit);
+    print(response);
 } on DioException catch (e) {
-    print("Exception when calling AuthApi->addCredentials: $e\n");
+    print("Exception when calling AdminAuditApi->query: $e\n");
 }
 
 ```
@@ -65,6 +74,7 @@ All URIs are relative to *http://api-dev.okidoki.fun*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+[*AdminAuditApi*](doc/AdminAuditApi.md) | [**query**](doc/AdminAuditApi.md#query) | **GET** /api/admin/audit | 
 [*AuthApi*](doc/AuthApi.md) | [**addCredentials**](doc/AuthApi.md#addcredentials) | **POST** /api/auth/credentials | 
 [*AuthApi*](doc/AuthApi.md) | [**getInfo**](doc/AuthApi.md#getinfo) | **GET** /api/auth/manage/info | 
 [*AuthApi*](doc/AuthApi.md) | [**getRegisterOptions**](doc/AuthApi.md#getregisteroptions) | **GET** /api/auth/registerOptions | 
@@ -78,10 +88,10 @@ Class | Method | HTTP request | Description
 [*AuthApi*](doc/AuthApi.md) | [**postResetPassword**](doc/AuthApi.md#postresetpassword) | **POST** /api/auth/resetPassword | 
 [*AuthApi*](doc/AuthApi.md) | [**register**](doc/AuthApi.md#register) | **POST** /api/auth/registerAnonymus | 
 [*AuthApi*](doc/AuthApi.md) | [**registerUser**](doc/AuthApi.md#registeruser) | **POST** /api/auth/registerUser | 
-[*ChatApi*](doc/ChatApi.md) | [**deleteMessage**](doc/ChatApi.md#deletemessage) | **DELETE** /api/Chat/{messageId} | 
-[*ChatApi*](doc/ChatApi.md) | [**editMessage**](doc/ChatApi.md#editmessage) | **PATCH** /api/Chat/{messageId} | 
-[*ChatApi*](doc/ChatApi.md) | [**getMessages**](doc/ChatApi.md#getmessages) | **GET** /api/Chat/Messages/{guildChannelId} | 
-[*ChatApi*](doc/ChatApi.md) | [**sendMessage**](doc/ChatApi.md#sendmessage) | **POST** /api/Chat/{guildChannelId} | 
+[*ChannelApi*](doc/ChannelApi.md) | [**deleteMessage**](doc/ChannelApi.md#deletemessage) | **DELETE** /api/Channel/{channelId} | 
+[*ChannelApi*](doc/ChannelApi.md) | [**editMessage**](doc/ChannelApi.md#editmessage) | **PATCH** /api/Channel/{channelId} | 
+[*ChannelApi*](doc/ChannelApi.md) | [**getMessages**](doc/ChannelApi.md#getmessages) | **GET** /api/Channel/{channelId} | 
+[*ChannelApi*](doc/ChannelApi.md) | [**sendMessage**](doc/ChannelApi.md#sendmessage) | **POST** /api/Channel/{channelId} | 
 [*FriendsApi*](doc/FriendsApi.md) | [**acceptRequest**](doc/FriendsApi.md#acceptrequest) | **PUT** /api/Friends/acceptRequest | 
 [*FriendsApi*](doc/FriendsApi.md) | [**declineRequest**](doc/FriendsApi.md#declinerequest) | **PUT** /api/Friends/declineRequest | 
 [*FriendsApi*](doc/FriendsApi.md) | [**getFriends**](doc/FriendsApi.md#getfriends) | **GET** /api/Friends | 
@@ -102,6 +112,7 @@ Class | Method | HTTP request | Description
 [*GuildsApi*](doc/GuildsApi.md) | [**getUserList**](doc/GuildsApi.md#getuserlist) | **GET** /api/Guilds/{guildId}/userList | 
 [*GuildsApi*](doc/GuildsApi.md) | [**kickUser**](doc/GuildsApi.md#kickuser) | **DELETE** /api/Guilds/{guildId}/users/{userId} | 
 [*GuildsApi*](doc/GuildsApi.md) | [**leaveGuild**](doc/GuildsApi.md#leaveguild) | **DELETE** /api/Guilds/{guildId}/membership | 
+[*GuildsApi*](doc/GuildsApi.md) | [**moveRole**](doc/GuildsApi.md#moverole) | **PUT** /api/Guilds/roles/{roleId}/position | 
 [*GuildsApi*](doc/GuildsApi.md) | [**removeChannel**](doc/GuildsApi.md#removechannel) | **DELETE** /api/Guilds/{guildId}/channels/{channelId} | 
 [*GuildsApi*](doc/GuildsApi.md) | [**removeRole**](doc/GuildsApi.md#removerole) | **DELETE** /api/Guilds/roles/{roleId} | 
 [*GuildsApi*](doc/GuildsApi.md) | [**unassignRole**](doc/GuildsApi.md#unassignrole) | **DELETE** /api/Guilds/roles/{roleId}/users/{userId} | 
@@ -109,7 +120,8 @@ Class | Method | HTTP request | Description
 [*GuildsApi*](doc/GuildsApi.md) | [**updateName**](doc/GuildsApi.md#updatename) | **PATCH** /api/Guilds/{guildId}/name | 
 [*UserApi*](doc/UserApi.md) | [**getMe**](doc/UserApi.md#getme) | **GET** /api/User | 
 [*UserApi*](doc/UserApi.md) | [**updateUsername**](doc/UserApi.md#updateusername) | **PATCH** /api/User/SetUserName | 
-[*UserProfileApi*](doc/UserProfileApi.md) | [**getByUserId**](doc/UserProfileApi.md#getbyuserid) | **GET** /api/UserProfile/GetUserProfile | 
+[*UserProfileApi*](doc/UserProfileApi.md) | [**callGet**](doc/UserProfileApi.md#callget) | **GET** /api/UserProfile | 
+[*UserProfileApi*](doc/UserProfileApi.md) | [**getByUserId**](doc/UserProfileApi.md#getbyuserid) | **GET** /api/UserProfile/{userId} | 
 [*UserProfileApi*](doc/UserProfileApi.md) | [**updateAvatar**](doc/UserProfileApi.md#updateavatar) | **PATCH** /api/UserProfile/SetAvatar | 
 [*UserProfileApi*](doc/UserProfileApi.md) | [**updateProfile**](doc/UserProfileApi.md#updateprofile) | **PATCH** /api/UserProfile/profile | 
 
@@ -120,12 +132,16 @@ Class | Method | HTTP request | Description
  - [AddCredentialsRequest](doc/AddCredentialsRequest.md)
  - [AnonymousRegister](doc/AnonymousRegister.md)
  - [AnonymusRegistrationRequest](doc/AnonymusRegistrationRequest.md)
+ - [ApplicationRole](doc/ApplicationRole.md)
+ - [AuditLogEntry](doc/AuditLogEntry.md)
+ - [AuditLogOutcome](doc/AuditLogOutcome.md)
  - [ChannelType](doc/ChannelType.md)
  - [ChatMessageDto](doc/ChatMessageDto.md)
- - [CreateChatMessageRequest](doc/CreateChatMessageRequest.md)
  - [CreateGuildChannelRequest](doc/CreateGuildChannelRequest.md)
  - [CreateGuildInvitationRequest](doc/CreateGuildInvitationRequest.md)
  - [CreateGuildRoleRequest](doc/CreateGuildRoleRequest.md)
+ - [DeleteMessageRequest](doc/DeleteMessageRequest.md)
+ - [EditMessageRequest](doc/EditMessageRequest.md)
  - [ForgotPasswordRequest](doc/ForgotPasswordRequest.md)
  - [FriendDto](doc/FriendDto.md)
  - [GuildChannelDto](doc/GuildChannelDto.md)
@@ -138,6 +154,7 @@ Class | Method | HTTP request | Description
  - [InfoRequest](doc/InfoRequest.md)
  - [InfoResponse](doc/InfoResponse.md)
  - [LoginRequest](doc/LoginRequest.md)
+ - [MoveGuildRoleRequest](doc/MoveGuildRoleRequest.md)
  - [PasswordOptions](doc/PasswordOptions.md)
  - [QueryDirection](doc/QueryDirection.md)
  - [ReceivedRequestDto](doc/ReceivedRequestDto.md)
@@ -148,10 +165,10 @@ Class | Method | HTTP request | Description
  - [RegistrationRequest](doc/RegistrationRequest.md)
  - [ResendConfirmationEmailRequest](doc/ResendConfirmationEmailRequest.md)
  - [ResetPasswordRequest](doc/ResetPasswordRequest.md)
+ - [SendMessageRequest](doc/SendMessageRequest.md)
  - [SentRequestDto](doc/SentRequestDto.md)
  - [TwoFactorRequest](doc/TwoFactorRequest.md)
  - [TwoFactorResponse](doc/TwoFactorResponse.md)
- - [UpdateChatMessageRequest](doc/UpdateChatMessageRequest.md)
  - [UpdateGuildNameRequest](doc/UpdateGuildNameRequest.md)
  - [UpdateUserProfileRequest](doc/UpdateUserProfileRequest.md)
  - [UserOnlineState](doc/UserOnlineState.md)

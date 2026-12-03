@@ -1,4 +1,5 @@
 import 'package:build/build.dart';
+import 'package:analyzer/dart/element/element.dart';
 import 'package:glob/glob.dart';
 
 import 'json_decoder_options.dart';
@@ -25,19 +26,61 @@ class JsonMergeBuilder implements Builder {
 
     final imports = <String>{};
     final entries = <String>[];
+    final configuredClasses = <String>{};
 
-    entries.add("    String: (json) => '\$json',");
-    entries.add("    DateTime: (json) => DateTime.parse('\$json'),");
+    for (var index = 0; index < options.additionalTypes.length; index++) {
+      final type = options.additionalTypes[index];
+      final asset = AssetId.resolve(Uri.parse(type.uri));
+      if (!await buildStep.resolver.isLibrary(asset)) {
+        throw ArgumentError('Not a Dart library: ${type.uri}');
+      }
+      final library = await buildStep.resolver.libraryFor(asset);
+      final element = library.exportNamespace.get2(type.name);
+      if (element is! ClassElement ||
+          !element.constructors.any((constructor) {
+            final parameters = constructor.formalParameters;
+            return constructor.name == 'fromJson' &&
+                parameters.any((parameter) => parameter.isPositional) &&
+                parameters
+                        .where((parameter) => parameter.isRequiredPositional)
+                        .length <=
+                    1 &&
+                !parameters.any((parameter) => parameter.isRequiredNamed);
+          })) {
+        throw ArgumentError(
+          '${type.uri}:${type.name} must export a class with a fromJson constructor '
+          'callable with one positional argument.',
+        );
+      }
+      final key = '${element.library.uri}:${element.name}';
+      if (!configuredClasses.add(key)) continue;
+      final prefix = '_jsonExtra$index';
+      imports.add("import '${type.uri}' as $prefix;");
+      entries.add(
+        '    $prefix.${type.name}: (json) => $prefix.${type.name}.fromJson(json),',
+      );
+    }
+
+    entries.insertAll(0, [
+      "    String: (json) => '\$json',",
+      "    DateTime: (json) => DateTime.parse('\$json'),",
+    ]);
 
     for (final fragment in fragments) {
       final content = await buildStep.readAsString(fragment);
 
+      String? importLine;
+      String? importUri;
       for (final line in content.split('\n')) {
         if (line.startsWith('import')) {
-          imports.add(line);
+          importLine = line;
+          importUri = RegExp(r"^import '([^']+)';$").firstMatch(line)?[1];
         }
         if (line.startsWith('const \$jsonDecoder_')) {
           final factory = line.split('\"')[1].split('\"')[0];
+          final name = factory.split(':').first;
+          if (configuredClasses.contains('$importUri:$name')) continue;
+          if (importLine != null) imports.add(importLine);
           entries.add('    $factory,');
         }
       }
@@ -60,7 +103,7 @@ class JsonMergeBuilder implements Builder {
       ..writeln('    return factory(json) as T;')
       ..writeln('  }')
       ..writeln()
-      ..writeln('  static T? tryFromJson<T>(Map<String, dynamic> json) {')
+      ..writeln('  static T? tryFromJson<T>(dynamic json) {')
       ..writeln('    final factory = _factories[T];')
       ..writeln('    return factory == null ? null : factory(json) as T;')
       ..writeln('  }')

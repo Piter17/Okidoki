@@ -1,47 +1,21 @@
-import 'package:darq/darq.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:okidoki/domain/user/user_state.dart';
+import 'package:api_bindings/api_bindings.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:okidoki/presentation/presentation.dart';
+import 'package:snowflake_id/id.dart';
 
-class UserAvatar extends StatefulWidget {
+class UserAvatar extends StatelessWidget {
   const UserAvatar({
     super.key,
     required this.image,
     required this.id,
-    this.userState,
-    this._radius,
+    this.diameter = 40,
   });
 
-  final int id;
+  final SnowflakeId id;
   final String? image;
-  final UserState? userState;
-  final double? _radius;
+  final double diameter;
 
-  @override
-  State<UserAvatar> createState() => _UserAvatarState();
-}
-
-// class ImagePicker extends StatefulWidget {
-//   const new({
-//     super.key,
-//     this.initialImage,
-//     this._radius,
-//     this.onChanged,
-//     this.value,
-//   });
-
-//   final FileContent? value;
-//   final String? initialImage;
-//   final double? _radius;
-//   final void Function(FileContent? img)? onChanged;
-
-//   @override
-//   State<ImagePicker> createState() => _ImagePickerState();
-// }
-
-class _UserAvatarState extends State<UserAvatar> {
-  bool isHovered = false;
-  static const _avColors = [
+  static const _avatarColors = [
     Color(0xffdf4375),
     Color(0xffdf6f43),
     Color(0xffdfcc43),
@@ -56,167 +30,69 @@ class _UserAvatarState extends State<UserAvatar> {
 
   @override
   Widget build(BuildContext context) {
-    final maxRadius = widget._radius ?? 40;
-    final borderRadius = BorderRadiusGeometry.circular(50);
+    final fallbackColor = _avatarColors[id % _avatarColors.length];
+    final fallback = ColoredBox(
+      color: fallbackColor,
+      child: SvgPicture.asset(Assets.images.logo3),
+    );
 
-    return Align(
-      child: LayoutBuilder.constraints(
-        builder: (context, constraints) {
-          final radius = [
-            constraints.maxHeight,
-            constraints.maxWidth,
-            maxRadius,
-          ].min();
-          final br = borderRadius * 100 / radius;
-          return widget.image != null
-              ? Container(
-                  width: radius,
-                  height: radius,
-                  alignment: .center,
-                  foregroundDecoration: BoxDecoration(
-                    borderRadius: br,
-                    image: DecorationImage(
-                      image: NetworkImage(widget.image!),
-                      fit: .cover,
-                    ),
-                    color: Color(0x30000000),
-                  ),
-                )
-              : Container(
-                  width: radius,
-                  height: radius,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: _avColors[widget.id % _avColors.length],
-                  ),
-                  alignment: .center,
-                  child: SvgPicture.asset(Assets.images.logo3),
-                );
-        },
+    return CircleImage(
+      diameter: diameter,
+      image: image == null ? null : NetworkImage(image!),
+      fallback: fallback,
+      foreground: DecoratedBox(
+        decoration: BoxDecoration(
+          color: image == null
+              ? context.appColors.transparent
+              : context.appColors.black.withValues(alpha: 0.18),
+        ),
       ),
     );
   }
 }
 
-// child: InkWell(
-//   onTap: () {},
-//   onHover: (v) => setState(() => isHovered = v),
-//   child: isHovered
-//       ? Container(
-//           decoration: BoxDecoration(
-//             borderRadius: br,
-//             color: Color(0x30000000),
-//           ),
-//           child: Align(
-//             child: Container(
-//               padding: .all(4),
-//               child: IconButton(
-//                 icon: Icon(
-//                   Icons.plus_one,
-//                 ),
-//                 highlightColor: Color(0x60000000),
-
-//                 iconSize: 24,
-//                 color: Color(0xffffffff),
-//                 onPressed: () {},
-//               ),
-//             ),
-//           ),
-//         )
-//       : null,
-// ),
-
-// class _UserAvatarState extends State<UserAvatar> {
-//   final GlobalKey _imageKey = GlobalKey();
-//   Size? _imageSize;
-
-//   final badgeOrigin = Offset(.83, .83);
-//   final badgeRadius = .35;
-
-//   @override
-//   void initState() {
-//     super.initState();
-//     WidgetsBinding.instance.addPostFrameCallback((_) {
-//       final renderBox =
-//           _imageKey.currentContext?.findRenderObject() as RenderBox?;
-//       setState(() {
-//         _imageSize = renderBox?.size;
-//       });
-//     });
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     final img = CircleAvatar(
-//       backgroundImage: SvgPicture.asset(Assets.images.logo),
-//       foregroundImage: widget.image.mapOr(NetworkImage.new),
-//     );
-//     return widget.userState == null
-//         ? img
-//         : Stack(
-//             children: [
-//               ClipPath(
-//                 key: _imageKey,
-//                 clipper: TriangleClipper(
-//                   origin: badgeOrigin,
-//                   radius: badgeRadius,
-//                 ),
-//                 child: img,
-//               ),
-//               if (_imageSize != null)
-//                 Positioned.fromRect(
-//                   rect: Rect.fromCenter(
-//                     center: badgeOrigin.scale(
-//                       _imageSize!.width,
-//                       _imageSize!.height,
-//                     ),
-//                     width: _imageSize!.width * badgeRadius * .7,
-//                     height: _imageSize!.height * badgeRadius * .7,
-//                   ),
-//                   child: Container(
-//                     decoration: BoxDecoration(
-//                       color: context.colors.info.color,
-//                       shape: BoxShape.circle,
-//                       boxShadow: [
-//                         BoxShadow(
-//                           color: context.colors.dark.color,
-//                           blurRadius: 4,
-//                           offset: Offset(0, 2),
-//                         ),
-//                       ],
-//                     ),
-//                   ),
-//                 ),
-//             ],
-//           );
-//   }
-// }
-
-class TriangleClipper extends CustomClipper<Path> {
-  TriangleClipper({
-    super.reclip,
-    required this.origin,
-    required this.radius,
+class AvatarStatusBadge extends StatelessWidget {
+  const AvatarStatusBadge({
+    super.key,
+    required this.child,
+    required this.state,
+    this.diameter = 12,
   });
 
-  final Offset origin;
-  final double radius;
+  final Widget child;
+  final UserOnlineState state;
+  final double diameter;
 
   @override
-  Path getClip(Size size) {
-    final full = Path()..addRect(Rect.fromLTWH(0, 0, size.width, size.height));
-    final path = Path()
-      ..addOval(
-        Rect.fromCenter(
-          center: origin.scale(size.width, size.height),
-          width: size.width * radius,
-          height: size.height * radius,
+  Widget build(BuildContext context) {
+    final color = switch (state) {
+      UserOnlineState.offline => context.palette.disabled,
+      UserOnlineState.dnd => context.appColors.danger.base,
+      UserOnlineState.away => context.appColors.warning.base,
+      UserOnlineState.online => context.appColors.success.base,
+    };
+
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        Positioned(
+          right: -1,
+          bottom: -1,
+          child: Container(
+            width: diameter,
+            height: diameter,
+            decoration: BoxDecoration(
+              color: color,
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: context.palette.background,
+                width: 2,
+              ),
+            ),
+          ),
         ),
-      )
-      ..close();
-    return Path.combine(PathOperation.difference, full, path);
+      ],
+    );
   }
-
-  @override
-  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => true;
 }

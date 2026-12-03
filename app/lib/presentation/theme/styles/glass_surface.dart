@@ -32,45 +32,63 @@ class GlassThemeData extends ThemeExtension<GlassThemeData>
 
 class const GlassSurface({
   super.key,
-  final double? _blur,
-  final double? _opacity,
-  final double? _borderOpacity,
-  required final bool asDialog,
+  final double? blur,
+  final double? opacity,
+  final double? borderOpacity,
+  final double shadowOpacity = 0.35,
+  final bool asDialog = false,
+  final BorderRadius? borderRadius,
+  final EdgeInsetsGeometry? padding,
+  final Duration animationDuration = const Duration(milliseconds: 200),
   required final Widget child,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final blur = _blur ?? context.glassTheme.blur;
-    final opacity = _opacity ?? context.glassTheme.opacity;
-    final borderOpacity = _borderOpacity ?? context.glassTheme.borderOpacity;
-    final borderRadius = asDialog
-        ? BorderRadius.circular(20)
-        : BorderRadius.vertical(top: Radius.circular(20));
-    return ClipRRect(
-      borderRadius: borderRadius,
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-        child: Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surface
-                .withValues(alpha: opacity),
-            borderRadius: borderRadius,
-            border: Border.all(
-              color: Colors.white.withValues(alpha: borderOpacity),
-              width: 1.2,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.35),
-                blurRadius: 40,
-                spreadRadius: -4,
-                offset: const Offset(0, 12),
-              ),
-            ],
-          ),
-          child: child,
+    final effectiveBlur = blur ?? context.glassTheme.blur;
+    final effectiveOpacity = opacity ?? context.glassTheme.opacity;
+    final effectiveBorderOpacity =
+        borderOpacity ?? context.glassTheme.borderOpacity;
+    final effectiveBorderRadius =
+        borderRadius ??
+        (asDialog
+            ? BorderRadius.circular(20)
+            : BorderRadius.vertical(top: Radius.circular(20)));
+    Widget content = AnimatedContainer(
+      duration: animationDuration,
+      padding: padding,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surface.withValues(
+          alpha: effectiveOpacity,
         ),
+        borderRadius: effectiveBorderRadius,
+        border: Border.all(
+          color: Colors.white.withValues(alpha: effectiveBorderOpacity),
+          width: 1.2,
+        ),
+        boxShadow: shadowOpacity <= 0
+            ? const []
+            : [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: shadowOpacity),
+                  blurRadius: 40,
+                  spreadRadius: -4,
+                  offset: const Offset(0, 12),
+                ),
+              ],
       ),
+      child: child,
     );
+
+    if (effectiveBlur > 0) {
+      content = BackdropFilter(
+        filter: ImageFilter.blur(
+          sigmaX: effectiveBlur,
+          sigmaY: effectiveBlur,
+        ),
+        child: content,
+      );
+    }
+
+    return ClipRRect(borderRadius: effectiveBorderRadius, child: content);
   }
 }

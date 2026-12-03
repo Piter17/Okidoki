@@ -27,13 +27,44 @@ class const _ErrorScreen() extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final registerOptions = ref.watch(registerOptionsProvider);
     return Column(
+      mainAxisSize: .min,
+      crossAxisAlignment: .center,
+      spacing: 16,
       children: [
-        Text('Error loading register options'),
-        Button(
-          onPressed: registerOptions.isLoading
-              ? null
-              : () => ref.invalidate(registerOptionsProvider),
-          child: Text('Retry'),
+        Container(
+          width: 56,
+          height: 56,
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.errorContainer,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            Icons.cloud_off_rounded,
+            color: Theme.of(context).colorScheme.onErrorContainer,
+          ),
+        ),
+        Text(
+          context.s.auth_register_options_error,
+          style: context.fonts.subtitle1,
+          textAlign: .center,
+        ),
+        Text(
+          context.s.auth_register_options_error_help,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+          textAlign: .center,
+        ),
+        SizedBox(
+          width: .infinity,
+          child: Button.icon(
+            onPressed: registerOptions.isLoading
+                ? null
+                : () => ref.invalidate(registerOptionsProvider),
+            buttonType: ButtonType.primary,
+            icon: const Icon(Icons.refresh_rounded),
+            label: Text(context.s.generic_retry),
+          ),
         ),
       ],
     );

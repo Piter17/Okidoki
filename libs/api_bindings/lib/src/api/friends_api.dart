@@ -13,6 +13,7 @@ import 'package:dio/dio.dart';
 import 'package:api_bindings/src/model/friend_dto.dart';
 import 'package:api_bindings/src/model/received_request_dto.dart';
 import 'package:api_bindings/src/model/sent_request_dto.dart';
+import 'package:snowflake_id/snowflake_id.dart';
 
 class FriendsApi {
   final Dio _dio;
@@ -34,7 +35,7 @@ class FriendsApi {
   /// Returns a [Future]
   /// Throws [DioException] if API call or serialization fails
   Future<Response<void>> acceptRequest({
-    String? senderId,
+    SnowflakeId? senderId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -86,7 +87,7 @@ class FriendsApi {
   /// Returns a [Future]
   /// Throws [DioException] if API call or serialization fails
   Future<Response<void>> declineRequest({
-    String? senderId,
+    SnowflakeId? senderId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -363,7 +364,7 @@ class FriendsApi {
   /// Returns a [Future]
   /// Throws [DioException] if API call or serialization fails
   Future<Response<void>> revokeRequest({
-    String? targetId,
+    SnowflakeId? targetId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -415,7 +416,7 @@ class FriendsApi {
   /// Returns a [Future] containing a [Response] with a [SentRequestDto] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<SentRequestDto>> sendRequestById({
-    String? userId,
+    SnowflakeId? userId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,

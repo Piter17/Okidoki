@@ -68,7 +68,7 @@
           "type": "read",
           "location": {
             "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/clients/signalr_gateway.dart",
-            "line": 107,
+            "line": 118,
             "column": 7
           }
         },
@@ -77,7 +77,7 @@
           "type": "read",
           "location": {
             "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/clients/signalr_gateway.dart",
-            "line": 121,
+            "line": 124,
             "column": 7
           }
         },
@@ -86,16 +86,7 @@
           "type": "read",
           "location": {
             "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/clients/signalr_gateway.dart",
-            "line": 127,
-            "column": 7
-          }
-        },
-        {
-          "providerName": "notifier",
-          "type": "read",
-          "location": {
-            "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/clients/signalr_gateway.dart",
-            "line": 133,
+            "line": 130,
             "column": 9
           }
         },
@@ -104,7 +95,7 @@
           "type": "read",
           "location": {
             "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/clients/signalr_gateway.dart",
-            "line": 141,
+            "line": 139,
             "column": 9
           }
         },
@@ -113,7 +104,7 @@
           "type": "read",
           "location": {
             "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/clients/signalr_gateway.dart",
-            "line": 164,
+            "line": 163,
             "column": 7
           }
         },
@@ -122,7 +113,7 @@
           "type": "read",
           "location": {
             "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/clients/signalr_gateway.dart",
-            "line": 171,
+            "line": 170,
             "column": 9
           }
         },
@@ -131,7 +122,7 @@
           "type": "read",
           "location": {
             "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/clients/signalr_gateway.dart",
-            "line": 203,
+            "line": 205,
             "column": 9
           }
         }
@@ -161,7 +152,7 @@
           "type": "watch",
           "location": {
             "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/core/settings/theme.dart",
-            "line": 21,
+            "line": 57,
             "column": 22
           }
         },
@@ -170,7 +161,7 @@
           "type": "watch",
           "location": {
             "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/core/settings/theme.dart",
-            "line": 22,
+            "line": 58,
             "column": 28
           }
         },
@@ -179,7 +170,7 @@
           "type": "read",
           "location": {
             "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/core/settings/theme.dart",
-            "line": 36,
+            "line": 69,
             "column": 25
           }
         },
@@ -188,14 +179,14 @@
           "type": "read",
           "location": {
             "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/core/settings/theme.dart",
-            "line": 41,
+            "line": 74,
             "column": 25
           }
         }
       ],
       "location": {
         "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/core/settings/theme.dart",
-        "line": 15,
+        "line": 51,
         "column": 1
       }
     },
@@ -314,18 +305,27 @@
       "providerType": "NotifierProvider",
       "dependencies": [
         {
+          "providerName": "signalrGatewayProvider",
+          "type": "listen",
+          "location": {
+            "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/chat/chat_messages.dart",
+            "line": 50,
+            "column": 5
+          }
+        },
+        {
           "providerName": "notifier",
           "type": "read",
           "location": {
             "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/chat/chat_messages.dart",
-            "line": 51,
+            "line": 76,
             "column": 7
           }
         }
       ],
       "location": {
         "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/chat/chat_messages.dart",
-        "line": 35,
+        "line": 45,
         "column": 1
       }
     },
@@ -335,7 +335,7 @@
       "dependencies": [],
       "location": {
         "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/chat/chat_messages.dart",
-        "line": 132,
+        "line": 167,
         "column": 1
       }
     },
@@ -345,7 +345,7 @@
       "dependencies": [],
       "location": {
         "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/chat/chat_messages.dart",
-        "line": 141,
+        "line": 176,
         "column": 1
       }
     },
@@ -591,11 +591,11 @@
       "dependencies": [],
       "location": {
         "file": "/Users/user/Documents/GitHub/Okidoki/app/lib/providers/guilds/guild.dart",
-        "line": 7,
+        "line": 8,
         "column": 1
       }
     }
   ],
-  "generatedAt": "2026-10-11T11:42:35.374492",
+  "generatedAt": "2026-12-02T14:26:30.556280",
   "version": "1.0.0"
 }

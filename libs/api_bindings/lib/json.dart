@@ -2,11 +2,17 @@
 import 'package:api_bindings/src/model/access_token_response.dart';
 import 'package:api_bindings/src/model/add_credentials_request.dart';
 import 'package:api_bindings/src/model/anonymus_registration_request.dart';
+import 'package:api_bindings/src/model/application_role.dart';
+import 'package:api_bindings/src/model/audit_log_entry.dart';
 import 'package:api_bindings/src/model/chat_message_dto.dart';
 import 'package:api_bindings/src/model/create_chat_message_request.dart';
 import 'package:api_bindings/src/model/create_guild_channel_request.dart';
 import 'package:api_bindings/src/model/create_guild_invitation_request.dart';
 import 'package:api_bindings/src/model/create_guild_role_request.dart';
+import 'package:api_bindings/src/model/delete_message_command.dart';
+import 'package:api_bindings/src/model/delete_message_request.dart';
+import 'package:api_bindings/src/model/edit_message_command.dart';
+import 'package:api_bindings/src/model/edit_message_request.dart';
 import 'package:api_bindings/src/model/forgot_password_request.dart';
 import 'package:api_bindings/src/model/friend_dto.dart';
 import 'package:api_bindings/src/model/guild_channel_dto.dart';
@@ -19,7 +25,9 @@ import 'package:api_bindings/src/model/identity_dto.dart';
 import 'package:api_bindings/src/model/info_request.dart';
 import 'package:api_bindings/src/model/info_response.dart';
 import 'package:api_bindings/src/model/login_request.dart';
+import 'package:api_bindings/src/model/move_guild_role_request.dart';
 import 'package:api_bindings/src/model/password_options.dart';
+import 'package:api_bindings/src/model/post_message_command.dart';
 import 'package:api_bindings/src/model/received_request_dto.dart';
 import 'package:api_bindings/src/model/refresh_request.dart';
 import 'package:api_bindings/src/model/register_options_dto.dart';
@@ -28,6 +36,7 @@ import 'package:api_bindings/src/model/register_response.dart';
 import 'package:api_bindings/src/model/registration_request.dart';
 import 'package:api_bindings/src/model/resend_confirmation_email_request.dart';
 import 'package:api_bindings/src/model/reset_password_request.dart';
+import 'package:api_bindings/src/model/send_message_request.dart';
 import 'package:api_bindings/src/model/sent_request_dto.dart';
 import 'package:api_bindings/src/model/two_factor_request.dart';
 import 'package:api_bindings/src/model/two_factor_response.dart';
@@ -44,7 +53,7 @@ class JsonConverter {
     return factory(json) as T;
   }
 
-  static T? tryFromJson<T>(Map<String, dynamic> json) {
+  static T? tryFromJson<T>(dynamic json) {
     final factory = _factories[T];
     return factory == null ? null : factory(json) as T;
   }
@@ -55,11 +64,17 @@ class JsonConverter {
     AccessTokenResponse: (json) => AccessTokenResponse.fromJson(json as Map<String, dynamic>),
     AddCredentialsRequest: (json) => AddCredentialsRequest.fromJson(json as Map<String, dynamic>),
     AnonymusRegistrationRequest: (json) => AnonymusRegistrationRequest.fromJson(json as Map<String, dynamic>),
+    ApplicationRole: (json) => ApplicationRole.fromJson(json as Map<String, dynamic>),
+    AuditLogEntry: (json) => AuditLogEntry.fromJson(json as Map<String, dynamic>),
     ChatMessageDto: (json) => ChatMessageDto.fromJson(json as Map<String, dynamic>),
     CreateChatMessageRequest: (json) => CreateChatMessageRequest.fromJson(json as Map<String, dynamic>),
     CreateGuildChannelRequest: (json) => CreateGuildChannelRequest.fromJson(json as Map<String, dynamic>),
     CreateGuildInvitationRequest: (json) => CreateGuildInvitationRequest.fromJson(json as Map<String, dynamic>),
     CreateGuildRoleRequest: (json) => CreateGuildRoleRequest.fromJson(json as Map<String, dynamic>),
+    DeleteMessageCommand: (json) => DeleteMessageCommand.fromJson(json as Map<String, dynamic>),
+    DeleteMessageRequest: (json) => DeleteMessageRequest.fromJson(json as Map<String, dynamic>),
+    EditMessageCommand: (json) => EditMessageCommand.fromJson(json as Map<String, dynamic>),
+    EditMessageRequest: (json) => EditMessageRequest.fromJson(json as Map<String, dynamic>),
     ForgotPasswordRequest: (json) => ForgotPasswordRequest.fromJson(json as Map<String, dynamic>),
     FriendDto: (json) => FriendDto.fromJson(json as Map<String, dynamic>),
     GuildChannelDto: (json) => GuildChannelDto.fromJson(json as Map<String, dynamic>),
@@ -72,7 +87,9 @@ class JsonConverter {
     InfoRequest: (json) => InfoRequest.fromJson(json as Map<String, dynamic>),
     InfoResponse: (json) => InfoResponse.fromJson(json as Map<String, dynamic>),
     LoginRequest: (json) => LoginRequest.fromJson(json as Map<String, dynamic>),
+    MoveGuildRoleRequest: (json) => MoveGuildRoleRequest.fromJson(json as Map<String, dynamic>),
     PasswordOptions: (json) => PasswordOptions.fromJson(json as Map<String, dynamic>),
+    PostMessageCommand: (json) => PostMessageCommand.fromJson(json as Map<String, dynamic>),
     ReceivedRequestDto: (json) => ReceivedRequestDto.fromJson(json as Map<String, dynamic>),
     RefreshRequest: (json) => RefreshRequest.fromJson(json as Map<String, dynamic>),
     RegisterOptionsDto: (json) => RegisterOptionsDto.fromJson(json as Map<String, dynamic>),
@@ -81,6 +98,7 @@ class JsonConverter {
     RegistrationRequest: (json) => RegistrationRequest.fromJson(json as Map<String, dynamic>),
     ResendConfirmationEmailRequest: (json) => ResendConfirmationEmailRequest.fromJson(json as Map<String, dynamic>),
     ResetPasswordRequest: (json) => ResetPasswordRequest.fromJson(json as Map<String, dynamic>),
+    SendMessageRequest: (json) => SendMessageRequest.fromJson(json as Map<String, dynamic>),
     SentRequestDto: (json) => SentRequestDto.fromJson(json as Map<String, dynamic>),
     TwoFactorRequest: (json) => TwoFactorRequest.fromJson(json as Map<String, dynamic>),
     TwoFactorResponse: (json) => TwoFactorResponse.fromJson(json as Map<String, dynamic>),

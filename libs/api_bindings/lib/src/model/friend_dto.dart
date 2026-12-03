@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:snowflake_id/snowflake_id.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -28,7 +29,7 @@ class FriendDto {
   });
 
   @JsonKey(name: r'userId', required: true, includeIfNull: false)
-  final String userId;
+  final SnowflakeId userId;
 
   @JsonKey(name: r'userName', required: true, includeIfNull: false)
   final String userName;

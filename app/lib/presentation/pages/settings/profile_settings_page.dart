@@ -43,8 +43,7 @@ class ProfileSettingsPage extends HookConsumerWidget {
         TextEntry(
           text: Text(context.s.generic_email),
           value: user?.email ?? "ustaw email",
-          // onTap: hasEmail ? null : () => AddCredentialsDialog.open(context),
-          onTap: () => AddCredentialsDialog.open(context),
+          onTap: hasEmail ? null : () => AddCredentialsDialog.open(context),
           readOnly: true,
         ),
         TextEntry(

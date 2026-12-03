@@ -9,7 +9,7 @@ class AuthMutations {
   static Mutation<void> getLogin() => Mutation<void>();
   static MutationCallback<void> loginCb(LoginRequest request) =>
       (tsx) => tsx
-          .callApiE(
+          .callApiWithError(
             (x) => x.getAuthApi().postLogin(loginRequest: request),
             errorTitle: "Failed to login ${request.email}",
             getError: (HttpValidationProblemDetails e) =>
@@ -27,7 +27,7 @@ class AuthMutations {
     RegistrationRequest request,
   ) =>
       (tsx) => tsx
-          .callApiE(
+          .callApiWithError(
             (x) => x.getAuthApi().registerUser(
               registrationRequest: request,
             ),
@@ -55,7 +55,7 @@ class AuthMutations {
     AnonymusRegistrationRequest request,
   ) =>
       (tsx) => tsx
-          .callApiE(
+          .callApiWithError(
             (x) => x.getAuthApi().register(
               anonymusRegistrationRequest: request,
             ),
@@ -74,7 +74,7 @@ class AuthMutations {
   static MutationCallback<void> forgotPasswordCb(
     ForgotPasswordRequest request,
   ) =>
-      (tsx) => tsx.callApiE(
+      (tsx) => tsx.callApiWithError(
         (x) =>
             x.getAuthApi().postForgotPassword(forgotPasswordRequest: request),
         errorTitle: "Failed to send forgot password request",

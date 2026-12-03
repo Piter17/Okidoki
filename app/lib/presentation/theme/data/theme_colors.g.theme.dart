@@ -13,27 +13,20 @@ mixin _$ThemeColors on ThemeExtension<ThemeColors> {
   @override
   ThemeExtension<ThemeColors> copyWith({
     Brightness? brightness,
-    BackColorScheme? bPrimary,
-    BackColorScheme? bSecondary,
-    BackColorScheme? bPopup,
-    BackColorScheme? bTonal,
-    FrontColorScheme? primary,
-    FrontColorScheme? secondary,
-    FrontColorScheme? danger,
-    FrontColorScheme? success,
-    FrontColorScheme? warning,
-    FrontColorScheme? info,
+    SurfaceTheme? surfaces,
+    AccentColors? primary,
+    AccentColors? secondary,
+    AccentColors? danger,
+    AccentColors? success,
+    AccentColors? warning,
+    AccentColors? info,
     Color? borderTranslucent,
-    ColorPalette? defaultPalette,
   }) {
     final _this = (this as ThemeColors);
 
     return ThemeColors(
       brightness: brightness ?? _this.brightness,
-      bPrimary: bPrimary ?? _this.bPrimary,
-      bSecondary: bSecondary ?? _this.bSecondary,
-      bPopup: bPopup ?? _this.bPopup,
-      bTonal: bTonal ?? _this.bTonal,
+      surfaces: surfaces ?? _this.surfaces,
       primary: primary ?? _this.primary,
       secondary: secondary ?? _this.secondary,
       danger: danger ?? _this.danger,
@@ -41,7 +34,6 @@ mixin _$ThemeColors on ThemeExtension<ThemeColors> {
       warning: warning ?? _this.warning,
       info: info ?? _this.info,
       borderTranslucent: borderTranslucent ?? _this.borderTranslucent,
-      defaultPalette: defaultPalette ?? _this.defaultPalette,
     );
   }
 
@@ -58,10 +50,7 @@ mixin _$ThemeColors on ThemeExtension<ThemeColors> {
 
     return ThemeColors(
       brightness: t < 0.5 ? _this.brightness : other.brightness,
-      bPrimary: t < 0.5 ? _this.bPrimary : other.bPrimary,
-      bSecondary: t < 0.5 ? _this.bSecondary : other.bSecondary,
-      bPopup: t < 0.5 ? _this.bPopup : other.bPopup,
-      bTonal: t < 0.5 ? _this.bTonal : other.bTonal,
+      surfaces: t < 0.5 ? _this.surfaces : other.surfaces,
       primary: t < 0.5 ? _this.primary : other.primary,
       secondary: t < 0.5 ? _this.secondary : other.secondary,
       danger: t < 0.5 ? _this.danger : other.danger,
@@ -73,7 +62,6 @@ mixin _$ThemeColors on ThemeExtension<ThemeColors> {
         other.borderTranslucent,
         t,
       )!,
-      defaultPalette: t < 0.5 ? _this.defaultPalette : other.defaultPalette,
     );
   }
 
@@ -91,18 +79,14 @@ mixin _$ThemeColors on ThemeExtension<ThemeColors> {
     final _other = (other as ThemeColors);
 
     return _other.brightness == _this.brightness &&
-        _other.bPrimary == _this.bPrimary &&
-        _other.bSecondary == _this.bSecondary &&
-        _other.bPopup == _this.bPopup &&
-        _other.bTonal == _this.bTonal &&
+        _other.surfaces == _this.surfaces &&
         _other.primary == _this.primary &&
         _other.secondary == _this.secondary &&
         _other.danger == _this.danger &&
         _other.success == _this.success &&
         _other.warning == _this.warning &&
         _other.info == _this.info &&
-        _other.borderTranslucent == _this.borderTranslucent &&
-        _other.defaultPalette == _this.defaultPalette;
+        _other.borderTranslucent == _this.borderTranslucent;
   }
 
   @override
@@ -112,10 +96,7 @@ mixin _$ThemeColors on ThemeExtension<ThemeColors> {
     return Object.hash(
       runtimeType,
       _this.brightness,
-      _this.bPrimary,
-      _this.bSecondary,
-      _this.bPopup,
-      _this.bTonal,
+      _this.surfaces,
       _this.primary,
       _this.secondary,
       _this.danger,
@@ -123,7 +104,6 @@ mixin _$ThemeColors on ThemeExtension<ThemeColors> {
       _this.warning,
       _this.info,
       _this.borderTranslucent,
-      _this.defaultPalette,
     );
   }
 }
@@ -136,10 +116,10 @@ extension ThemeColorsBuildContext on BuildContext {
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ColorPalette {
+mixin _$AccentColors {
   bool get canMerge => true;
 
-  static ColorPalette? lerp(ColorPalette? a, ColorPalette? b, double t) {
+  static AccentColors? lerp(AccentColors? a, AccentColors? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -152,59 +132,50 @@ mixin _$ColorPalette {
       return t == 0.0 ? a : null;
     }
 
-    return ColorPalette._(
-      primary: Color.lerp(a.primary, b.primary, t)!,
-      text: Color.lerp(a.text, b.text, t)!,
-      border: Color.lerp(a.border, b.border, t)!,
-      disabled: Color.lerp(a.disabled, b.disabled, t)!,
-      disabledBg: Color.lerp(a.disabledBg, b.disabledBg, t)!,
-      pressed: Color.lerp(a.pressed, b.pressed, t)!,
-      shadowColor: Color.lerp(a.shadowColor, b.shadowColor, t)!,
+    return AccentColors(
+      base: Color.lerp(a.base, b.base, t)!,
+      onBase: Color.lerp(a.onBase, b.onBase, t)!,
       hover: Color.lerp(a.hover, b.hover, t)!,
-      focus: Color.lerp(a.focus, b.focus, t)!,
+      pressed: Color.lerp(a.pressed, b.pressed, t)!,
+      focused: Color.lerp(a.focused, b.focused, t)!,
+      disabled: Color.lerp(a.disabled, b.disabled, t)!,
+      onDisabled: Color.lerp(a.onDisabled, b.onDisabled, t)!,
+      border: Color.lerp(a.border, b.border, t)!,
       outline: Color.lerp(a.outline, b.outline, t)!,
-      background: Color.lerp(a.background, b.background, t)!,
-      tone: Color.lerp(a.tone, b.tone, t)!,
       shadow: t < 0.5 ? a.shadow : b.shadow,
     );
   }
 
-  ColorPalette copyWith({
-    Color? primary,
-    Color? text,
-    Color? border,
-    Color? disabled,
-    Color? disabledBg,
-    Color? pressed,
-    Color? shadowColor,
+  AccentColors copyWith({
+    Color? base,
+    Color? onBase,
     Color? hover,
-    Color? focus,
+    Color? pressed,
+    Color? focused,
+    Color? disabled,
+    Color? onDisabled,
+    Color? border,
     Color? outline,
-    Color? background,
-    Color? tone,
     List<BoxShadow>? shadow,
   }) {
-    final _this = (this as ColorPalette);
+    final _this = (this as AccentColors);
 
-    return ColorPalette._(
-      primary: primary ?? _this.primary,
-      text: text ?? _this.text,
-      border: border ?? _this.border,
-      disabled: disabled ?? _this.disabled,
-      disabledBg: disabledBg ?? _this.disabledBg,
-      pressed: pressed ?? _this.pressed,
-      shadowColor: shadowColor ?? _this.shadowColor,
+    return AccentColors(
+      base: base ?? _this.base,
+      onBase: onBase ?? _this.onBase,
       hover: hover ?? _this.hover,
-      focus: focus ?? _this.focus,
+      pressed: pressed ?? _this.pressed,
+      focused: focused ?? _this.focused,
+      disabled: disabled ?? _this.disabled,
+      onDisabled: onDisabled ?? _this.onDisabled,
+      border: border ?? _this.border,
       outline: outline ?? _this.outline,
-      background: background ?? _this.background,
-      tone: tone ?? _this.tone,
       shadow: shadow ?? _this.shadow,
     );
   }
 
-  ColorPalette merge(ColorPalette? other) {
-    final _this = (this as ColorPalette);
+  AccentColors merge(AccentColors? other) {
+    final _this = (this as AccentColors);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -215,18 +186,15 @@ mixin _$ColorPalette {
     }
 
     return copyWith(
-      primary: other.primary,
-      text: other.text,
-      border: other.border,
-      disabled: other.disabled,
-      disabledBg: other.disabledBg,
-      pressed: other.pressed,
-      shadowColor: other.shadowColor,
+      base: other.base,
+      onBase: other.onBase,
       hover: other.hover,
-      focus: other.focus,
+      pressed: other.pressed,
+      focused: other.focused,
+      disabled: other.disabled,
+      onDisabled: other.onDisabled,
+      border: other.border,
       outline: other.outline,
-      background: other.background,
-      tone: other.tone,
       shadow: other.shadow,
     );
   }
@@ -241,42 +209,36 @@ mixin _$ColorPalette {
       return false;
     }
 
-    final _this = (this as ColorPalette);
-    final _other = (other as ColorPalette);
+    final _this = (this as AccentColors);
+    final _other = (other as AccentColors);
 
-    return _other.primary == _this.primary &&
-        _other.text == _this.text &&
-        _other.border == _this.border &&
-        _other.disabled == _this.disabled &&
-        _other.disabledBg == _this.disabledBg &&
-        _other.pressed == _this.pressed &&
-        _other.shadowColor == _this.shadowColor &&
+    return _other.base == _this.base &&
+        _other.onBase == _this.onBase &&
         _other.hover == _this.hover &&
-        _other.focus == _this.focus &&
+        _other.pressed == _this.pressed &&
+        _other.focused == _this.focused &&
+        _other.disabled == _this.disabled &&
+        _other.onDisabled == _this.onDisabled &&
+        _other.border == _this.border &&
         _other.outline == _this.outline &&
-        _other.background == _this.background &&
-        _other.tone == _this.tone &&
         _other.shadow == _this.shadow;
   }
 
   @override
   int get hashCode {
-    final _this = (this as ColorPalette);
+    final _this = (this as AccentColors);
 
     return Object.hash(
       runtimeType,
-      _this.primary,
-      _this.text,
-      _this.border,
-      _this.disabled,
-      _this.disabledBg,
-      _this.pressed,
-      _this.shadowColor,
+      _this.base,
+      _this.onBase,
       _this.hover,
-      _this.focus,
+      _this.pressed,
+      _this.focused,
+      _this.disabled,
+      _this.onDisabled,
+      _this.border,
       _this.outline,
-      _this.background,
-      _this.tone,
       _this.shadow,
     );
   }

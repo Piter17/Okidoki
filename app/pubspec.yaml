@@ -21,6 +21,9 @@ dependencies:
   signalr_netcore: # ^1.4.4
     path: ../libs/signalr_client
 
+  snowflake_id:
+    path: ../libs/snowflake_id
+
   cupertino_icons: ^1.0.8
   hooks_riverpod: ^3.4.3
   riverpod_annotation: ^4.0.7
@@ -58,6 +61,8 @@ dependencies:
   package_info_plus: ^10.2.2
   
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   flutter_lints: ^6.0.0
   build_runner: any
   riverpod_generator: ^4.0.9
@@ -69,6 +74,7 @@ dev_dependencies:
     path: ../libs/json_convert_gen
   copy_with_extension_gen: ^17.1.0
   theme_extensions_builder: ^7.5.0
+  alchemist: ^0.15.0
 
 plugins:
   riverpod_lint: 3.1.4

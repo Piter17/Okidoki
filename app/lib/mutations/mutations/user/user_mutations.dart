@@ -8,7 +8,7 @@ class UserMutations {
   static MutationCallback<void> changeName(String username) =>
       (tsx) => tsx.callApi(
         (x) => x.getUserApi().updateUsername(username: username),
-        errorText: "",
+        errorTitle: "Failed to update account name",
       );
 
   static Mutation getChangeProfileName() => Mutation();
@@ -19,7 +19,7 @@ class UserMutations {
             profileName: profileName,
           ),
         ),
-        errorText: "",
+        errorTitle: "Failed to update profile name",
       );
 
   static Mutation getChangeProfilePicture() => Mutation();
@@ -30,18 +30,18 @@ class UserMutations {
         (x) => x.getUserProfileApi().updateAvatar(
           avatar: image.toDio(),
         ),
-        errorText: "",
+        errorTitle: "Failed to update profile picture",
       );
 
-  static MutationCallback<void> declineInvite(String id) =>
+  static MutationCallback<void> declineInvite(SnowflakeId id) =>
       (tsx) => tsx.callApi(
         (x) => x.getFriendsApi().declineRequest(senderId: id),
-        errorText: "",
+        errorTitle: "Failed to decline friend request from user $id",
       );
 
-  static MutationCallback<void> revokeFriendInvite(String id) =>
+  static MutationCallback<void> revokeFriendInvite(SnowflakeId id) =>
       (tsx) => tsx.callApi(
         (x) => x.getFriendsApi().revokeRequest(targetId: id),
-        errorText: "",
+        errorTitle: "Failed to revoke friend request to user $id",
       );
 }

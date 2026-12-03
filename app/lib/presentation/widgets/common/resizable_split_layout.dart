@@ -43,7 +43,7 @@ class _ResizableSplitViewState extends ConsumerState<ResizableSplitLayout> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder.constraints(
+    return LayoutBuilder(
       builder: (context, constraints) {
         final totalW = constraints.maxWidth;
 

@@ -6,17 +6,17 @@ import 'package:okidoki/core/core.dart';
 import 'package:okidoki/presentation/presentation.dart';
 
 class ImagePicker extends StatefulWidget {
-  const new({
+  const ImagePicker({
     super.key,
     this.initialImage,
-    this._diameter,
+    this.diameter = 150,
     this.onChanged,
     this.value,
   });
 
   final FileContent? value;
   final String? initialImage;
-  final double? _diameter;
+  final double diameter;
   final void Function(FileContent? img)? onChanged;
 
   @override
@@ -24,113 +24,96 @@ class ImagePicker extends StatefulWidget {
 }
 
 class _ImagePickerState extends State<ImagePicker> {
-  bool isHovered = false;
+  Future<void> _pickImage() async {
+    final result = await FilePicker.pickFiles(type: FileType.image);
+    if (result.length != 1) {
+      return;
+    }
 
-  void _onChanged(FileContent file) {
-    widget.onChanged?.call(file);
+    final selectedItem = result.first;
+    final Uint8List content;
+    if (kIsWeb) {
+      content = await selectedItem.readAsBytes();
+    } else {
+      final path = selectedItem.path;
+      if (path == null) {
+        throw StateError('Selected local image has no file path.');
+      }
+      content = await File(path).readAsBytes();
+    }
+
+    if (!mounted) {
+      return;
+    }
+    widget.onChanged?.call(
+      FileContent(
+        content: content,
+        contentType: 'application/octet-stream',
+        fileName: selectedItem.name,
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final maxDiameter = widget._diameter ?? 150;
-    final borderRadius = 50;
+    final outlineColor = context.palette.border;
+    final diameter = widget.diameter;
+    final ImageProvider? image = widget.value != null
+        ? MemoryImage(widget.value!.content)
+        : widget.initialImage != null
+        ? NetworkImage(widget.initialImage!)
+        : null;
 
-    final outlineColor = context.appColors.bPrimary.border;
-
-    final overlay = InkWell(
-      onTap: () async {
-        final result = await FilePicker.pickFiles(
-          type: FileType.image,
-        );
-        if (result.length == 1) {
-          Uint8List? img;
-          String? filename;
-          final selectedItem = result.first;
-          if (kIsWeb) {
-            img = await selectedItem.readAsBytes();
-            filename = selectedItem.name;
-          } else {
-            File file = File(selectedItem.path!);
-            img = await file.readAsBytes();
-            filename = selectedItem.name;
-          }
-          _onChanged(
-            FileContent(
-              content: img,
-              contentType: "application/octet-stream",
-              fileName: filename,
-            ),
-          );
-        }
-      },
-      onHover: (v) => setState(() => isHovered = v),
-      child: ColoredBox(
-        color: isHovered ? Color(0x30000000) : context.appColors.transparent,
-        child: Align(
-          child: Icon(
-            Icons.add,
-            size: 24,
-            color: outlineColor,
-          ),
-        ),
-      ),
-    );
-
-    Widget imageBuilder(double diameter, double br) => CustomPaint(
-      size: Size.square(diameter),
-      painter: DashedRectanglePainter(
-        color: outlineColor,
-        strokeWidth: 2,
-        dashLength: 10,
-        dashSpace: 10,
-        radius: Radius.circular(br),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(br),
-        child: Container(
-          width: diameter,
-          height: diameter,
-          alignment: .center,
-          decoration: BoxDecoration(
-            image: widget.initialImage == null || widget.value != null
-                ? null
-                : DecorationImage(
-                    image: NetworkImage(widget.initialImage!),
-                    fit: .cover,
-                  ),
-          ),
-          foregroundDecoration: BoxDecoration(
-            color: Color(0x30000000),
-            image: widget.value == null
-                ? null
-                : DecorationImage(
-                    image: MemoryImage(widget.value!.content),
-                    fit: .cover,
-                  ),
-          ),
-          child: SizedBox.square(
-            dimension: diameter,
-            child: overlay,
-          ),
-        ),
-      ),
-    );
-
-    final radius = maxDiameter;
-    final br = borderRadius * 100 / radius;
-
-    return AspectRatio(
-      aspectRatio: 1,
+    return Align(
       child: SizedBox.square(
-        dimension: radius,
-        child: imageBuilder(radius, br),
+        dimension: diameter,
+        child: CustomPaint(
+          size: Size.square(diameter),
+          foregroundPainter: DashedRectanglePainter(
+            color: outlineColor,
+            strokeWidth: 2,
+            dashLength: 10,
+            dashSpace: 10,
+            radius: Radius.circular(diameter / 2),
+          ),
+          child: InteractiveSurface(
+            onTap: _pickImage,
+            borderRadius: BorderRadius.circular(diameter / 2),
+            builder: (context, isHighlighted, child) => ClipOval(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  child,
+                  AnimatedContainer(
+                    duration: context.values.fadeInDuration,
+                    color: isHighlighted
+                        ? context.appColors.black.withValues(alpha: 0.24)
+                        : context.appColors.black.withValues(alpha: 0.12),
+                  ),
+                  Center(
+                    child: Icon(
+                      Icons.add,
+                      size: 24,
+                      color: outlineColor,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            child: CircleImage(
+              diameter: diameter,
+              image: image,
+              fallback: const SizedBox.expand(),
+            ),
+          ),
+        ),
       ),
     );
   }
 }
 
 class ImageFormPicker extends FormField<FileContent> {
-  new({
+  ImageFormPicker({
     super.key,
     String? initialImage,
     double? radius,
@@ -150,7 +133,7 @@ class ImageFormPicker extends FormField<FileContent> {
              child: ImagePicker(
                initialImage: initialImage,
                onChanged: onChangedHandler,
-               diameter: radius,
+               diameter: radius ?? 150,
                value: field.value,
              ),
            );
@@ -159,12 +142,6 @@ class ImageFormPicker extends FormField<FileContent> {
 }
 
 class DashedRectanglePainter extends CustomPainter {
-  final Color color;
-  final double strokeWidth;
-  final double dashLength;
-  final double dashSpace;
-  final Radius radius;
-
   DashedRectanglePainter({
     required this.color,
     required this.strokeWidth,
@@ -173,6 +150,12 @@ class DashedRectanglePainter extends CustomPainter {
     required this.radius,
   });
 
+  final Color color;
+  final double strokeWidth;
+  final double dashLength;
+  final double dashSpace;
+  final Radius radius;
+
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
@@ -180,20 +163,18 @@ class DashedRectanglePainter extends CustomPainter {
       ..strokeWidth = strokeWidth
       ..style = PaintingStyle.stroke;
 
-    final path = Path();
-    // Tworzymy ścieżkę standardowego prostokąta
-    path.addRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(0, 0, size.width, size.height),
-        radius,
-      ),
-    );
+    final path = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(0, 0, size.width, size.height),
+          radius,
+        ),
+      );
 
-    // Rysujemy ścieżkę jako linię przerywaną
     for (final metric in path.computeMetrics()) {
-      double distance = 0.0;
+      var distance = 0.0;
       while (distance < metric.length) {
-        final double nextDistance = distance + dashLength;
+        final nextDistance = distance + dashLength;
         canvas.drawPath(
           metric.extractPath(
             distance,
@@ -207,5 +188,11 @@ class DashedRectanglePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(DashedRectanglePainter oldDelegate) {
+    return color != oldDelegate.color ||
+        strokeWidth != oldDelegate.strokeWidth ||
+        dashLength != oldDelegate.dashLength ||
+        dashSpace != oldDelegate.dashSpace ||
+        radius != oldDelegate.radius;
+  }
 }
