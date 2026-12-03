@@ -1,5 +1,5 @@
 import 'package:test/test.dart';
-import 'package:api_bindings/api_bindings.dart';
+import 'package:api_bindings/src/model/post_message_command.dart';
 
 // tests for PostMessageCommand
 void main() {
